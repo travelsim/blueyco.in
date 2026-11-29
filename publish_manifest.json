@@ -1,7 +1,7 @@
 {
-  "batch_id": "ledger-publish-20261129-011808",
-  "generated_at": "2026-11-29T01:18:08",
-  "total_input": 1122,
+  "batch_id": "ledger-publish-20261129-224326",
+  "generated_at": "2026-11-29T22:43:26",
+  "total_input": 1129,
   "rows": [
     {
       "listing_id": "198341345495",
@@ -96,7 +96,7 @@
       "product_id": "s2_xmas_unc",
       "price": 32.5,
       "date": "23 Nov 2026",
-      "disposition": "old-history",
+      "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
     },
     {
@@ -166,7 +166,15 @@
       "product_id": "s2_xmas_unc",
       "price": 37.8,
       "date": "10 Nov 2026",
-      "disposition": "old-history",
+      "disposition": "published",
+      "reason": "verified Melbourne confirmed_sold"
+    },
+    {
+      "listing_id": "cricket-e6413f08466bb4aafcb69640",
+      "product_id": "s4_cricket_proof",
+      "price": 169.0,
+      "date": "27 Nov 2026",
+      "disposition": "approved-awaiting",
       "reason": "verified Melbourne confirmed_sold"
     },
     {
@@ -774,6 +782,14 @@
       "price": 38.0,
       "date": "13 Sep 2026",
       "disposition": "published",
+      "reason": "verified Melbourne confirmed_sold"
+    },
+    {
+      "listing_id": "cricket-36a8dcf196171ab8ad9d5e51",
+      "product_id": "s4_cricket_proof",
+      "price": 149.1,
+      "date": "27 Nov 2026",
+      "disposition": "approved-awaiting",
       "reason": "verified Melbourne confirmed_sold"
     },
     {
@@ -2363,18 +2379,16 @@
     {
       "listing_id": "manual-f838f8114c36bbac",
       "product_id": "s1_impressions_pnc_colour",
-      "price": 210.0,
-      "date": "03 Oct 2026",
-      "disposition": "published",
-      "reason": "verified Melbourne confirmed_sold"
+      "review_decision": "keep-out",
+      "disposition": "pending-review",
+      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
     },
     {
       "listing_id": "manual-ad4963754793a633",
       "product_id": "s1_impressions_pnc_colour",
-      "price": 210.0,
-      "date": "08 Sep 2026",
-      "disposition": "published",
-      "reason": "verified Melbourne confirmed_sold"
+      "review_decision": "keep-out",
+      "disposition": "pending-review",
+      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
     },
     {
       "listing_id": "manual-e89394bfa885d735",
@@ -2387,10 +2401,9 @@
     {
       "listing_id": "manual-357d841db7bcfdab",
       "product_id": "s1_impressions_pnc_silver",
-      "price": 1539.5,
-      "date": "09 Sep 2026",
-      "disposition": "published",
-      "reason": "verified Melbourne confirmed_sold"
+      "review_decision": "keep-out",
+      "disposition": "pending-review",
+      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
     },
     {
       "listing_id": "manual-b88faddfc9833a5a",
@@ -3389,6 +3402,14 @@
       "reason": "verified Melbourne confirmed_sold"
     },
     {
+      "listing_id": "cricket-7da18385c4ff641a2fbc8358",
+      "product_id": "s4_cricket_proof",
+      "price": 143.8,
+      "date": "26 Nov 2026",
+      "disposition": "approved-awaiting",
+      "reason": "verified Melbourne confirmed_sold"
+    },
+    {
       "listing_id": "137549074222",
       "product_id": "s1_three_coin_set",
       "price": 317.64,
@@ -3552,18 +3573,16 @@
     {
       "listing_id": "manual-510e546b42e06c2d",
       "product_id": "s1_impressions_pnc_3coin",
-      "price": 252.76,
-      "date": "24 Sep 2026",
-      "disposition": "published",
-      "reason": "verified Melbourne confirmed_sold"
+      "review_decision": "keep-out",
+      "disposition": "pending-review",
+      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
     },
     {
       "listing_id": "manual-af7a211f471e8825",
       "product_id": "s1_impressions_pnc_3coin",
-      "price": 252.76,
-      "date": "23 Sep 2026",
-      "disposition": "published",
-      "reason": "verified Melbourne confirmed_sold"
+      "review_decision": "keep-out",
+      "disposition": "pending-review",
+      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
     },
     {
       "listing_id": "manual-81436447148e98d9",
@@ -3688,18 +3707,16 @@
     {
       "listing_id": "manual-6dc8fafe02c4109b",
       "product_id": "s1_impressions_pnc_colour",
-      "price": 210.36,
-      "date": "16 Oct 2026",
-      "disposition": "published",
-      "reason": "verified Melbourne confirmed_sold"
+      "review_decision": "keep-out",
+      "disposition": "pending-review",
+      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
     },
     {
       "listing_id": "manual-f23f33f0fdbd1c2c",
       "product_id": "s1_impressions_pnc_colour",
-      "price": 191.7,
-      "date": "07 Oct 2026",
-      "disposition": "published",
-      "reason": "verified Melbourne confirmed_sold"
+      "review_decision": "keep-out",
+      "disposition": "pending-review",
+      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
     },
     {
       "listing_id": "manual-19fac0eecdd8d5f4",
@@ -3744,10 +3761,9 @@
     {
       "listing_id": "manual-4ef06af2af21c69f",
       "product_id": "s1_impressions_pnc_colour",
-      "price": 233.9,
-      "date": "26 Sep 2026",
-      "disposition": "published",
-      "reason": "verified Melbourne confirmed_sold"
+      "review_decision": "keep-out",
+      "disposition": "pending-review",
+      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
     },
     {
       "listing_id": "manual-efe9be171b9d0371",
@@ -8317,6 +8333,14 @@
       "reason": "verified Melbourne confirmed_sold"
     },
     {
+      "listing_id": "owner-paste-20261129-pnccolour-1254",
+      "product_id": "s1_impressions_pnc_colour",
+      "price": 190.17,
+      "date": "14 Nov 2026",
+      "disposition": "approved-awaiting",
+      "reason": "verified Melbourne confirmed_sold"
+    },
+    {
       "listing_id": "manual-0003dbb0718fe3d0",
       "product_id": "s1_coloured_insert_variant",
       "review_decision": "also-in-value",
@@ -8330,7 +8354,7 @@
       "product_id": "s1_10_coin_folder_opened",
       "price": 196.0,
       "date": "13 Sep 2026",
-      "disposition": "old-history",
+      "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
     },
     {
@@ -8338,8 +8362,20 @@
       "product_id": "s1_three_coin_set",
       "price": 250.0,
       "date": "05 Jul 2026",
-      "disposition": "old-history",
+      "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
+    },
+    {
+      "listing_id": "owner-paste-20261129-blueyfriends-129",
+      "product_id": "s1_impressions_2coin_privy_minisheet_blueyfriends",
+      "disposition": "pending-review",
+      "reason": "needs reviewer mapping"
+    },
+    {
+      "listing_id": "owner-paste-20261129-radfrisky-214",
+      "product_id": "s1_impressions_2coin_privy_minisheet_radfrisky",
+      "disposition": "pending-review",
+      "reason": "needs reviewer mapping"
     },
     {
       "listing_id": "manual-74c3b5902aecf772",
@@ -8907,6 +8943,14 @@
       "reason": "reviewer also-in-value; sleepytime-gate: standalone PNC with a confirmed price"
     },
     {
+      "listing_id": "277957592261",
+      "product_id": "s1_impressions_pnc_colour",
+      "price": 212.7,
+      "date": "24 Nov 2026",
+      "disposition": "approved-awaiting",
+      "reason": "verified Melbourne confirmed_sold"
+    },
+    {
       "listing_id": "235762857634",
       "product_id": "s1_pnc_blueyfriends",
       "price": 39.95,
@@ -8927,7 +8971,7 @@
       "product_id": "s3_camping",
       "price": 29.7,
       "date": "31 Aug 2026",
-      "disposition": "old-history",
+      "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
     },
     {
@@ -8935,7 +8979,7 @@
       "product_id": "s3_babyrace",
       "price": 23.96,
       "date": "05 Sep 2026",
-      "disposition": "old-history",
+      "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
     },
     {
@@ -8957,7 +9001,7 @@
   ],
   "review_decisions": {
     "records": null,
-    "unique_listings": 65,
+    "unique_listings": 74,
     "recorded": 0
   },
   "held_listing_ids": [
@@ -8978,5 +9022,5 @@
     "batch5-a666efeb32f649b9a8b5ea91",
     "manual-5dd43cff2cc01012"
   ],
-  "carried_over_committed_only": 461
+  "carried_over_committed_only": 456
 }
