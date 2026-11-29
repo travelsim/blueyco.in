@@ -1,6 +1,6 @@
 {
-  "batch_id": "ledger-publish-20261129-225434",
-  "generated_at": "2026-11-29T22:54:34",
+  "batch_id": "ledger-publish-20261129-233837",
+  "generated_at": "2026-11-29T23:38:37",
   "total_input": 1129,
   "rows": [
     {
@@ -73,23 +73,23 @@
     {
       "listing_id": "397683151768",
       "product_id": "s1_bluey",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "keep-held",
+      "disposition": "held",
+      "reason": "reviewer keep-held"
     },
     {
       "listing_id": "306783817343",
       "product_id": "s1_bluey",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "keep-held",
+      "disposition": "held",
+      "reason": "reviewer keep-held"
     },
     {
       "listing_id": "137174296905",
       "product_id": "s1_bluey",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "keep-held",
+      "disposition": "held",
+      "reason": "reviewer keep-held"
     },
     {
       "listing_id": "batch5-50ff684b7629bb660f6f93ef",
@@ -125,9 +125,9 @@
     {
       "listing_id": "306771230620",
       "product_id": "s1_bluey",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "keep-held",
+      "disposition": "held",
+      "reason": "reviewer keep-held"
     },
     {
       "listing_id": "186754265188",
@@ -252,9 +252,11 @@
     {
       "listing_id": "205796372739",
       "product_id": "s2_xmas_unc",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "recent-only",
+      "price": 94.01,
+      "date": "15 May 2026",
+      "disposition": "published",
+      "reason": "reviewer recent-only"
     },
     {
       "listing_id": "manual-f733ea2da1147a02",
@@ -299,9 +301,9 @@
     {
       "listing_id": "147076189557",
       "product_id": "s2_xmas_unc",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "keep-held",
+      "disposition": "held",
+      "reason": "reviewer keep-held"
     },
     {
       "listing_id": "127778608627",
@@ -506,9 +508,9 @@
     {
       "listing_id": "286989931454",
       "product_id": "s2_xmas_unc",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "keep-held",
+      "disposition": "held",
+      "reason": "reviewer keep-held"
     },
     {
       "listing_id": "389187533277",
@@ -1627,9 +1629,9 @@
     {
       "listing_id": "267666311798",
       "product_id": "s3_proof_silv",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "keep-held",
+      "disposition": "held",
+      "reason": "reviewer keep-held"
     },
     {
       "listing_id": "168372517646",
@@ -1658,9 +1660,9 @@
     {
       "listing_id": "178129476163",
       "product_id": "s3_proof_silv",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "keep-held",
+      "disposition": "held",
+      "reason": "reviewer keep-held"
     },
     {
       "listing_id": "147296952595",
@@ -1738,9 +1740,9 @@
     {
       "listing_id": "397947411381",
       "product_id": "s3_proof_silv",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "keep-held",
+      "disposition": "held",
+      "reason": "reviewer keep-held"
     },
     {
       "listing_id": "336576317503",
@@ -1761,9 +1763,9 @@
     {
       "listing_id": "227343881099",
       "product_id": "s3_proof_silv",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "keep-held",
+      "disposition": "held",
+      "reason": "reviewer keep-held"
     },
     {
       "listing_id": "198334268497",
@@ -1856,9 +1858,9 @@
     {
       "listing_id": "389996114431",
       "product_id": "s3_proof_silv",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "keep-held",
+      "disposition": "held",
+      "reason": "reviewer keep-held"
     },
     {
       "listing_id": "198351535286",
@@ -1927,9 +1929,9 @@
     {
       "listing_id": "397942380497",
       "product_id": "s3_proof_silv",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "keep-held",
+      "disposition": "held",
+      "reason": "reviewer keep-held"
     },
     {
       "listing_id": "287327114953",
@@ -1966,9 +1968,9 @@
     {
       "listing_id": "366407680869",
       "product_id": "s3_proof_silv",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "keep-held",
+      "disposition": "held",
+      "reason": "reviewer keep-held"
     },
     {
       "listing_id": "318307319409",
@@ -2077,9 +2079,9 @@
     {
       "listing_id": "267663363205",
       "product_id": "s3_proof_silv",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "keep-held",
+      "disposition": "held",
+      "reason": "reviewer keep-held"
     },
     {
       "listing_id": "198354152093",
@@ -2236,16 +2238,16 @@
     {
       "listing_id": "318264054402",
       "product_id": "s3_rain",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "keep-held",
+      "disposition": "held",
+      "reason": "reviewer keep-held"
     },
     {
       "listing_id": "318264052772",
       "product_id": "s3_rain",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "keep-held",
+      "disposition": "held",
+      "reason": "reviewer keep-held"
     },
     {
       "listing_id": "117180785705",
@@ -2379,16 +2381,20 @@
     {
       "listing_id": "manual-f838f8114c36bbac",
       "product_id": "s1_impressions_pnc_colour",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "also-in-value",
+      "price": 210.0,
+      "date": "03 Oct 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "manual-ad4963754793a633",
       "product_id": "s1_impressions_pnc_colour",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "also-in-value",
+      "price": 210.0,
+      "date": "08 Sep 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "manual-e89394bfa885d735",
@@ -2401,9 +2407,11 @@
     {
       "listing_id": "manual-357d841db7bcfdab",
       "product_id": "s1_impressions_pnc_silver",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "also-in-value",
+      "price": 1539.5,
+      "date": "09 Sep 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "manual-b88faddfc9833a5a",
@@ -3573,16 +3581,20 @@
     {
       "listing_id": "manual-510e546b42e06c2d",
       "product_id": "s1_impressions_pnc_3coin",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "also-in-value",
+      "price": 252.76,
+      "date": "24 Sep 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "manual-af7a211f471e8825",
       "product_id": "s1_impressions_pnc_3coin",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "also-in-value",
+      "price": 252.76,
+      "date": "23 Sep 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "manual-81436447148e98d9",
@@ -3603,9 +3615,9 @@
     {
       "listing_id": "manual-a9f68431c406d67d",
       "product_id": "s1_impressions_pnc_3coin",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "keep-held",
+      "disposition": "held",
+      "reason": "reviewer keep-held"
     },
     {
       "listing_id": "manual-c35a985f02862d9e",
@@ -3707,16 +3719,20 @@
     {
       "listing_id": "manual-6dc8fafe02c4109b",
       "product_id": "s1_impressions_pnc_colour",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "also-in-value",
+      "price": 210.36,
+      "date": "16 Oct 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "manual-f23f33f0fdbd1c2c",
       "product_id": "s1_impressions_pnc_colour",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "also-in-value",
+      "price": 191.7,
+      "date": "07 Oct 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "manual-19fac0eecdd8d5f4",
@@ -3761,9 +3777,9 @@
     {
       "listing_id": "manual-4ef06af2af21c69f",
       "product_id": "s1_impressions_pnc_colour",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "keep-held",
+      "disposition": "held",
+      "reason": "reviewer keep-held"
     },
     {
       "listing_id": "manual-efe9be171b9d0371",
@@ -5090,9 +5106,11 @@
     {
       "listing_id": "manual-6b321d3e5a85963c",
       "product_id": "s3_pin_camping",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "recent-only",
+      "price": 137.95,
+      "date": "15 Aug 2026",
+      "disposition": "published",
+      "reason": "reviewer recent-only"
     },
     {
       "listing_id": "manual-392912171f4df898",
@@ -5153,9 +5171,9 @@
     {
       "listing_id": "manual-dc54f3172b02a0e9",
       "product_id": "s3_pin_granny",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "keep-held",
+      "disposition": "held",
+      "reason": "reviewer keep-held"
     },
     {
       "listing_id": "manual-c9257281b27ac76f",
@@ -5881,9 +5899,9 @@
     {
       "listing_id": "manual-bada3248bd228d74",
       "product_id": "s3_proof_silv",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "keep-held",
+      "disposition": "held",
+      "reason": "reviewer keep-held"
     },
     {
       "listing_id": "206257929905",
@@ -6162,9 +6180,9 @@
     {
       "listing_id": "manual-d990adf59415fab6",
       "product_id": "s3_till_bingo",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "keep-held",
+      "disposition": "held",
+      "reason": "reviewer keep-held"
     },
     {
       "listing_id": "manual-57f4badfe1c42704",
@@ -7004,9 +7022,9 @@
     {
       "listing_id": "manual-a3398fbb9406e540",
       "product_id": "s3_folder",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "keep-held",
+      "disposition": "held",
+      "reason": "reviewer keep-held"
     },
     {
       "listing_id": "manual-adfa96eb558b02ca",
@@ -7123,9 +7141,9 @@
     {
       "listing_id": "manual-f84b9476498be3f8",
       "product_id": "s3_folder",
-      "review_decision": "keep-out",
-      "disposition": "pending-review",
-      "reason": "reviewer keep-out (unmapped at decision time; held pending, fail closed)"
+      "review_decision": "keep-held",
+      "disposition": "held",
+      "reason": "reviewer keep-held"
     },
     {
       "listing_id": "manual-86fac9eed22c72fe",
@@ -7876,20 +7894,29 @@
     {
       "listing_id": "batch3-cb87d45a4f504c12a868f420",
       "product_id": "76604950",
-      "disposition": "held",
-      "reason": "excluded-evidence"
+      "review_decision": "recent-only",
+      "price": 260.0,
+      "date": "23 Nov 2026",
+      "disposition": "published",
+      "reason": "reviewer recent-only"
     },
     {
       "listing_id": "batch3-68de6ae5c7989f41fc9ea494",
       "product_id": "76605600",
-      "disposition": "held",
-      "reason": "excluded-evidence"
+      "review_decision": "also-in-value",
+      "price": 199.95,
+      "date": "23 Nov 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "batch3-303bc206271e952af024bcc9",
       "product_id": "76604956",
-      "disposition": "held",
-      "reason": "excluded-evidence"
+      "review_decision": "also-in-value",
+      "price": 239.95,
+      "date": "23 Nov 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "batch4-061606748f5c5392fc1b034d",
@@ -7902,8 +7929,11 @@
     {
       "listing_id": "batch4-d1fe9e8f8570bcda8046e574",
       "product_id": "76604950",
-      "disposition": "held",
-      "reason": "excluded-evidence"
+      "review_decision": "recent-only",
+      "price": 210.0,
+      "date": "24 Nov 2026",
+      "disposition": "published",
+      "reason": "reviewer recent-only"
     },
     {
       "listing_id": "manual-db6159532d100612",
@@ -8368,14 +8398,20 @@
     {
       "listing_id": "owner-paste-20261129-blueyfriends-129",
       "product_id": "s1_impressions_2coin_privy_minisheet_blueyfriends",
-      "disposition": "pending-review",
-      "reason": "needs reviewer mapping"
+      "review_decision": "also-in-value",
+      "price": 165.0,
+      "date": "06 Oct 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "owner-paste-20261129-radfrisky-214",
       "product_id": "s1_impressions_2coin_privy_minisheet_radfrisky",
-      "disposition": "pending-review",
-      "reason": "needs reviewer mapping"
+      "review_decision": "also-in-value",
+      "price": 159.69,
+      "date": "06 Oct 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "manual-74c3b5902aecf772",
@@ -9001,26 +9037,45 @@
   ],
   "review_decisions": {
     "records": null,
-    "unique_listings": 74,
+    "unique_listings": 80,
     "recorded": 0
   },
   "held_listing_ids": [
+    "137174296905",
+    "147076189557",
     "168881885869",
-    "batch3-303bc206271e952af024bcc9",
+    "178129476163",
+    "227343881099",
+    "267663363205",
+    "267666311798",
+    "286989931454",
+    "306771230620",
+    "306783817343",
+    "318264052772",
+    "318264054402",
+    "366407680869",
+    "389996114431",
+    "397683151768",
+    "397942380497",
+    "397947411381",
     "batch3-5bbf29c68989f35a5a347a23",
     "batch3-687fe0264b0a801cb0ea3647",
-    "batch3-68de6ae5c7989f41fc9ea494",
     "batch3-6b5fbfcc3eafb120a99adf6a",
     "batch3-77101ea0bf57cd1a25201588",
     "batch3-c13cea496f17e4b682f383e9",
     "batch3-c1ffe1011eb54526a6558b0d",
-    "batch3-cb87d45a4f504c12a868f420",
     "batch3-cf4ecf7548978ca7d6f06703",
-    "batch4-d1fe9e8f8570bcda8046e574",
     "batch5-3c44aa0cb768625d973f23b6",
     "batch5-a5a1d3f73c54ce837f229abd",
     "batch5-a666efeb32f649b9a8b5ea91",
-    "manual-5dd43cff2cc01012"
+    "manual-4ef06af2af21c69f",
+    "manual-5dd43cff2cc01012",
+    "manual-a3398fbb9406e540",
+    "manual-a9f68431c406d67d",
+    "manual-bada3248bd228d74",
+    "manual-d990adf59415fab6",
+    "manual-dc54f3172b02a0e9",
+    "manual-f84b9476498be3f8"
   ],
-  "carried_over_committed_only": 153
+  "carried_over_committed_only": 148
 }
