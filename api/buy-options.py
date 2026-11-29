@@ -343,7 +343,11 @@ def get_buy_options(coin_id, keywords, tracking=False, tracking_details=False):
                 option = {'retailer_id': source,
                           'name': retailer_names.get(source, 'eBay'), 'title': title,
                           'price': float(price), 'postage': float(postage) if postage is not None else None,
-                          'available': True, 'price_type': 'asking', 'url': url,
+                          'available': True, 'price_type': 'asking',
+                          # Stored offer URLs are scraped as-is, so route them
+                          # through the same EPN wrapper as every other eBay link:
+                          # an untagged URL earns no affiliate commission.
+                          'url': legacy.affiliate_url(url, coin_id=coin_id, source=source),
                           'link_only': False, 'offer_source': 'active_offers'}
                 if not _excluded(coin_id, option) and not any(
                         _listing_key(o.get('url')) == (source, str(lid)) for o in final):
