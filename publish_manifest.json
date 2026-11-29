@@ -1,7 +1,7 @@
 {
-  "batch_id": "ledger-publish-20261129-233837",
-  "generated_at": "2026-11-29T23:38:37",
-  "total_input": 1129,
+  "batch_id": "ledger-publish-20261130-001323",
+  "generated_at": "2026-11-30T00:13:23",
+  "total_input": 1144,
   "rows": [
     {
       "listing_id": "198341345495",
@@ -3878,6 +3878,12 @@
       "reason": "verified Melbourne confirmed_sold"
     },
     {
+      "listing_id": "paste-20261130-76604958-44060",
+      "product_id": "76604958",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
       "listing_id": "manual-252c5405d0693efd",
       "product_id": "s1_pnc_blueyfriends",
       "price": 40.95,
@@ -3966,12 +3972,24 @@
       "reason": "verified Melbourne confirmed_sold"
     },
     {
+      "listing_id": "paste-20261130-76604958-40000",
+      "product_id": "76604958",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
       "listing_id": "manual-8c45f2b45da6af6d",
       "product_id": "s1_pnc_muffinsocks",
       "price": 24.95,
       "date": "02 Nov 2026",
       "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
+    },
+    {
+      "listing_id": "paste-20261130-76604958-38600",
+      "product_id": "76604958",
+      "disposition": "held",
+      "reason": "excluded-evidence"
     },
     {
       "listing_id": "manual-bba80e46edb6ecd8",
@@ -4479,12 +4497,26 @@
       "reason": "verified Melbourne confirmed_sold"
     },
     {
+      "listing_id": "paste-20261130-76604950-22000a",
+      "product_id": "76604950",
+      "price": 220.0,
+      "date": "29 Nov 2026",
+      "disposition": "approved-awaiting",
+      "reason": "verified Melbourne confirmed_sold"
+    },
+    {
       "listing_id": "manual-4068d215387c06a3",
       "product_id": "s3_proof_ab",
       "price": 179.0,
       "date": "10 Jun 2026",
       "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
+    },
+    {
+      "listing_id": "paste-20261130-76604950-21000",
+      "product_id": "76604950",
+      "disposition": "held",
+      "reason": "excluded-evidence"
     },
     {
       "listing_id": "168737471467",
@@ -4557,6 +4589,12 @@
       "date": "08 May 2026",
       "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
+    },
+    {
+      "listing_id": "paste-20261130-76604950-21500",
+      "product_id": "76604950",
+      "disposition": "held",
+      "reason": "excluded-evidence"
     },
     {
       "listing_id": "206580044473",
@@ -4686,6 +4724,18 @@
       "date": "07 Sep 2026",
       "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
+    },
+    {
+      "listing_id": "paste-20261130-76604950-22000b",
+      "product_id": "76604950",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
+      "listing_id": "paste-20261130-76604950-28800",
+      "product_id": "76604950",
+      "disposition": "held",
+      "reason": "excluded-evidence"
     },
     {
       "listing_id": "267761355727",
@@ -6106,6 +6156,14 @@
       "reason": "verified Melbourne confirmed_sold"
     },
     {
+      "listing_id": "paste-20261130-76604950-22995",
+      "product_id": "76604950",
+      "price": 229.95,
+      "date": "27 Nov 2026",
+      "disposition": "approved-awaiting",
+      "reason": "verified Melbourne confirmed_sold"
+    },
+    {
       "listing_id": "198555261329",
       "product_id": "s3_till_bingo",
       "price": 10.88,
@@ -7275,6 +7333,12 @@
       "reason": "verified Melbourne confirmed_sold"
     },
     {
+      "listing_id": "paste-20261130-76604951-28500",
+      "product_id": "76604951",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
       "listing_id": "198403545959",
       "product_id": "s3_babyrace",
       "price": 35.0,
@@ -7289,6 +7353,12 @@
       "date": "13 Sep 2026",
       "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
+    },
+    {
+      "listing_id": "paste-20261130-76604951-23000",
+      "product_id": "76604951",
+      "disposition": "held",
+      "reason": "excluded-evidence"
     },
     {
       "listing_id": "406909535442",
@@ -7820,6 +7890,12 @@
       "reason": "verified Melbourne confirmed_sold"
     },
     {
+      "listing_id": "paste-20261130-heelers2024-16995",
+      "product_id": "s1_impressions_2coin_privy_minisheet_heelers",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
       "listing_id": "batch3-21a49344e66a8c5fc9416228",
       "product_id": "s2_xmas_unc",
       "price": 16.54,
@@ -7942,6 +8018,12 @@
       "date": "24 Nov 2026",
       "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
+    },
+    {
+      "listing_id": "manual-a1443dbf3c50c28d",
+      "product_id": "76604958",
+      "disposition": "held",
+      "reason": "excluded-evidence"
     },
     {
       "listing_id": "manual-cd597ad8b466a744",
@@ -9033,6 +9115,20 @@
       "date": "01 Oct 2026",
       "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
+    },
+    {
+      "listing_id": "407386063841",
+      "product_id": "76604957",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
+      "listing_id": "257872431018",
+      "product_id": "76604951",
+      "price": 239.95,
+      "date": "28 Nov 2026",
+      "disposition": "approved-awaiting",
+      "reason": "verified Melbourne confirmed_sold"
     }
   ],
   "review_decisions": {
@@ -9058,6 +9154,7 @@
     "397683151768",
     "397942380497",
     "397947411381",
+    "407386063841",
     "batch3-5bbf29c68989f35a5a347a23",
     "batch3-687fe0264b0a801cb0ea3647",
     "batch3-6b5fbfcc3eafb120a99adf6a",
@@ -9070,12 +9167,24 @@
     "batch5-a666efeb32f649b9a8b5ea91",
     "manual-4ef06af2af21c69f",
     "manual-5dd43cff2cc01012",
+    "manual-a1443dbf3c50c28d",
     "manual-a3398fbb9406e540",
     "manual-a9f68431c406d67d",
     "manual-bada3248bd228d74",
     "manual-d990adf59415fab6",
     "manual-dc54f3172b02a0e9",
-    "manual-f84b9476498be3f8"
+    "manual-f84b9476498be3f8",
+    "paste-20261130-76604950-21000",
+    "paste-20261130-76604950-21500",
+    "paste-20261130-76604950-22000b",
+    "paste-20261130-76604950-28800",
+    "paste-20261130-76604951-23000",
+    "paste-20261130-76604951-28500",
+    "paste-20261130-76604958-38600",
+    "paste-20261130-76604958-40000",
+    "paste-20261130-76604958-44060",
+    "paste-20261130-heelers2024-16995"
   ],
-  "carried_over_committed_only": 148
+  "carried_over_committed_only": 23,
+  "deduped_repeat_sales": 0
 }

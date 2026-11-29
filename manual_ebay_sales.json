@@ -186,18 +186,6 @@
    "products": [
     {
      "coin_id": "s2_xmas_unc",
-     "title": "2925 Bluey Christmas Uncirculated Coloured $1",
-     "sale_price": 35.0,
-     "currency": "AU",
-     "date_sold": "04 Aug 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-8bc8f5291ab0668d",
-     "shipping_price": 5.0,
-     "delivered_price": 40.0
-    },
-    {
-     "coin_id": "s2_xmas_unc",
      "title": "2025 AUSTRALIA COLOURED $1 BLUEY CHRISTMAS DOLLAR UNCIRCULATED COIN -IN STOCK",
      "sale_price": 34.95,
      "currency": "AU",
@@ -242,42 +230,6 @@
      "listing_id": "batch5-39f90966188a1c08f8be860e",
      "shipping_price": 9.5,
      "price_basis": "Best Offer accepted"
-    },
-    {
-     "coin_id": "s2_xmas_unc",
-     "title": "2025 $1 BLUEY CHRISTMAS - COLOURED UNC CARDED COIN",
-     "sale_price": 35.0,
-     "currency": "AU",
-     "date_sold": "03 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-fb4fdea7c4ec6150",
-     "shipping_price": 7.5,
-     "delivered_price": 42.5
-    },
-    {
-     "coin_id": "s2_xmas_unc",
-     "title": "1x 2025 COLOURED $1 BLUEY CHRISTMAS DOLLAR UNCIRCULATED COIN",
-     "sale_price": 49.0,
-     "currency": "AU",
-     "date_sold": "03 Jun 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-f05c49a6fd54cfb3",
-     "shipping_price": 6.0,
-     "delivered_price": 55.0
-    },
-    {
-     "coin_id": "s2_xmas_unc",
-     "title": "2025 $1 Bluey Christmas Uncirculated Coloured Carded Coin",
-     "sale_price": 35.0,
-     "currency": "AU",
-     "date_sold": "03 Jul 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-944ed66615aa7a3e",
-     "shipping_price": 9.95,
-     "delivered_price": 44.95
     },
     {
      "coin_id": "s2_xmas_unc",
@@ -659,9 +611,7 @@
      "date_sold": "24 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-6c7475852b5f5633",
-     "shipping_price": 10.0,
-     "delivered_price": 45.0
+     "listing_id": "manual-6c7475852b5f5633"
     },
     {
      "coin_id": "s2_xmas_unc",
@@ -978,9 +928,7 @@
      "date_sold": "18 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-f8056de6cc5f6e36",
-     "shipping_price": 10.0,
-     "delivered_price": 35.0
+     "listing_id": "manual-f8056de6cc5f6e36"
     },
     {
      "coin_id": "s2_xmas_unc",
@@ -1070,9 +1018,7 @@
      "date_sold": "17 Apr 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-ed4c13431ab26c5e",
-     "shipping_price": 10.0,
-     "delivered_price": 50.0
+     "listing_id": "manual-ed4c13431ab26c5e"
     },
     {
      "coin_id": "s2_xmas_unc",
@@ -1140,9 +1086,7 @@
      "date_sold": "16 Jun 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-cfbe1b9ab883b18f",
-     "shipping_price": 9.99,
-     "delivered_price": 59.99
+     "listing_id": "manual-cfbe1b9ab883b18f"
     },
     {
      "coin_id": "s2_xmas_unc",
@@ -1264,9 +1208,7 @@
      "date_sold": "14 Oct 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-b62c09960ca733ea",
-     "shipping_price": 8.0,
-     "delivered_price": 38.0
+     "listing_id": "manual-b62c09960ca733ea"
     },
     {
      "coin_id": "s2_xmas_unc",
@@ -1599,18 +1541,6 @@
     },
     {
      "coin_id": "s2_xmas_unc",
-     "title": "2025 Bluey $1 Coloured Uncirculated Coin",
-     "sale_price": 20.0,
-     "currency": "AU",
-     "date_sold": "01 Jun 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-128a5f1daa61fa7a",
-     "shipping_price": 10.0,
-     "delivered_price": 30.0
-    },
-    {
-     "coin_id": "s2_xmas_unc",
      "title": "2 x 2025 $1 Bluey Christmas Coloured Uncirculated Coins FREE POSTAGE",
      "sale_price": 82.32,
      "currency": "AU",
@@ -1926,6 +1856,46 @@
     },
     {
      "coin_id": "s2_xmas_unc",
+     "title": "2925 Bluey Christmas Uncirculated Coloured $1",
+     "sale_price": 35.0,
+     "currency": "AU",
+     "date_sold": "04 Aug 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-8bc8f5291ab0668d"
+    },
+    {
+     "coin_id": "s2_xmas_unc",
+     "title": "2025 $1 BLUEY CHRISTMAS - COLOURED UNC CARDED COIN",
+     "sale_price": 35.0,
+     "currency": "AU",
+     "date_sold": "03 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-fb4fdea7c4ec6150"
+    },
+    {
+     "coin_id": "s2_xmas_unc",
+     "title": "1x 2025 COLOURED $1 BLUEY CHRISTMAS DOLLAR UNCIRCULATED COIN",
+     "sale_price": 49.0,
+     "currency": "AU",
+     "date_sold": "03 Jun 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-f05c49a6fd54cfb3"
+    },
+    {
+     "coin_id": "s2_xmas_unc",
+     "title": "2025 $1 Bluey Christmas Uncirculated Coloured Carded Coin",
+     "sale_price": 35.0,
+     "currency": "AU",
+     "date_sold": "03 Jul 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-944ed66615aa7a3e"
+    },
+    {
+     "coin_id": "s2_xmas_unc",
      "title": "Royal Australian Mint 2025 $1 Bluey Christmas Coloured Coin on Card",
      "sale_price": 17.54,
      "currency": "AU",
@@ -1979,6 +1949,16 @@
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "168737471467",
      "link": "https://www.ebay.com.au/itm/168737471467"
+    },
+    {
+     "coin_id": "s2_xmas_unc",
+     "title": "2025 Bluey $1 Coloured Uncirculated Coin",
+     "sale_price": 20.0,
+     "currency": "AU",
+     "date_sold": "01 Jun 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-128a5f1daa61fa7a"
     }
    ]
   },
@@ -2003,9 +1983,7 @@
      "date_sold": "25 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-f733ea2da1147a02",
-     "shipping_price": 12.5,
-     "delivered_price": 52.5
+     "listing_id": "manual-f733ea2da1147a02"
     },
     {
      "coin_id": "s3_pnc_bingo",
@@ -2023,117 +2001,13 @@
    "products": [
     {
      "coin_id": "s4_cricket_proof",
-     "title": "Bluey Cricket Coloured Silver Proof Coin",
-     "sale_price": 193.0,
-     "currency": "AU",
-     "date_sold": "09 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-65fd859061f5b221",
-     "shipping_price": 12.0,
-     "delivered_price": 205.0
-    },
-    {
-     "coin_id": "s4_cricket_proof",
-     "title": "2027 $1 Bluey Cricket Coloured Silver Proof Coin - IN HAND - 2026 RAM/brand new",
-     "sale_price": 180.0,
-     "currency": "AU",
-     "date_sold": "06 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-f3d3362992fc0df8",
-     "shipping_price": 12.0,
-     "delivered_price": 192.0
-    },
-    {
-     "coin_id": "s4_cricket_proof",
-     "title": "2027 $1 Coloured Silver Proof Coin - Bluey Cricket -",
-     "sale_price": 199.98,
-     "currency": "AU",
-     "date_sold": "05 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-5b04865b00e5d49d"
-    },
-    {
-     "coin_id": "s4_cricket_proof",
-     "title": "2027 $1 Bluey Coloured Silver Proof Coin - Rusty Cricket",
-     "sale_price": 229.0,
-     "currency": "AU",
-     "date_sold": "05 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-486a71b0dbaf8367",
-     "shipping_price": 12.0,
-     "delivered_price": 241.0
-    },
-    {
-     "coin_id": "s4_cricket_proof",
-     "title": "2027 Australia RAM Bluey Cricket $1 Coloured Fine Silver Proof Coin - In Stock",
-     "sale_price": 189.98,
-     "currency": "AU",
-     "date_sold": "04 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-5ebe3887728755c0",
-     "shipping_price": 10.95,
-     "delivered_price": 200.93
-    },
-    {
-     "coin_id": "s4_cricket_proof",
-     "title": "2027 $1 Bluey Cricket Coloured Silver Proof Coin",
-     "sale_price": 205.0,
-     "currency": "AU",
-     "date_sold": "04 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-a057118caf5c34c7"
-    },
-    {
-     "coin_id": "s4_cricket_proof",
-     "title": "2027 Bluey $1 silver cricket coin",
-     "sale_price": 225.0,
-     "currency": "AU",
-     "date_sold": "04 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-206a328dc8d24414",
-     "shipping_price": 10.0,
-     "delivered_price": 235.0
-    },
-    {
-     "coin_id": "s4_cricket_proof",
-     "title": "2027 bluey cricket $1 silver - express post - sent next day",
-     "sale_price": 219.95,
-     "currency": "AU",
-     "date_sold": "04 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-a042de92f7d5b421"
-    },
-    {
-     "coin_id": "s4_cricket_proof",
-     "title": "2026 Bluey silver cricket ball",
-     "sale_price": 209.0,
-     "currency": "AU",
-     "date_sold": "04 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-233b1d2eaf32032b",
-     "shipping_price": 12.0,
-     "delivered_price": 221.0
-    },
-    {
-     "coin_id": "s4_cricket_proof",
      "title": "2027 Australia Coloured $1 Bluey Cricket Silver Proof Coin - FREE SHIP",
      "sale_price": 198.95,
      "currency": "AU",
      "date_sold": "30 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-746f85cb33a115dd",
-     "shipping_price": 0.0,
-     "delivered_price": 198.95
+     "listing_id": "manual-746f85cb33a115dd"
     },
     {
      "coin_id": "s4_cricket_proof",
@@ -2143,41 +2017,7 @@
      "date_sold": "30 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-4dfb7978f078e482",
-     "shipping_price": 0.0,
-     "delivered_price": 207.0
-    },
-    {
-     "coin_id": "s4_cricket_proof",
-     "title": "2027 $1 Bluey Cricket Coloured Silver Proof Coin - In stock - Ready to ship",
-     "sale_price": 210.58,
-     "currency": "AU",
-     "date_sold": "03 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-d953ba10da6c0817"
-    },
-    {
-     "coin_id": "s4_cricket_proof",
-     "title": "2027 Bluey Cricket $1 Coloured Silver Proof Coin - In Hand",
-     "sale_price": 199.99,
-     "currency": "AU",
-     "date_sold": "03 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-84db4bdb29cad71b"
-    },
-    {
-     "coin_id": "s4_cricket_proof",
-     "title": "2027 Australia Coloured $1 Bluey Cricket Silver Proof Coin",
-     "sale_price": 207.4,
-     "currency": "AU",
-     "date_sold": "03 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-acc3eac0ce64b48b",
-     "shipping_price": 8.26,
-     "delivered_price": 215.66
+     "listing_id": "manual-4dfb7978f078e482"
     },
     {
      "coin_id": "s4_cricket_proof",
@@ -2187,9 +2027,7 @@
      "date_sold": "29 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-279551816ebfe066",
-     "shipping_price": 0.0,
-     "delivered_price": 204.0
+     "listing_id": "manual-279551816ebfe066"
     },
     {
      "coin_id": "s4_cricket_proof",
@@ -2209,9 +2047,7 @@
      "date_sold": "28 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-b7a83d1fcd4ff7ab",
-     "shipping_price": 14.7,
-     "delivered_price": 205.14
+     "listing_id": "manual-b7a83d1fcd4ff7ab"
     },
     {
      "coin_id": "s4_cricket_proof",
@@ -2287,9 +2123,7 @@
      "date_sold": "26 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-bcdac36fcce06044",
-     "shipping_price": 8.0,
-     "delivered_price": 307.0
+     "listing_id": "manual-bcdac36fcce06044"
     },
     {
      "coin_id": "s4_cricket_proof",
@@ -2321,9 +2155,7 @@
      "date_sold": "25 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-b855f4b445d26a46",
-     "shipping_price": 15.0,
-     "delivered_price": 235.0
+     "listing_id": "manual-b855f4b445d26a46"
     },
     {
      "coin_id": "s4_cricket_proof",
@@ -2343,9 +2175,7 @@
      "date_sold": "24 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-e0efedd110e5ddd7",
-     "shipping_price": 10.0,
-     "delivered_price": 235.0
+     "listing_id": "manual-e0efedd110e5ddd7"
     },
     {
      "coin_id": "s4_cricket_proof",
@@ -2375,9 +2205,7 @@
      "date_sold": "24 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-aa1eaf3c946ea056",
-     "shipping_price": 8.26,
-     "delivered_price": 207.26
+     "listing_id": "manual-aa1eaf3c946ea056"
     },
     {
      "coin_id": "s4_cricket_proof",
@@ -2387,9 +2215,7 @@
      "date_sold": "24 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-a7aa7a6750976e1c",
-     "shipping_price": 9.9,
-     "delivered_price": 219.9
+     "listing_id": "manual-a7aa7a6750976e1c"
     },
     {
      "coin_id": "s4_cricket_proof",
@@ -2441,9 +2267,7 @@
      "date_sold": "23 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-9cd3fb8e5e290fde",
-     "shipping_price": 5.0,
-     "delivered_price": 305.0
+     "listing_id": "manual-9cd3fb8e5e290fde"
     },
     {
      "coin_id": "s4_cricket_proof",
@@ -2454,18 +2278,6 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "manual-72b7d91e008d2bab"
-    },
-    {
-     "coin_id": "s4_cricket_proof",
-     "title": "2027 Australia RAM Bluey Cricket $1 Coloured Fine Silver Proof Coin - In Stock",
-     "sale_price": 119.5,
-     "currency": "AU",
-     "date_sold": "23 Sep 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-54a5a47888b955da",
-     "shipping_price": 12.0,
-     "delivered_price": 131.5
     },
     {
      "coin_id": "s4_cricket_proof",
@@ -2499,6 +2311,18 @@
     },
     {
      "coin_id": "s4_cricket_proof",
+     "title": "2027 AUSTRALIA RAM BLUEY CRICKET $1 COLOURED FINE SILVER PROOF COIN - IN STOCK",
+     "sale_price": 119.5,
+     "currency": "AU",
+     "date_sold": "23 Sep 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "cricket-e0c4228ab6981acb0ad5b77e",
+     "shipping_price": 12.0,
+     "price_basis": "Buy It Now"
+    },
+    {
+     "coin_id": "s4_cricket_proof",
      "title": "2027 Australia Coloured $1 Bluey Cricket Silver Proof Coin ✅CONFIRMED✅ FREE SHIP",
      "sale_price": 109.95,
      "currency": "AU",
@@ -2517,9 +2341,7 @@
      "date_sold": "22 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-75561a86016d2b8d",
-     "shipping_price": 14.95,
-     "delivered_price": 203.95
+     "listing_id": "manual-75561a86016d2b8d"
     },
     {
      "coin_id": "s4_cricket_proof",
@@ -2532,16 +2354,6 @@
      "listing_id": "cricket-38770ec5d828c7a64768be5c",
      "shipping_price": 14.5,
      "price_basis": "Buy It Now"
-    },
-    {
-     "coin_id": "s4_cricket_proof",
-     "title": "2027 $1 Bluey Cricket Coloured Silver Proof Coin - In stock - Ready to ship",
-     "sale_price": 189.0,
-     "currency": "AU",
-     "date_sold": "02 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-4477ed99419e8bc0"
     },
     {
      "coin_id": "s4_cricket_proof",
@@ -2597,9 +2409,7 @@
      "date_sold": "16 Oct 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-01cfcaba75ec6da6",
-     "shipping_price": 11.0,
-     "delivered_price": 200.0
+     "listing_id": "manual-01cfcaba75ec6da6"
     },
     {
      "coin_id": "s4_cricket_proof",
@@ -2637,25 +2447,13 @@
     },
     {
      "coin_id": "s4_cricket_proof",
-     "title": "2027 $1 Coloured Silver Proof Bluey Cricket Coin",
-     "sale_price": 211.64,
+     "title": "Bluey Cricket Coloured Silver Proof Coin",
+     "sale_price": 193.0,
      "currency": "AU",
-     "date_sold": "01 Oct 2026",
+     "date_sold": "09 Oct 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-5a19f7db9df1165f",
-     "shipping_price": 11.0,
-     "delivered_price": 222.64
-    },
-    {
-     "coin_id": "s4_cricket_proof",
-     "title": "2027 $1 Bluey Cricket Coloured Silver Proof Coin",
-     "sale_price": 199.0,
-     "currency": "AU",
-     "date_sold": "01 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-ce267cbe5d55334b"
+     "listing_id": "manual-65fd859061f5b221"
     },
     {
      "coin_id": "s4_cricket_proof",
@@ -2704,6 +2502,146 @@
      "listing_id": "cricket-d792bb05dc111072957c799e",
      "shipping_price": 15.19,
      "price_basis": "Buy It Now"
+    },
+    {
+     "coin_id": "s4_cricket_proof",
+     "title": "2027 $1 Bluey Cricket Coloured Silver Proof Coin - IN HAND - 2026 RAM/brand new",
+     "sale_price": 180.0,
+     "currency": "AU",
+     "date_sold": "06 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-f3d3362992fc0df8"
+    },
+    {
+     "coin_id": "s4_cricket_proof",
+     "title": "2027 $1 Coloured Silver Proof Coin - Bluey Cricket -",
+     "sale_price": 199.98,
+     "currency": "AU",
+     "date_sold": "05 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-5b04865b00e5d49d"
+    },
+    {
+     "coin_id": "s4_cricket_proof",
+     "title": "2027 $1 Bluey Coloured Silver Proof Coin - Rusty Cricket",
+     "sale_price": 229.0,
+     "currency": "AU",
+     "date_sold": "05 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-486a71b0dbaf8367"
+    },
+    {
+     "coin_id": "s4_cricket_proof",
+     "title": "2027 $1 Bluey Cricket Coloured Silver Proof Coin",
+     "sale_price": 205.0,
+     "currency": "AU",
+     "date_sold": "04 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-a057118caf5c34c7"
+    },
+    {
+     "coin_id": "s4_cricket_proof",
+     "title": "2027 bluey cricket $1 silver - express post - sent next day",
+     "sale_price": 219.95,
+     "currency": "AU",
+     "date_sold": "04 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-a042de92f7d5b421"
+    },
+    {
+     "coin_id": "s4_cricket_proof",
+     "title": "2027 Australia RAM Bluey Cricket $1 Coloured Fine Silver Proof Coin - In Stock",
+     "sale_price": 189.98,
+     "currency": "AU",
+     "date_sold": "04 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-5ebe3887728755c0"
+    },
+    {
+     "coin_id": "s4_cricket_proof",
+     "title": "2026 Bluey silver cricket ball",
+     "sale_price": 209.0,
+     "currency": "AU",
+     "date_sold": "04 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-233b1d2eaf32032b"
+    },
+    {
+     "coin_id": "s4_cricket_proof",
+     "title": "2027 Bluey $1 silver cricket coin",
+     "sale_price": 225.0,
+     "currency": "AU",
+     "date_sold": "04 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-206a328dc8d24414"
+    },
+    {
+     "coin_id": "s4_cricket_proof",
+     "title": "2027 $1 Bluey Cricket Coloured Silver Proof Coin - In stock - Ready to ship",
+     "sale_price": 210.58,
+     "currency": "AU",
+     "date_sold": "03 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-d953ba10da6c0817"
+    },
+    {
+     "coin_id": "s4_cricket_proof",
+     "title": "2027 Australia Coloured $1 Bluey Cricket Silver Proof Coin",
+     "sale_price": 207.4,
+     "currency": "AU",
+     "date_sold": "03 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-acc3eac0ce64b48b"
+    },
+    {
+     "coin_id": "s4_cricket_proof",
+     "title": "2027 Bluey Cricket $1 Coloured Silver Proof Coin - In Hand",
+     "sale_price": 199.99,
+     "currency": "AU",
+     "date_sold": "03 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-84db4bdb29cad71b"
+    },
+    {
+     "coin_id": "s4_cricket_proof",
+     "title": "2027 $1 Bluey Cricket Coloured Silver Proof Coin - In stock - Ready to ship",
+     "sale_price": 189.0,
+     "currency": "AU",
+     "date_sold": "02 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-4477ed99419e8bc0"
+    },
+    {
+     "coin_id": "s4_cricket_proof",
+     "title": "2027 $1 Bluey Cricket Coloured Silver Proof Coin",
+     "sale_price": 199.0,
+     "currency": "AU",
+     "date_sold": "01 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-ce267cbe5d55334b"
+    },
+    {
+     "coin_id": "s4_cricket_proof",
+     "title": "2027 $1 Coloured Silver Proof Bluey Cricket Coin",
+     "sale_price": 211.64,
+     "currency": "AU",
+     "date_sold": "01 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-5a19f7db9df1165f"
     }
    ]
   },
@@ -2780,130 +2718,6 @@
    "products": [
     {
      "coin_id": "s3_proof_silv",
-     "title": "2026 $2 BLUEY SILVER COLOURED PROOF COIN 12000 MINTAGE",
-     "sale_price": 329.0,
-     "currency": "AU",
-     "date_sold": "09 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-fa032f910d055488"
-    },
-    {
-     "coin_id": "s3_proof_silv",
-     "title": "Bluey 2026 $2 Coloured Silver Proof Coin- The Heeler Family.",
-     "sale_price": 330.0,
-     "currency": "AU",
-     "date_sold": "09 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-bc73465a28902fdf"
-    },
-    {
-     "coin_id": "s3_proof_silv",
-     "title": "2026 bluey coloured $2 proof coin (not silver)",
-     "sale_price": 175.0,
-     "currency": "AU",
-     "date_sold": "09 Jun 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-ff9c67e5d31631d4"
-    },
-    {
-     "coin_id": "s3_proof_silv",
-     "title": "2026 BLUEY SILVER PROOF COIN",
-     "sale_price": 245.0,
-     "currency": "AU",
-     "date_sold": "09 Jun 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-8288c3b81e3899b7",
-     "shipping_price": 10.0,
-     "delivered_price": 255.0
-    },
-    {
-     "coin_id": "s3_proof_silv",
-     "title": "Bluey 2026 Silver Proof",
-     "sale_price": 230.0,
-     "currency": "AU",
-     "date_sold": "09 Jun 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-2325d41d90f99627"
-    },
-    {
-     "coin_id": "s3_proof_silv",
-     "title": "2026 Bluey silver proof $2 coin",
-     "sale_price": 375.0,
-     "currency": "AU",
-     "date_sold": "07 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-4fb957dfada7efb8",
-     "shipping_price": 10.0,
-     "delivered_price": 385.0
-    },
-    {
-     "coin_id": "s3_proof_silv",
-     "title": "2026 Bluey $2 Coloured Fine Silver Proof Coin - New Release",
-     "sale_price": 325.0,
-     "currency": "AU",
-     "date_sold": "07 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-b0a9500d87eb93d9",
-     "shipping_price": 12.0,
-     "delivered_price": 337.0
-    },
-    {
-     "coin_id": "s3_proof_silv",
-     "title": "2026 Bluey $2 Silver proof",
-     "sale_price": 240.0,
-     "currency": "AU",
-     "date_sold": "07 Jun 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-0378a53177785d3d",
-     "shipping_price": 7.0,
-     "delivered_price": 247.0
-    },
-    {
-     "coin_id": "s3_proof_silv",
-     "title": "2026 $2 Bluey Fine Silver Coloured Proof Coin",
-     "sale_price": 240.0,
-     "currency": "AU",
-     "date_sold": "07 Aug 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-f77681113f59c9e6",
-     "shipping_price": 12.0,
-     "delivered_price": 252.0
-    },
-    {
-     "coin_id": "s3_proof_silv",
-     "title": "2026 $2 Bluey Coloured Silver Proof Coin",
-     "sale_price": 375.0,
-     "currency": "AU",
-     "date_sold": "06 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-f30731cb6c1415d9",
-     "shipping_price": 10.0,
-     "delivered_price": 385.0
-    },
-    {
-     "coin_id": "s3_proof_silv",
-     "title": "Bluey 2026 $2 Coloured Silver Proof Coin",
-     "sale_price": 320.0,
-     "currency": "AU",
-     "date_sold": "06 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-a4734f93a43a4083",
-     "shipping_price": 9.99,
-     "delivered_price": 329.99
-    },
-    {
-     "coin_id": "s3_proof_silv",
      "title": "2026 $2 Bluey Coloured Silver Proof Coin – free express post",
      "sale_price": 244.5,
      "currency": "AU",
@@ -2943,9 +2757,7 @@
      "date_sold": "30 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-725de570a668e4d3",
-     "shipping_price": 0.0,
-     "delivered_price": 240.0
+     "listing_id": "manual-725de570a668e4d3"
     },
     {
      "coin_id": "s3_proof_silv",
@@ -3155,9 +2967,7 @@
      "date_sold": "22 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-7e9bed28914c3d3e",
-     "shipping_price": 15.0,
-     "delivered_price": 264.99
+     "listing_id": "manual-7e9bed28914c3d3e"
     },
     {
      "coin_id": "s3_proof_silv",
@@ -3285,9 +3095,7 @@
      "date_sold": "19 Jun 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-b0ccae2b165c4d77",
-     "shipping_price": 15.0,
-     "delivered_price": 314.99
+     "listing_id": "manual-b0ccae2b165c4d77"
     },
     {
      "coin_id": "s3_proof_silv",
@@ -3308,9 +3116,7 @@
      "date_sold": "18 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-0cfd74f6a649fc76",
-     "shipping_price": 15.0,
-     "delivered_price": 285.0
+     "listing_id": "manual-0cfd74f6a649fc76"
     },
     {
      "coin_id": "s3_proof_silv",
@@ -3647,9 +3453,7 @@
      "date_sold": "16 Oct 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-3e409aa4dd881e1e",
-     "shipping_price": 10.0,
-     "delivered_price": 250.0
+     "listing_id": "manual-3e409aa4dd881e1e"
     },
     {
      "coin_id": "s3_proof_silv",
@@ -3812,9 +3616,7 @@
      "date_sold": "16 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-2bc3750c7bfecd81",
-     "shipping_price": 12.05,
-     "delivered_price": 252.05
+     "listing_id": "manual-2bc3750c7bfecd81"
     },
     {
      "coin_id": "s3_proof_silv",
@@ -3835,9 +3637,7 @@
      "date_sold": "15 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-ec61b267db21830e",
-     "shipping_price": 10.0,
-     "delivered_price": 275.0
+     "listing_id": "manual-ec61b267db21830e"
     },
     {
      "coin_id": "s3_proof_silv",
@@ -3994,9 +3794,7 @@
      "date_sold": "14 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-e84562c2e95f65ff",
-     "shipping_price": 0.0,
-     "delivered_price": 299.0
+     "listing_id": "manual-e84562c2e95f65ff"
     },
     {
      "coin_id": "s3_proof_silv",
@@ -4006,9 +3804,7 @@
      "date_sold": "14 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-d1141e3aca8c316e",
-     "shipping_price": 0.0,
-     "delivered_price": 338.88
+     "listing_id": "manual-d1141e3aca8c316e"
     },
     {
      "coin_id": "s3_proof_silv",
@@ -4029,9 +3825,7 @@
      "date_sold": "13 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-57787dcacce2df49",
-     "shipping_price": 12.0,
-     "delivered_price": 292.0
+     "listing_id": "manual-57787dcacce2df49"
     },
     {
      "coin_id": "s3_proof_silv",
@@ -4063,9 +3857,7 @@
      "date_sold": "12 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-7fe80742fe54bb06",
-     "shipping_price": 0.0,
-     "delivered_price": 300.0
+     "listing_id": "manual-7fe80742fe54bb06"
     },
     {
      "coin_id": "s3_proof_silv",
@@ -4086,9 +3878,7 @@
      "date_sold": "10 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-87b121e4edb190d4",
-     "shipping_price": 12.0,
-     "delivered_price": 532.0
+     "listing_id": "manual-87b121e4edb190d4"
     },
     {
      "coin_id": "s3_proof_silv",
@@ -4098,9 +3888,7 @@
      "date_sold": "10 Jul 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-72c9fb925479a737",
-     "shipping_price": 10.0,
-     "delivered_price": 260.0
+     "listing_id": "manual-72c9fb925479a737"
     },
     {
      "coin_id": "s3_proof_silv",
@@ -4115,15 +3903,53 @@
     },
     {
      "coin_id": "s3_proof_silv",
-     "title": "2026 $2 Bluey Coloured Silver Proof Coin | 12,000 Mintage",
-     "sale_price": 245.0,
+     "title": "2026 $2 BLUEY SILVER COLOURED PROOF COIN 12000 MINTAGE",
+     "sale_price": 329.0,
      "currency": "AU",
-     "date_sold": "01 Jun 2026",
+     "date_sold": "09 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-52df98a4767bda12",
-     "shipping_price": 15.0,
-     "delivered_price": 260.0
+     "listing_id": "manual-fa032f910d055488"
+    },
+    {
+     "coin_id": "s3_proof_silv",
+     "title": "Bluey 2026 $2 Coloured Silver Proof Coin- The Heeler Family.",
+     "sale_price": 330.0,
+     "currency": "AU",
+     "date_sold": "09 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-bc73465a28902fdf"
+    },
+    {
+     "coin_id": "s3_proof_silv",
+     "title": "2026 bluey coloured $2 proof coin (not silver)",
+     "sale_price": 175.0,
+     "currency": "AU",
+     "date_sold": "09 Jun 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-ff9c67e5d31631d4"
+    },
+    {
+     "coin_id": "s3_proof_silv",
+     "title": "2026 BLUEY SILVER PROOF COIN",
+     "sale_price": 245.0,
+     "currency": "AU",
+     "date_sold": "09 Jun 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-8288c3b81e3899b7"
+    },
+    {
+     "coin_id": "s3_proof_silv",
+     "title": "Bluey 2026 Silver Proof",
+     "sale_price": 230.0,
+     "currency": "AU",
+     "date_sold": "09 Jun 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-2325d41d90f99627"
     },
     {
      "coin_id": "s3_proof_silv",
@@ -4147,6 +3973,66 @@
      "listing_id": "318268223048",
      "link": "https://www.ebay.com.au/itm/318268223048?_skw=2026+%242+Bluey+coloured+silver+proof+coin&itmmeta=01KRXHGM18N79EQAE6QCYJ31HM&hash=item4a1a43ae48:g:SrAAAeSwnxZp7tMi&itmprp=enc%3AAQALAAAA4GfYFPkwiKCW4ZNSs2u11xAvv0RQ060pZ2dhD7g%2BBXahZyWL9UCkwNRknf5mxMmYO5std91EjqCJYpDRIpnA9Mfv4yRQENyqWR%2FZ9%2BvDFi2sYFbD6vVbQOB4iQ%2BmPpmhV9liPhbn8KOPR8Rk%2FYqNv0d88FauQmLA2T9CnwaNDrfXADCiFrBd9v4MS038%2BNj3pabaKuln8R5LozcclQNpVQHHN15OGrjqu3%2Fq21isj7cFspD9bbtxhaHrCOPkA0K2x15m134CEE1D3VlChxuiQWMfkNxsddMQaMT%2BQmTmts--%7Ctkp%3ABk9SR5rBwrHHZw",
      "shipping_price": 0.0
+    },
+    {
+     "coin_id": "s3_proof_silv",
+     "title": "2026 Bluey $2 Coloured Fine Silver Proof Coin - New Release",
+     "sale_price": 325.0,
+     "currency": "AU",
+     "date_sold": "07 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-b0a9500d87eb93d9"
+    },
+    {
+     "coin_id": "s3_proof_silv",
+     "title": "2026 Bluey silver proof $2 coin",
+     "sale_price": 375.0,
+     "currency": "AU",
+     "date_sold": "07 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-4fb957dfada7efb8"
+    },
+    {
+     "coin_id": "s3_proof_silv",
+     "title": "2026 Bluey $2 Silver proof",
+     "sale_price": 240.0,
+     "currency": "AU",
+     "date_sold": "07 Jun 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-0378a53177785d3d"
+    },
+    {
+     "coin_id": "s3_proof_silv",
+     "title": "2026 $2 Bluey Fine Silver Coloured Proof Coin",
+     "sale_price": 240.0,
+     "currency": "AU",
+     "date_sold": "07 Aug 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-f77681113f59c9e6"
+    },
+    {
+     "coin_id": "s3_proof_silv",
+     "title": "2026 $2 Bluey Coloured Silver Proof Coin",
+     "sale_price": 375.0,
+     "currency": "AU",
+     "date_sold": "06 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-f30731cb6c1415d9"
+    },
+    {
+     "coin_id": "s3_proof_silv",
+     "title": "Bluey 2026 $2 Coloured Silver Proof Coin",
+     "sale_price": 320.0,
+     "currency": "AU",
+     "date_sold": "06 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-a4734f93a43a4083"
     },
     {
      "coin_id": "s3_proof_silv",
@@ -4237,6 +4123,16 @@
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "147384402905",
      "link": "https://www.ebay.com.au/itm/147384402905"
+    },
+    {
+     "coin_id": "s3_proof_silv",
+     "title": "2026 $2 Bluey Coloured Silver Proof Coin | 12,000 Mintage",
+     "sale_price": 245.0,
+     "currency": "AU",
+     "date_sold": "01 Jun 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-52df98a4767bda12"
     }
    ]
   },
@@ -4281,39 +4177,13 @@
    "products": [
     {
      "coin_id": "s2_xmas_silv",
-     "title": "2025 $1 Bluey Christmas Silver Coloured Proof Coin",
-     "sale_price": 350.0,
-     "currency": "AU",
-     "date_sold": "05 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-74c6a0fd66426b81",
-     "shipping_price": 9.95,
-     "delivered_price": 359.95
-    },
-    {
-     "coin_id": "s2_xmas_silv",
-     "title": "2025 Bluey Christmas $1 Coloured Fine Silver Proof Coin",
-     "sale_price": 320.0,
-     "currency": "AU",
-     "date_sold": "03 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-d7ba6c1d3b8b1ad7",
-     "shipping_price": 11.5,
-     "delivered_price": 331.5
-    },
-    {
-     "coin_id": "s2_xmas_silv",
      "title": "2025 BLUEY CHRISTMAS $1 COLOURED FINE SILVER PROOF COIN",
      "sale_price": 295.0,
      "currency": "AU",
      "date_sold": "29 Oct 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-d55b35e231b2ae49",
-     "shipping_price": 12.0,
-     "delivered_price": 307.0
+     "listing_id": "manual-d55b35e231b2ae49"
     },
     {
      "coin_id": "s2_xmas_silv",
@@ -4458,29 +4328,27 @@
     },
     {
      "coin_id": "s2_xmas_silv",
-     "title": "Bluey 2025 Christmas $1 Coloured  Coin Fine Silver Proof +COA",
+     "title": "Bluey 2025 Christmas $1 Coloured Coin Fine Silver Proof +COA",
      "sale_price": 260.0,
      "currency": "AU",
      "date_sold": "24 Nov 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-a23929a0320b4109",
+     "listing_id": "manual-74c3b5902aecf772",
      "shipping_price": 8.26,
-     "price_basis": "Buy It Now",
-     "import_source": "user-pasted-sold-2026-11-27-christmas"
+     "price_basis": "Buy It Now"
     },
     {
      "coin_id": "s2_xmas_silv",
-     "title": "2025 Bluey Christmas $1 Coloured  Silver Proof UNC Coin in Bauble",
+     "title": "2025 Bluey Christmas $1 Coloured Silver Proof UNC Coin in Bauble",
      "sale_price": 295.0,
      "currency": "AU",
      "date_sold": "24 Nov 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-78b191f0af049649",
+     "listing_id": "manual-524da9922b74767c",
      "shipping_price": 4.9,
-     "price_basis": "Best Offer accepted",
-     "import_source": "user-pasted-sold-2026-11-27-christmas"
+     "price_basis": "Best Offer accepted"
     },
     {
      "coin_id": "s2_xmas_silv",
@@ -4502,9 +4370,7 @@
      "date_sold": "23 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-920d3e9e31bff194",
-     "shipping_price": 15.0,
-     "delivered_price": 294.0
+     "listing_id": "manual-920d3e9e31bff194"
     },
     {
      "coin_id": "s2_xmas_silv",
@@ -4926,6 +4792,16 @@
     },
     {
      "coin_id": "s2_xmas_silv",
+     "title": "2025 $1 Bluey Christmas Silver Coloured Proof Coin",
+     "sale_price": 350.0,
+     "currency": "AU",
+     "date_sold": "05 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-74c6a0fd66426b81"
+    },
+    {
+     "coin_id": "s2_xmas_silv",
      "title": "2025 AUSTRALIA RAM BLUEY CHRISTMAS $1 COLOURED FINE SILVER PROOF COIN -IN STOCK",
      "sale_price": 285.98,
      "currency": "AU",
@@ -4970,6 +4846,16 @@
      "listing_id": "manual-fc459474b55240be",
      "shipping_price": 15.0,
      "price_basis": "18 bids"
+    },
+    {
+     "coin_id": "s2_xmas_silv",
+     "title": "2025 Bluey Christmas $1 Coloured Fine Silver Proof Coin",
+     "sale_price": 320.0,
+     "currency": "AU",
+     "date_sold": "03 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-d7ba6c1d3b8b1ad7"
     },
     {
      "coin_id": "s2_xmas_silv",
@@ -5059,255 +4945,13 @@
    "products": [
     {
      "coin_id": "s3_folder",
-     "title": "2026 Bluey $2 UNC Collector Folder with sealed tube, plus 2 coloured till coins.",
-     "sale_price": 49.0,
-     "currency": "AU",
-     "date_sold": "09 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-99942cbc32a94f2d",
-     "shipping_price": 12.5,
-     "delivered_price": 61.5
-    },
-    {
-     "coin_id": "s3_folder",
-     "title": "Bluey 2026 UNOPENED 5 x $2 Coin Tube and Folder. In Hand and Ready to Ship",
-     "sale_price": 35.0,
-     "currency": "AU",
-     "date_sold": "09 Jul 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-b1fc9e33e3eebe65",
-     "shipping_price": 5.0,
-     "delivered_price": 40.0
-    },
-    {
-     "coin_id": "s3_folder",
-     "title": "2026 Bluey $2 5 Coin Set (Unopened tube set) with 2 UNC Till Coins + Folder",
-     "sale_price": 43.1,
-     "currency": "AU",
-     "date_sold": "08 Sep 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-ca3ea51c95b0a6b8",
-     "shipping_price": 10.0,
-     "delivered_price": 53.1
-    },
-    {
-     "coin_id": "s3_folder",
-     "title": "2026 Bluey FULL set $2 5-Coin Tube + 2*$2 Colour Till coin= 7 + Offical Folder",
-     "sale_price": 48.1,
-     "currency": "AU",
-     "date_sold": "08 Nov 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-3dad9ec6c26a3d5d"
-    },
-    {
-     "coin_id": "s3_folder",
-     "title": "2026 Bluey $2 Tube & Folder 7 Coin Set (Include 2 Coloured Till Change Coins)",
-     "sale_price": 20.25,
-     "currency": "AU",
-     "date_sold": "08 Nov 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-d07fa7d9f2ff3671",
-     "shipping_price": 15.0,
-     "delivered_price": 35.25
-    },
-    {
-     "coin_id": "s3_folder",
-     "title": "2026 Bluey $2 UNC Collector Folder with unsealed tube, + 2 coloured till coins",
-     "sale_price": 43.0,
-     "currency": "AU",
-     "date_sold": "08 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-5facc2591367b0e1",
-     "shipping_price": 12.5,
-     "delivered_price": 55.5
-    },
-    {
-     "coin_id": "s3_folder",
-     "title": "2026 Bluey $2 Uncirculated Collection Folder and Five-Coin Set in Tube In HAND",
-     "sale_price": 35.95,
-     "currency": "AU",
-     "date_sold": "07 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-7ddddde6adf7afef",
-     "shipping_price": 11.21,
-     "delivered_price": 47.16
-    },
-    {
-     "coin_id": "s3_folder",
-     "title": "2026 Bluey FULL set $2 5-Coin Tube + 2*$2 Colour Till coin= 7 + Offical Folder",
-     "sale_price": 44.5,
-     "currency": "AU",
-     "date_sold": "06 Sep 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-8f1afb5d9184b4f5"
-    },
-    {
-     "coin_id": "s3_folder",
-     "title": "2026 Bluey&Bingo Folder+Tube=(5x$2 coins)+ 2 coloured till coins**Complete Set**",
-     "sale_price": 43.1,
-     "currency": "AU",
-     "date_sold": "06 Sep 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-86e0f73553c7c178"
-    },
-    {
-     "coin_id": "s3_folder",
-     "title": "Sealed - 2026 $2 Bluey 7 Coin Set Tube & Folder + 2 Till Coloured Coins",
-     "sale_price": 57.5,
-     "currency": "AU",
-     "date_sold": "06 Nov 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-e549d0959170191b"
-    },
-    {
-     "coin_id": "s3_folder",
-     "title": "2026 Bluey 5 Coins Sealed Tube and Folder Plus 2 Coloured Till Coins",
-     "sale_price": 45.0,
-     "currency": "AU",
-     "date_sold": "06 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-8f555b1a0a313599",
-     "shipping_price": 12.0,
-     "delivered_price": 57.0
-    },
-    {
-     "coin_id": "s3_folder",
-     "title": "2026 Bluey folder with all seven $2 coins",
-     "sale_price": 47.5,
-     "currency": "AU",
-     "date_sold": "06 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-0a8389a91deef2c4",
-     "shipping_price": 8.5,
-     "delivered_price": 56.0
-    },
-    {
-     "coin_id": "s3_folder",
-     "title": "2026 Bluey folder with all seven $2 coins",
-     "sale_price": 52.5,
-     "currency": "AU",
-     "date_sold": "06 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-fade0f1ea7b19a58",
-     "shipping_price": 8.5,
-     "delivered_price": 61.0
-    },
-    {
-     "coin_id": "s3_folder",
-     "title": "2026 Bluey folder with all seven $2 coins",
-     "sale_price": 57.5,
-     "currency": "AU",
-     "date_sold": "06 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-8843c02d738d897e",
-     "shipping_price": 8.5,
-     "delivered_price": 66.0
-    },
-    {
-     "coin_id": "s3_folder",
-     "title": "2026 NEWEST RELEASE bluey folder with all 3 coloured coins",
-     "sale_price": 120.0,
-     "currency": "AU",
-     "date_sold": "06 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-c076ca0614f11103",
-     "shipping_price": 10.65,
-     "delivered_price": 130.65
-    },
-    {
-     "coin_id": "s3_folder",
-     "title": "2026 Bluey $2 Uncirculated Folder and seal-tube Set with two till coin Pre Order",
-     "sale_price": 69.0,
-     "currency": "AU",
-     "date_sold": "06 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-0372bae2e7d43a0a"
-    },
-    {
-     "coin_id": "s3_folder",
-     "title": "2026 Bluey $2 Uncirculated Folder and seal-tube Set 7 COINS FREE EXP SHIPPING",
-     "sale_price": 49.99,
-     "currency": "AU",
-     "date_sold": "05 Nov 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-33c9766a1093d396",
-     "shipping_price": 0.0,
-     "delivered_price": 49.99
-    },
-    {
-     "coin_id": "s3_folder",
-     "title": "2026 Bluey $2 Uncirculated Coin Folder & Five-Coin Tube Set RAM UNOPENED",
-     "sale_price": 38.0,
-     "currency": "AU",
-     "date_sold": "05 Nov 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-e4f0127907c2faa2",
-     "shipping_price": 8.26,
-     "delivered_price": 46.26
-    },
-    {
-     "coin_id": "s3_folder",
-     "title": "2026 Bluey $2 Uncirculated Folder and seal-tube Set",
-     "sale_price": 68.0,
-     "currency": "AU",
-     "date_sold": "05 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-9b088eb70714a26b",
-     "shipping_price": 10.0,
-     "delivered_price": 78.0
-    },
-    {
-     "coin_id": "s3_folder",
-     "title": "2026 BLUEY FOLDER & TUBE 5-COIN SET",
-     "sale_price": 50.0,
-     "currency": "AU",
-     "date_sold": "04 Nov 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-8fe592cd53360175"
-    },
-    {
-     "coin_id": "s3_folder",
-     "title": "2026 BLUEY $2 COMPLETE SET OF 7 COINS not 5 INCLUDE THE 2 COLOUR TILL COINS IN FOLDER",
-     "sale_price": 84.99,
-     "currency": "AU",
-     "date_sold": "04 Jun 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-876a523ce52c893c",
-     "shipping_price": 8.0,
-     "delivered_price": 92.99
-    },
-    {
-     "coin_id": "s3_folder",
      "title": "Sealed - 2026 $2 Bluey 5 Coin Set Tube & Folder + 2 Till Coloured Coins Total 7",
      "sale_price": 52.9,
      "currency": "AU",
      "date_sold": "31 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-3a96a1e131360f02",
-     "shipping_price": 10.0,
-     "delivered_price": 62.9
+     "listing_id": "manual-3a96a1e131360f02"
     },
     {
      "coin_id": "s3_folder",
@@ -5333,16 +4977,6 @@
     },
     {
      "coin_id": "s3_folder",
-     "title": "2026-Bluey FULL set $2 5-Coin Tube + 2*$2 Colour Till coin + Offical Folder",
-     "sale_price": 48.1,
-     "currency": "AU",
-     "date_sold": "03 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-63b67c5d697f6065"
-    },
-    {
-     "coin_id": "s3_folder",
      "title": "Bluey 2026 Folder and Tube Set + Two $2 Coloured Till Coins",
      "sale_price": 26.53,
      "currency": "AU",
@@ -5362,9 +4996,7 @@
      "date_sold": "28 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-a5939eb067977d5c",
-     "shipping_price": 12.0,
-     "delivered_price": 57.0
+     "listing_id": "manual-a5939eb067977d5c"
     },
     {
      "coin_id": "s3_folder",
@@ -5374,9 +5006,7 @@
      "date_sold": "28 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-6f8c3005f3143ab8",
-     "shipping_price": 8.5,
-     "delivered_price": 51.6
+     "listing_id": "manual-6f8c3005f3143ab8"
     },
     {
      "coin_id": "s3_folder",
@@ -5386,9 +5016,7 @@
      "date_sold": "27 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-88a8fb84c070601a",
-     "shipping_price": 0.0,
-     "delivered_price": 55.25
+     "listing_id": "manual-88a8fb84c070601a"
     },
     {
      "coin_id": "s3_folder",
@@ -5398,9 +5026,7 @@
      "date_sold": "27 Oct 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-a5bdacd45be77d55",
-     "shipping_price": 19.95,
-     "delivered_price": 211.4
+     "listing_id": "manual-a5bdacd45be77d55"
     },
     {
      "coin_id": "s3_folder",
@@ -5420,9 +5046,7 @@
      "date_sold": "25 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-2e342183fb1fdb09",
-     "shipping_price": 12.0,
-     "delivered_price": 48.0
+     "listing_id": "manual-2e342183fb1fdb09"
     },
     {
      "coin_id": "s3_folder",
@@ -5462,9 +5086,7 @@
      "date_sold": "25 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-adfa96eb558b02ca",
-     "shipping_price": 12.0,
-     "delivered_price": 33.0
+     "listing_id": "manual-adfa96eb558b02ca"
     },
     {
      "coin_id": "s3_folder",
@@ -5474,9 +5096,7 @@
      "date_sold": "25 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-2e95405ad7fa7009",
-     "shipping_price": 10.0,
-     "delivered_price": 40.0
+     "listing_id": "manual-2e95405ad7fa7009"
     },
     {
      "coin_id": "s3_folder",
@@ -5486,9 +5106,7 @@
      "date_sold": "24 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-8f596a71a24051d1",
-     "shipping_price": 8.88,
-     "delivered_price": 67.88
+     "listing_id": "manual-8f596a71a24051d1"
     },
     {
      "coin_id": "s3_folder",
@@ -5498,9 +5116,7 @@
      "date_sold": "24 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-67244c9d21ca1c18",
-     "shipping_price": 11.15,
-     "delivered_price": 71.15
+     "listing_id": "manual-67244c9d21ca1c18"
     },
     {
      "coin_id": "s3_folder",
@@ -5510,9 +5126,7 @@
      "date_sold": "24 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-64cd1e1b95c5a828",
-     "shipping_price": 3.2,
-     "delivered_price": 47.36
+     "listing_id": "manual-64cd1e1b95c5a828"
     },
     {
      "coin_id": "s3_folder",
@@ -5522,9 +5136,7 @@
      "date_sold": "23 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-80f6fa77de409721",
-     "shipping_price": 7.44,
-     "delivered_price": 67.44
+     "listing_id": "manual-80f6fa77de409721"
     },
     {
      "coin_id": "s3_folder",
@@ -5534,9 +5146,7 @@
      "date_sold": "23 Oct 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-6c2872603536ced2",
-     "shipping_price": 6.5,
-     "delivered_price": 54.9
+     "listing_id": "manual-6c2872603536ced2"
     },
     {
      "coin_id": "s3_folder",
@@ -5546,9 +5156,7 @@
      "date_sold": "23 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-fcbb9933ac01d642",
-     "shipping_price": 3.2,
-     "delivered_price": 47.36
+     "listing_id": "manual-fcbb9933ac01d642"
     },
     {
      "coin_id": "s3_folder",
@@ -5601,9 +5209,7 @@
      "date_sold": "21 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-e9fe9da2bfebf292",
-     "shipping_price": 8.5,
-     "delivered_price": 49.48
+     "listing_id": "manual-e9fe9da2bfebf292"
     },
     {
      "coin_id": "s3_folder",
@@ -5613,9 +5219,7 @@
      "date_sold": "21 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-57cabc2ffaf76112",
-     "shipping_price": 8.5,
-     "delivered_price": 51.6
+     "listing_id": "manual-57cabc2ffaf76112"
     },
     {
      "coin_id": "s3_folder",
@@ -5636,9 +5240,7 @@
      "date_sold": "20 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-50aacf492a7c2258",
-     "shipping_price": 12.0,
-     "delivered_price": 52.0
+     "listing_id": "manual-50aacf492a7c2258"
     },
     {
      "coin_id": "s3_folder",
@@ -5648,9 +5250,7 @@
      "date_sold": "20 Jul 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-dff8c84e3e593043",
-     "shipping_price": 10.0,
-     "delivered_price": 40.0
+     "listing_id": "manual-dff8c84e3e593043"
     },
     {
      "coin_id": "s3_folder",
@@ -5660,9 +5260,7 @@
      "date_sold": "20 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-f72fa148b0a34e19",
-     "shipping_price": 15.0,
-     "delivered_price": 79.3
+     "listing_id": "manual-f72fa148b0a34e19"
     },
     {
      "coin_id": "s3_folder",
@@ -5692,9 +5290,7 @@
      "date_sold": "19 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-a010653619a8622b",
-     "shipping_price": 7.44,
-     "delivered_price": 71.74
+     "listing_id": "manual-a010653619a8622b"
     },
     {
      "coin_id": "s3_folder",
@@ -5704,9 +5300,7 @@
      "date_sold": "19 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-8cf0db97636b74ad",
-     "shipping_price": 8.26,
-     "delivered_price": 45.25
+     "listing_id": "manual-8cf0db97636b74ad"
     },
     {
      "coin_id": "s3_folder",
@@ -5716,9 +5310,7 @@
      "date_sold": "19 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-67cfeb9a2381903f",
-     "shipping_price": 10.0,
-     "delivered_price": 58.4
+     "listing_id": "manual-67cfeb9a2381903f"
     },
     {
      "coin_id": "s3_folder",
@@ -5780,9 +5372,7 @@
      "date_sold": "17 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-f8087d925698c8de",
-     "shipping_price": 8.5,
-     "delivered_price": 51.6
+     "listing_id": "manual-f8087d925698c8de"
     },
     {
      "coin_id": "s3_folder",
@@ -5792,9 +5382,7 @@
      "date_sold": "17 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-efde92b61509f87e",
-     "shipping_price": 9.99,
-     "delivered_price": 44.99
+     "listing_id": "manual-efde92b61509f87e"
     },
     {
      "coin_id": "s3_folder",
@@ -5804,9 +5392,7 @@
      "date_sold": "17 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-a8401f5c17491b54",
-     "shipping_price": 10.0,
-     "delivered_price": 40.0
+     "listing_id": "manual-a8401f5c17491b54"
     },
     {
      "coin_id": "s3_folder",
@@ -5838,9 +5424,7 @@
      "date_sold": "17 Jul 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-fa5bd410046719f8",
-     "shipping_price": 10.0,
-     "delivered_price": 55.0
+     "listing_id": "manual-fa5bd410046719f8"
     },
     {
      "coin_id": "s3_folder",
@@ -5850,9 +5434,7 @@
      "date_sold": "16 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-e9eb46be9972f99b",
-     "shipping_price": 10.0,
-     "delivered_price": 60.0
+     "listing_id": "manual-e9eb46be9972f99b"
     },
     {
      "coin_id": "s3_folder",
@@ -5918,9 +5500,7 @@
      "date_sold": "14 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-dff0fce0f0f02213",
-     "shipping_price": 10.0,
-     "delivered_price": 60.0
+     "listing_id": "manual-dff0fce0f0f02213"
     },
     {
      "coin_id": "s3_folder",
@@ -5930,9 +5510,7 @@
      "date_sold": "14 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-04d5a3619173b66b",
-     "shipping_price": 0.0,
-     "delivered_price": 49.99
+     "listing_id": "manual-04d5a3619173b66b"
     },
     {
      "coin_id": "s3_folder",
@@ -5955,9 +5533,7 @@
      "date_sold": "14 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-fde29669afc3d9e7",
-     "shipping_price": 10.0,
-     "delivered_price": 31.08
+     "listing_id": "manual-fde29669afc3d9e7"
     },
     {
      "coin_id": "s3_folder",
@@ -5977,9 +5553,7 @@
      "date_sold": "14 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-8e005c7dd9cd3926",
-     "shipping_price": 7.99,
-     "delivered_price": 44.98
+     "listing_id": "manual-8e005c7dd9cd3926"
     },
     {
      "coin_id": "s3_folder",
@@ -6010,9 +5584,7 @@
      "date_sold": "13 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-3d185bdeffff087d",
-     "shipping_price": 0.0,
-     "delivered_price": 39.0
+     "listing_id": "manual-3d185bdeffff087d"
     },
     {
      "coin_id": "s3_folder",
@@ -6034,9 +5606,7 @@
      "date_sold": "13 Jun 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-c244831b715b1863",
-     "shipping_price": 12.5,
-     "delivered_price": 62.5
+     "listing_id": "manual-c244831b715b1863"
     },
     {
      "coin_id": "s3_folder",
@@ -6088,9 +5658,7 @@
      "date_sold": "12 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-bb61e9f12fb0115d",
-     "shipping_price": 9.7,
-     "delivered_price": 39.7
+     "listing_id": "manual-bb61e9f12fb0115d"
     },
     {
      "coin_id": "s3_folder",
@@ -6100,9 +5668,7 @@
      "date_sold": "12 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-8f042bbc49b18f55",
-     "shipping_price": 11.4,
-     "delivered_price": 60.4
+     "listing_id": "manual-8f042bbc49b18f55"
     },
     {
      "coin_id": "s3_folder",
@@ -6112,9 +5678,7 @@
      "date_sold": "12 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-154edd930ec49e28",
-     "shipping_price": 11.4,
-     "delivered_price": 61.3
+     "listing_id": "manual-154edd930ec49e28"
     },
     {
      "coin_id": "s3_folder",
@@ -6147,9 +5711,7 @@
      "date_sold": "11 Jul 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-fe967e99d33e36f6",
-     "shipping_price": 3.5,
-     "delivered_price": 103.45
+     "listing_id": "manual-fe967e99d33e36f6"
     },
     {
      "coin_id": "s3_folder",
@@ -6159,9 +5721,17 @@
      "date_sold": "10 Jul 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-505e504ba369ca1c",
-     "shipping_price": 11.0,
-     "delivered_price": 71.0
+     "listing_id": "manual-505e504ba369ca1c"
+    },
+    {
+     "coin_id": "s3_folder",
+     "title": "2026 Bluey $2 UNC Collector Folder with sealed tube, plus 2 coloured till coins.",
+     "sale_price": 49.0,
+     "currency": "AU",
+     "date_sold": "09 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-99942cbc32a94f2d"
     },
     {
      "coin_id": "s3_folder",
@@ -6184,6 +5754,56 @@
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "117184123920",
      "link": "https://www.ebay.com.au/itm/117184123920?_skw=2026+%242+Bluey+coin+collection+folder+set&itmmeta=01KRXHFSSFE6A2P6JYMXJTYZAE&hash=item1b48b7d410:g:GmEAAeSwU0pp~QQN&itmprp=enc%3AAQALAAAA4GfYFPkwiKCW4ZNSs2u11xCx%2FWlHr12bFXc1KHaOm5bGQxQQ8VvD0kHc2%2FoxcvGWxD0KNCeGAo7voBPi22fZACFhBLOS%2FzFM4wyh1lysZgfcHfxuUBKnnYHq74fAP2Tcts9GHueghcUTUsHIdqvWBHr5I76VgtiG9oHs8eARQDHR6D%2FV73iKdjQNhLM26S%2F4BolxMKbDQQn03eaJYSaFiaWtoN7j7xAaQfU4jI%2BKvRLUbTaf6JYVkjXzydqGc93Yd9J0krPyBaE1VvD%2BFlhIWxY8VpD1%2FQCte3FF2ZTVzWf8%7Ctkp%3ABk9SR5qdv7HHZw"
+    },
+    {
+     "coin_id": "s3_folder",
+     "title": "Bluey 2026 UNOPENED 5 x $2 Coin Tube and Folder. In Hand and Ready to Ship",
+     "sale_price": 35.0,
+     "currency": "AU",
+     "date_sold": "09 Jul 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-b1fc9e33e3eebe65"
+    },
+    {
+     "coin_id": "s3_folder",
+     "title": "2026 Bluey $2 5 Coin Set (Unopened tube set) with 2 UNC Till Coins + Folder",
+     "sale_price": 43.1,
+     "currency": "AU",
+     "date_sold": "08 Sep 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-ca3ea51c95b0a6b8"
+    },
+    {
+     "coin_id": "s3_folder",
+     "title": "2026 Bluey $2 Tube & Folder 7 Coin Set (Include 2 Coloured Till Change Coins)",
+     "sale_price": 20.25,
+     "currency": "AU",
+     "date_sold": "08 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-d07fa7d9f2ff3671"
+    },
+    {
+     "coin_id": "s3_folder",
+     "title": "2026 Bluey FULL set $2 5-Coin Tube + 2*$2 Colour Till coin= 7 + Offical Folder",
+     "sale_price": 48.1,
+     "currency": "AU",
+     "date_sold": "08 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-3dad9ec6c26a3d5d"
+    },
+    {
+     "coin_id": "s3_folder",
+     "title": "2026 Bluey $2 UNC Collector Folder with unsealed tube, + 2 coloured till coins",
+     "sale_price": 43.0,
+     "currency": "AU",
+     "date_sold": "08 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-5facc2591367b0e1"
     },
     {
      "coin_id": "s3_folder",
@@ -6221,6 +5841,16 @@
     },
     {
      "coin_id": "s3_folder",
+     "title": "2026 Bluey $2 Uncirculated Collection Folder and Five-Coin Set in Tube In HAND",
+     "sale_price": 35.95,
+     "currency": "AU",
+     "date_sold": "07 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-7ddddde6adf7afef"
+    },
+    {
+     "coin_id": "s3_folder",
      "title": "2026 Bluey $2 Uncirculated Coin Collection 5 x Coin Set + Folder ✅ In-Hand",
      "sale_price": 94.8,
      "currency": "AU",
@@ -6230,6 +5860,96 @@
      "listing_id": "198307635252",
      "link": "https://www.ebay.com.au/itm/198307635252?_skw=2026+%242+Bluey+coin+collection+folder+set&itmmeta=01KRXHFSSFYC4448GS1D45A9ZP&hash=item2e2c0e6034:g:Yq8AAeSw5D5p602i&itmprp=enc%3AAQALAAABAGfYFPkwiKCW4ZNSs2u11xA1X9tGx4IMYQBpEl2lWllaJuZ9y1XPRjJI%2BIlLhW6OvA4Bq2afU3w17WTPa11FwrXZ%2BNflQW779jmYTOsDx3rmMxKt102tYCXa%2F8pYvKn9sIM0%2FusaCcJdoEZNIF9DywzFBGKvhTlrUmMLv2u6aVRkYV2RasDodNxYWPf11%2Bmfk3obUXMnjJKDMULfawLh288%2BqgHD%2FrGq8tPynPu4zYAG5ewWVLXNoyuOovU1vmBncFAqj9SPm%2BHHmF4nScq18B8HKIGkLssbU%2Fo47nOYYfJYqdpOcWrmQ9%2BJc6b3l9kCLF5GQwKzmUyvHms18t%2FDlrI%3D%7Ctkp%3ABk9SR5ydv7HHZw",
      "shipping_price": 66.0
+    },
+    {
+     "coin_id": "s3_folder",
+     "title": "2026 Bluey FULL set $2 5-Coin Tube + 2*$2 Colour Till coin= 7 + Offical Folder",
+     "sale_price": 44.5,
+     "currency": "AU",
+     "date_sold": "06 Sep 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-8f1afb5d9184b4f5"
+    },
+    {
+     "coin_id": "s3_folder",
+     "title": "2026 Bluey&Bingo Folder+Tube=(5x$2 coins)+ 2 coloured till coins**Complete Set**",
+     "sale_price": 43.1,
+     "currency": "AU",
+     "date_sold": "06 Sep 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-86e0f73553c7c178"
+    },
+    {
+     "coin_id": "s3_folder",
+     "title": "Sealed - 2026 $2 Bluey 7 Coin Set Tube & Folder + 2 Till Coloured Coins",
+     "sale_price": 57.5,
+     "currency": "AU",
+     "date_sold": "06 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-e549d0959170191b"
+    },
+    {
+     "coin_id": "s3_folder",
+     "title": "2026 Bluey folder with all seven $2 coins",
+     "sale_price": 52.5,
+     "currency": "AU",
+     "date_sold": "06 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-fade0f1ea7b19a58"
+    },
+    {
+     "coin_id": "s3_folder",
+     "title": "2026 NEWEST RELEASE bluey folder with all 3 coloured coins",
+     "sale_price": 120.0,
+     "currency": "AU",
+     "date_sold": "06 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-c076ca0614f11103"
+    },
+    {
+     "coin_id": "s3_folder",
+     "title": "2026 Bluey 5 Coins Sealed Tube and Folder Plus 2 Coloured Till Coins",
+     "sale_price": 45.0,
+     "currency": "AU",
+     "date_sold": "06 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-8f555b1a0a313599"
+    },
+    {
+     "coin_id": "s3_folder",
+     "title": "2026 Bluey folder with all seven $2 coins",
+     "sale_price": 57.5,
+     "currency": "AU",
+     "date_sold": "06 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-8843c02d738d897e"
+    },
+    {
+     "coin_id": "s3_folder",
+     "title": "2026 Bluey folder with all seven $2 coins",
+     "sale_price": 47.5,
+     "currency": "AU",
+     "date_sold": "06 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-0a8389a91deef2c4"
+    },
+    {
+     "coin_id": "s3_folder",
+     "title": "2026 Bluey $2 Uncirculated Folder and seal-tube Set with two till coin Pre Order",
+     "sale_price": 69.0,
+     "currency": "AU",
+     "date_sold": "06 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-0372bae2e7d43a0a"
     },
     {
      "coin_id": "s3_folder",
@@ -6313,6 +6033,36 @@
     },
     {
      "coin_id": "s3_folder",
+     "title": "2026 Bluey $2 Uncirculated Coin Folder & Five-Coin Tube Set RAM UNOPENED",
+     "sale_price": 38.0,
+     "currency": "AU",
+     "date_sold": "05 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-e4f0127907c2faa2"
+    },
+    {
+     "coin_id": "s3_folder",
+     "title": "2026 Bluey $2 Uncirculated Folder and seal-tube Set 7 COINS FREE EXP SHIPPING",
+     "sale_price": 49.99,
+     "currency": "AU",
+     "date_sold": "05 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-33c9766a1093d396"
+    },
+    {
+     "coin_id": "s3_folder",
+     "title": "2026 Bluey $2 Uncirculated Folder and seal-tube Set",
+     "sale_price": 68.0,
+     "currency": "AU",
+     "date_sold": "05 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-9b088eb70714a26b"
+    },
+    {
+     "coin_id": "s3_folder",
      "title": "2026 Bluey $2 5 Coin Set Folder (Tube set) – INHAND – UNC Collection RAM",
      "sale_price": 143.94,
      "currency": "AU",
@@ -6334,6 +6084,16 @@
      "listing_id": "206239735172",
      "link": "https://www.ebay.com.au/itm/206239735172?_skw=2026+%242+Bluey+coin+collection+folder+set&itmmeta=01KRXHFSSFTCPC9XR0MVC4HCDE&hash=item3004d89d84:g:Jp4AAeSwfqVp3HQh&itmprp=enc%3AAQALAAAA4GfYFPkwiKCW4ZNSs2u11xDt7g9e%2BEa%2BwXinCeD01D6ohfVIu0hvagJ22BPoVXvhzu%2F1cU%2FbgOvrewn3uc0%2B47RQLiaV252K8YfT3vLyDIofQ7Zke7sQmNN001l70p4d8TsrvsG%2FlL4JKHsgwlCI8zElqesH8fRneXaN0PGNwJIzQRERraOgW%2F5gAp6mNXxrkEmeJTKm78HYmtc9YqDEevVPZmr8L9%2Bw2RDeHqnKK8w415F59MbYoTIBOOGjTO0uyVVbzzYfHau2S3w51%2FJiZzVkdMEiwu8JVEIfeksgHgGP%7Ctkp%3ABk9SR5ydv7HHZw",
      "shipping_price": 48.0
+    },
+    {
+     "coin_id": "s3_folder",
+     "title": "2026 BLUEY FOLDER & TUBE 5-COIN SET",
+     "sale_price": 50.0,
+     "currency": "AU",
+     "date_sold": "04 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-8fe592cd53360175"
     },
     {
      "coin_id": "s3_folder",
@@ -6359,6 +6119,16 @@
     },
     {
      "coin_id": "s3_folder",
+     "title": "2026 BLUEY $2 COMPLETE SET OF 7 COINS not 5 INCLUDE THE 2 COLOUR TILL COINS IN FOLDER",
+     "sale_price": 84.99,
+     "currency": "AU",
+     "date_sold": "04 Jun 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-876a523ce52c893c"
+    },
+    {
+     "coin_id": "s3_folder",
      "title": "2026 Bluey $2 UNC Collector Folder & 5 Coin Set in Sealed Tube in Hand",
      "sale_price": 49.95,
      "currency": "AU",
@@ -6366,6 +6136,16 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "manual-9f64c30d31310876"
+    },
+    {
+     "coin_id": "s3_folder",
+     "title": "2026-Bluey FULL set $2 5-Coin Tube + 2*$2 Colour Till coin + Offical Folder",
+     "sale_price": 48.1,
+     "currency": "AU",
+     "date_sold": "03 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-63b67c5d697f6065"
     },
     {
      "coin_id": "s3_folder",
@@ -6443,84 +6223,6 @@
    "products": [
     {
      "coin_id": "s3_proof_ab",
-     "title": "2026 Bluey $2 Coloured AlBr Proof Coin",
-     "sale_price": 230.0,
-     "currency": "AU",
-     "date_sold": "09 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-1ade0924dabd581a"
-    },
-    {
-     "coin_id": "s3_proof_ab",
-     "title": "2026 Bluey coloured $2 proof coin",
-     "sale_price": 205.0,
-     "currency": "AU",
-     "date_sold": "09 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-1fb8f57728389902",
-     "shipping_price": 12.0,
-     "delivered_price": 217.0
-    },
-    {
-     "coin_id": "s3_proof_ab",
-     "title": "2026 Bluey $2 coloured proof coin",
-     "sale_price": 215.0,
-     "currency": "AU",
-     "date_sold": "09 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-aeeb59e85330b186",
-     "shipping_price": 12.0,
-     "delivered_price": 227.0
-    },
-    {
-     "coin_id": "s3_proof_ab",
-     "title": "2026 Bluey $2 Coloured Proof Coin - New Release (10,500 mintage only)",
-     "sale_price": 225.0,
-     "currency": "AU",
-     "date_sold": "07 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-f942e366ef4b958e",
-     "shipping_price": 12.0,
-     "delivered_price": 237.0
-    },
-    {
-     "coin_id": "s3_proof_ab",
-     "title": "2026 Bluey $2 Coloured AlBr Proof Coin",
-     "sale_price": 249.99,
-     "currency": "AU",
-     "date_sold": "06 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-670633a2d3bbc4d1"
-    },
-    {
-     "coin_id": "s3_proof_ab",
-     "title": "2026 Bluey $2 Coloured AlBr Proof Coin",
-     "sale_price": 165.0,
-     "currency": "AU",
-     "date_sold": "06 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-5d51d5337deaafba",
-     "shipping_price": 10.0,
-     "delivered_price": 175.0
-    },
-    {
-     "coin_id": "s3_proof_ab",
-     "title": "2026 $2 Bluey Coloured AlBr Proof Coin 10,500 Low Mintage",
-     "sale_price": 175.0,
-     "currency": "AU",
-     "date_sold": "03 Jun 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-74976ca8537014fe"
-    },
-    {
-     "coin_id": "s3_proof_ab",
      "title": "2026 $2 Bluey COLOURED PROOF COIN - Mintage 10500 - Albr",
      "sale_price": 184.95,
      "currency": "AU",
@@ -6538,9 +6240,7 @@
      "date_sold": "27 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-872a60c1b1c0cdda",
-     "shipping_price": 10.0,
-     "delivered_price": 150.0
+     "listing_id": "manual-872a60c1b1c0cdda"
     },
     {
      "coin_id": "s3_proof_ab",
@@ -6582,9 +6282,7 @@
      "date_sold": "23 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-e6d207abd92799dc",
-     "shipping_price": 15.0,
-     "delivered_price": 190.0
+     "listing_id": "manual-e6d207abd92799dc"
     },
     {
      "coin_id": "s3_proof_ab",
@@ -6594,9 +6292,7 @@
      "date_sold": "23 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-557d86fafb0f342f",
-     "shipping_price": 15.0,
-     "delivered_price": 165.0
+     "listing_id": "manual-557d86fafb0f342f"
     },
     {
      "coin_id": "s3_proof_ab",
@@ -7060,9 +6756,7 @@
      "date_sold": "13 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-a0ffa449aa499962",
-     "shipping_price": 12.5,
-     "delivered_price": 192.49
+     "listing_id": "manual-a0ffa449aa499962"
     },
     {
      "coin_id": "s3_proof_ab",
@@ -7072,9 +6766,7 @@
      "date_sold": "13 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-3872f34e4378d75e",
-     "shipping_price": 12.0,
-     "delivered_price": 192.0
+     "listing_id": "manual-3872f34e4378d75e"
     },
     {
      "coin_id": "s3_proof_ab",
@@ -7084,9 +6776,7 @@
      "date_sold": "13 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-25d2c78f8e7eb28a",
-     "shipping_price": 12.0,
-     "delivered_price": 212.0
+     "listing_id": "manual-25d2c78f8e7eb28a"
     },
     {
      "coin_id": "s3_proof_ab",
@@ -7370,9 +7060,7 @@
      "date_sold": "10 Jun 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-4068d215387c06a3",
-     "shipping_price": 13.0,
-     "delivered_price": 192.0
+     "listing_id": "manual-4068d215387c06a3"
     },
     {
      "coin_id": "s3_proof_ab",
@@ -7384,6 +7072,36 @@
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "407062511390",
      "link": "https://www.ebay.com.au/itm/407062511390"
+    },
+    {
+     "coin_id": "s3_proof_ab",
+     "title": "2026 Bluey $2 coloured proof coin",
+     "sale_price": 215.0,
+     "currency": "AU",
+     "date_sold": "09 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-aeeb59e85330b186"
+    },
+    {
+     "coin_id": "s3_proof_ab",
+     "title": "2026 Bluey coloured $2 proof coin",
+     "sale_price": 205.0,
+     "currency": "AU",
+     "date_sold": "09 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-1fb8f57728389902"
+    },
+    {
+     "coin_id": "s3_proof_ab",
+     "title": "2026 Bluey $2 Coloured AlBr Proof Coin",
+     "sale_price": 230.0,
+     "currency": "AU",
+     "date_sold": "09 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-1ade0924dabd581a"
     },
     {
      "coin_id": "s3_proof_ab",
@@ -7443,6 +7161,36 @@
     },
     {
      "coin_id": "s3_proof_ab",
+     "title": "2026 Bluey $2 Coloured Proof Coin - New Release (10,500 mintage only)",
+     "sale_price": 225.0,
+     "currency": "AU",
+     "date_sold": "07 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-f942e366ef4b958e"
+    },
+    {
+     "coin_id": "s3_proof_ab",
+     "title": "2026 Bluey $2 Coloured AlBr Proof Coin",
+     "sale_price": 249.99,
+     "currency": "AU",
+     "date_sold": "06 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-670633a2d3bbc4d1"
+    },
+    {
+     "coin_id": "s3_proof_ab",
+     "title": "2026 Bluey $2 Coloured AlBr Proof Coin",
+     "sale_price": 165.0,
+     "currency": "AU",
+     "date_sold": "06 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-5d51d5337deaafba"
+    },
+    {
+     "coin_id": "s3_proof_ab",
      "title": "2026 Bluey $2 Coloured AlBr Proof Coin The Heeler Family",
      "sale_price": 171.0,
      "currency": "AU",
@@ -7451,6 +7199,16 @@
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "236973113687",
      "link": "https://www.ebay.com.au/itm/236973113687"
+    },
+    {
+     "coin_id": "s3_proof_ab",
+     "title": "2026 $2 Bluey Coloured AlBr Proof Coin 10,500 Low Mintage",
+     "sale_price": 175.0,
+     "currency": "AU",
+     "date_sold": "03 Jun 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-74976ca8537014fe"
     },
     {
      "coin_id": "s3_proof_ab",
@@ -7699,37 +7457,13 @@
    "products": [
     {
      "coin_id": "s1_coloured_insert_variant",
-     "title": "2024 $1 Bluey All 10-Coin in Official Folder Set with Coloured Coin",
-     "sale_price": 281.6,
-     "currency": "AU",
-     "date_sold": "07 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-33495514bff27f41",
-     "shipping_price": 16.39,
-     "delivered_price": 297.99
-    },
-    {
-     "coin_id": "s1_coloured_insert_variant",
-     "title": "2024 $1 Bluey Dollarbuck 10 Coin Set Uncirculated Tube & Folder Coloured Coin",
-     "sale_price": 375.0,
-     "currency": "AU",
-     "date_sold": "03 Nov 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-4242edbbad222612"
-    },
-    {
-     "coin_id": "s1_coloured_insert_variant",
      "title": "2024 BLUEY 10-COIN TUBE FOLDER SET- UNC w/ Limited Edition Colored Coin In-Hand",
      "sale_price": 260.0,
      "currency": "AU",
      "date_sold": "21 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-53b911a041818c71",
-     "shipping_price": 8.26,
-     "delivered_price": 268.26
+     "listing_id": "manual-53b911a041818c71"
     },
     {
      "coin_id": "s1_coloured_insert_variant",
@@ -7739,9 +7473,17 @@
      "date_sold": "11 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-da2a4834f5ae9151",
-     "shipping_price": 30.0,
-     "delivered_price": 295.7
+     "listing_id": "manual-da2a4834f5ae9151"
+    },
+    {
+     "coin_id": "s1_coloured_insert_variant",
+     "title": "2024 $1 Bluey All 10-Coin in Official Folder Set with Coloured Coin",
+     "sale_price": 281.6,
+     "currency": "AU",
+     "date_sold": "07 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-33495514bff27f41"
     },
     {
      "coin_id": "s1_coloured_insert_variant",
@@ -7762,6 +7504,16 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "manual-0003dbb0718fe3d0"
+    },
+    {
+     "coin_id": "s1_coloured_insert_variant",
+     "title": "2024 $1 Bluey Dollarbuck 10 Coin Set Uncirculated Tube & Folder Coloured Coin",
+     "sale_price": 375.0,
+     "currency": "AU",
+     "date_sold": "03 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-4242edbbad222612"
     }
    ]
   },
@@ -7828,18 +7580,6 @@
    "products": [
     {
      "coin_id": "s1_pnc_muffinsocks",
-     "title": "2024 Australia Bluey $1 Coin Privy Mark -PNC Stamp & Coin Cover Muffin & Socks",
-     "sale_price": 24.95,
-     "currency": "AU",
-     "date_sold": "02 Nov 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-8c45f2b45da6af6d",
-     "shipping_price": 8.95,
-     "delivered_price": 33.9
-    },
-    {
-     "coin_id": "s1_pnc_muffinsocks",
      "title": "2024 Bluey Postal Numismatic Covers PNC $1 UNC Bluey Coins (Muff & Socks)",
      "sale_price": 39.95,
      "currency": "AU",
@@ -7848,6 +7588,16 @@
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "manual-bf88105b2fa98843",
      "link": "https://www.ebay.com.au/itm/235762852101"
+    },
+    {
+     "coin_id": "s1_pnc_muffinsocks",
+     "title": "2024 Australia Bluey $1 Coin Privy Mark -PNC Stamp & Coin Cover Muffin & Socks",
+     "sale_price": 24.95,
+     "currency": "AU",
+     "date_sold": "02 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-8c45f2b45da6af6d"
     },
     {
      "coin_id": "s1_pnc_muffinsocks",
@@ -7927,9 +7677,7 @@
      "date_sold": "14 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-1472375a75f7aed2",
-     "shipping_price": 6.0,
-     "delivered_price": 40.95
+     "listing_id": "manual-1472375a75f7aed2"
     },
     {
      "coin_id": "s1_pnc_blueyfriends",
@@ -7939,9 +7687,7 @@
      "date_sold": "14 Apr 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-399805ff8ce12ca5",
-     "shipping_price": 10.0,
-     "delivered_price": 50.0
+     "listing_id": "manual-399805ff8ce12ca5"
     },
     {
      "coin_id": "s1_pnc_blueyfriends",
@@ -7966,9 +7712,7 @@
      "date_sold": "03 Nov 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-d2875511abdf76b3",
-     "shipping_price": 13.2,
-     "delivered_price": 48.2
+     "listing_id": "manual-d2875511abdf76b3"
     },
     {
      "coin_id": "s1_pnc_mumdad",
@@ -7997,47 +7741,13 @@
    "products": [
     {
      "coin_id": "s1_10_coin_folder_opened",
-     "title": "2024 AUSTRALIA BLUEY $1 10 Coin Set Complete Collection With Folder",
-     "sale_price": 110.0,
-     "currency": "AU",
-     "date_sold": "07 Nov 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-e0afda6e282fa217"
-    },
-    {
-     "coin_id": "s1_10_coin_folder_opened",
-     "title": "2024 $1 Bluey coins in place in Folder - COMPLETE SET",
-     "sale_price": 87.0,
-     "currency": "AU",
-     "date_sold": "06 Sep 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-3c2dff8df38a7dc5",
-     "shipping_price": 15.0,
-     "delivered_price": 102.0
-    },
-    {
-     "coin_id": "s1_10_coin_folder_opened",
-     "title": "2024 AUSTRALIA BLUEY $1 10 Coin Set Complete Collection With Folder - Rare!",
-     "sale_price": 149.1,
-     "currency": "AU",
-     "date_sold": "06 Nov 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-e9fe1ef1ebb2f5a2"
-    },
-    {
-     "coin_id": "s1_10_coin_folder_opened",
      "title": "3 x2024 $1 Bluey Dollarbuck Uncirculated 10-Coin Set With Opened Tube And Folder",
      "sale_price": 182.65,
      "currency": "AU",
      "date_sold": "31 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-09672b93ebbe176c",
-     "shipping_price": 17.82,
-     "delivered_price": 200.47
+     "listing_id": "manual-09672b93ebbe176c"
     },
     {
      "coin_id": "s1_10_coin_folder_opened",
@@ -8047,9 +7757,7 @@
      "date_sold": "30 Oct 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-8e133127cbe8dcaa",
-     "shipping_price": 9.6,
-     "delivered_price": 179.9
+     "listing_id": "manual-8e133127cbe8dcaa"
     },
     {
      "coin_id": "s1_10_coin_folder_opened",
@@ -8059,9 +7767,7 @@
      "date_sold": "23 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-d440e45815b2c70f",
-     "shipping_price": 9.6,
-     "delivered_price": 132.2
+     "listing_id": "manual-d440e45815b2c70f"
     },
     {
      "coin_id": "s1_10_coin_folder_opened",
@@ -8131,9 +7837,7 @@
      "date_sold": "19 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-912dcc49b8aa199a",
-     "shipping_price": 10.2,
-     "delivered_price": 127.5
+     "listing_id": "manual-912dcc49b8aa199a"
     },
     {
      "coin_id": "s1_10_coin_folder_opened",
@@ -8153,9 +7857,7 @@
      "date_sold": "15 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-d85466ae638659f6",
-     "shipping_price": 10.0,
-     "delivered_price": 116.7
+     "listing_id": "manual-d85466ae638659f6"
     },
     {
      "coin_id": "s1_10_coin_folder_opened",
@@ -8165,9 +7867,7 @@
      "date_sold": "15 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-ac62caa1ad3a9e7e",
-     "shipping_price": 17.82,
-     "delivered_price": 208.47
+     "listing_id": "manual-ac62caa1ad3a9e7e"
     },
     {
      "coin_id": "s1_10_coin_folder_opened",
@@ -8197,9 +7897,7 @@
      "date_sold": "12 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-bf3acfb4c696a245",
-     "shipping_price": 12.0,
-     "delivered_price": 122.0
+     "listing_id": "manual-bf3acfb4c696a245"
     },
     {
      "coin_id": "s1_10_coin_folder_opened",
@@ -8209,9 +7907,7 @@
      "date_sold": "11 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-532ea8294c896219",
-     "shipping_price": 34.53,
-     "delivered_price": 194.72
+     "listing_id": "manual-532ea8294c896219"
     },
     {
      "coin_id": "s1_10_coin_folder_opened",
@@ -8221,9 +7917,7 @@
      "date_sold": "11 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-da0023514e25daa8",
-     "shipping_price": 9.5,
-     "delivered_price": 184.04
+     "listing_id": "manual-da0023514e25daa8"
     },
     {
      "coin_id": "s1_10_coin_folder_opened",
@@ -8234,35 +7928,41 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "manual-68267c4dce4dc376"
+    },
+    {
+     "coin_id": "s1_10_coin_folder_opened",
+     "title": "2024 AUSTRALIA BLUEY $1 10 Coin Set Complete Collection With Folder",
+     "sale_price": 110.0,
+     "currency": "AU",
+     "date_sold": "07 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-e0afda6e282fa217"
+    },
+    {
+     "coin_id": "s1_10_coin_folder_opened",
+     "title": "2024 $1 Bluey coins in place in Folder - COMPLETE SET",
+     "sale_price": 87.0,
+     "currency": "AU",
+     "date_sold": "06 Sep 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-3c2dff8df38a7dc5"
+    },
+    {
+     "coin_id": "s1_10_coin_folder_opened",
+     "title": "2024 AUSTRALIA BLUEY $1 10 Coin Set Complete Collection With Folder - Rare!",
+     "sale_price": 149.1,
+     "currency": "AU",
+     "date_sold": "06 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-e9fe1ef1ebb2f5a2"
     }
    ]
   },
   "s1_impressions_pnc_colour": {
    "products": [
-    {
-     "coin_id": "s1_impressions_pnc_colour",
-     "title": "2024 $1 Coloured Bluey Limited Edition PNC",
-     "sale_price": 190.0,
-     "currency": "AU",
-     "date_sold": "08 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-8b133788d59216fe",
-     "shipping_price": 10.0,
-     "delivered_price": 200.0
-    },
-    {
-     "coin_id": "s1_impressions_pnc_colour",
-     "title": "ROYAL AUSTRALIAN MINT 2024 BLUEY BUCKS LIMITED EDITION COLOURED COIN $1 PNC 2554",
-     "sale_price": 180.0,
-     "currency": "AU",
-     "date_sold": "07 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-0b7ef9a6d63ab3be",
-     "shipping_price": 11.7,
-     "delivered_price": 191.7
-    },
     {
      "coin_id": "s1_impressions_pnc_colour",
      "title": "2024 Bluey Impressions Limited Edition Coloured Coin PNC #2917/3000",
@@ -8292,9 +7992,7 @@
      "date_sold": "30 Jun 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-c9d151e43918059d",
-     "shipping_price": 12.0,
-     "delivered_price": 222.0
+     "listing_id": "manual-c9d151e43918059d"
     },
     {
      "coin_id": "s1_impressions_pnc_colour",
@@ -8360,9 +8058,7 @@
      "date_sold": "17 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-efe9be171b9d0371",
-     "shipping_price": 10.0,
-     "delivered_price": 207.26
+     "listing_id": "manual-efe9be171b9d0371"
     },
     {
      "coin_id": "s1_impressions_pnc_colour",
@@ -8392,9 +8088,7 @@
      "date_sold": "16 Oct 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-276bc8376edf45be",
-     "shipping_price": 8.26,
-     "delivered_price": 210.36
+     "listing_id": "manual-276bc8376edf45be"
     },
     {
      "coin_id": "s1_impressions_pnc_colour",
@@ -8414,9 +8108,7 @@
      "date_sold": "11 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-fb5468b19d99899c",
-     "shipping_price": 12.0,
-     "delivered_price": 161.0
+     "listing_id": "manual-fb5468b19d99899c"
     },
     {
      "coin_id": "s1_impressions_pnc_colour",
@@ -8431,6 +8123,16 @@
     },
     {
      "coin_id": "s1_impressions_pnc_colour",
+     "title": "2024 $1 Coloured Bluey Limited Edition PNC",
+     "sale_price": 190.0,
+     "currency": "AU",
+     "date_sold": "08 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-8b133788d59216fe"
+    },
+    {
+     "coin_id": "s1_impressions_pnc_colour",
      "title": "ROYAL AUSTRALIAN MINT 2024 BLUEY BUCKS LIMITED EDITION COLOURED COIN $1 PNC 2554",
      "sale_price": 191.7,
      "currency": "AU",
@@ -8438,6 +8140,16 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "manual-f23f33f0fdbd1c2c"
+    },
+    {
+     "coin_id": "s1_impressions_pnc_colour",
+     "title": "ROYAL AUSTRALIAN MINT 2024 BLUEY BUCKS LIMITED EDITION COLOURED COIN $1 PNC 2554",
+     "sale_price": 180.0,
+     "currency": "AU",
+     "date_sold": "07 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-0b7ef9a6d63ab3be"
     },
     {
      "coin_id": "s1_impressions_pnc_colour",
@@ -8484,18 +8196,6 @@
   },
   "s1_impressions_pnc_2coin": {
    "products": [
-    {
-     "coin_id": "s1_impressions_pnc_2coin",
-     "title": "Royal Australian Mint 2024 Bluey Limited Edition Coloured 2 Coin $1 PNC",
-     "sale_price": 140.0,
-     "currency": "AU",
-     "date_sold": "06 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-992bbf7dcf33c1b4",
-     "shipping_price": 10.0,
-     "delivered_price": 150.0
-    },
     {
      "coin_id": "s1_impressions_pnc_2coin",
      "title": "RARE Australia BLUEY 2024 Two 2 COINS PNC COLOURED $1 LIMITED EDITION 1205/1300",
@@ -8559,6 +8259,16 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "manual-017c6efc945c767f"
+    },
+    {
+     "coin_id": "s1_impressions_pnc_2coin",
+     "title": "Royal Australian Mint 2024 Bluey Limited Edition Coloured 2 Coin $1 PNC",
+     "sale_price": 140.0,
+     "currency": "AU",
+     "date_sold": "06 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-992bbf7dcf33c1b4"
     },
     {
      "coin_id": "s1_impressions_pnc_2coin",
@@ -8632,66 +8342,6 @@
    "products": [
     {
      "coin_id": "s4_cricket_unc",
-     "title": "2027 AUSTRALIA COLOURED $1 BLUEY CRICKET DOLLAR UNCIRCULATED COIN -TRACKING POST",
-     "sale_price": 24.99,
-     "currency": "AU",
-     "date_sold": "06 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-09385be95dc70fbf",
-     "shipping_price": 6.99,
-     "delivered_price": 31.98
-    },
-    {
-     "coin_id": "s4_cricket_unc",
-     "title": "Australia 2027 $1 Bluey Cricket Coloured Uncirculated Coin, FREE POSTAGE",
-     "sale_price": 27.99,
-     "currency": "AU",
-     "date_sold": "05 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-8913b57956b1920e",
-     "shipping_price": 0.0,
-     "delivered_price": 27.99
-    },
-    {
-     "coin_id": "s4_cricket_unc",
-     "title": "2027 Royal Australian Mint $1 Coloured Uncirculated Coin - Bluey Cricket",
-     "sale_price": 25.0,
-     "currency": "AU",
-     "date_sold": "05 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-83cf08185ebd0db8",
-     "shipping_price": 7.5,
-     "delivered_price": 32.5
-    },
-    {
-     "coin_id": "s4_cricket_unc",
-     "title": "2027 $1 Bluey Cricket Coloured Uncirculated Coin",
-     "sale_price": 29.0,
-     "currency": "AU",
-     "date_sold": "04 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-b88faddfc9833a5a",
-     "shipping_price": 2.99,
-     "delivered_price": 31.99
-    },
-    {
-     "coin_id": "s4_cricket_unc",
-     "title": "Australia 2027 $1 Bluey Cricket Coloured Uncirculated Coin",
-     "sale_price": 24.95,
-     "currency": "AU",
-     "date_sold": "04 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-559ca35ba8a25220",
-     "shipping_price": 7.5,
-     "delivered_price": 32.45
-    },
-    {
-     "coin_id": "s4_cricket_unc",
      "title": "2027 Australia Bluey Cricket $1 Colour Aluminium-Bronze Uncirculated Coin",
      "sale_price": 23.95,
      "currency": "AU",
@@ -8738,9 +8388,7 @@
      "date_sold": "23 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-427b011068c8ac08",
-     "shipping_price": 8.95,
-     "delivered_price": 38.9
+     "listing_id": "manual-427b011068c8ac08"
     },
     {
      "coin_id": "s4_cricket_unc",
@@ -8762,9 +8410,7 @@
      "date_sold": "22 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-d8fbf05f9597f372",
-     "shipping_price": 9.0,
-     "delivered_price": 39.0
+     "listing_id": "manual-d8fbf05f9597f372"
     },
     {
      "coin_id": "s4_cricket_unc",
@@ -8777,18 +8423,6 @@
      "listing_id": "cricket-f32ca8401fd2cd846d794e80",
      "shipping_price": 6.63,
      "price_basis": "Buy It Now"
-    },
-    {
-     "coin_id": "s4_cricket_unc",
-     "title": "Australia 2027 Bluey Cricket. Coloured Uncirculated Coin .",
-     "sale_price": 24.99,
-     "currency": "AU",
-     "date_sold": "02 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-36f19c2d3882f1e2",
-     "shipping_price": 7.49,
-     "delivered_price": 32.48
     },
     {
      "coin_id": "s4_cricket_unc",
@@ -8852,13 +8486,13 @@
     },
     {
      "coin_id": "s4_cricket_unc",
-     "title": "AUSTRALIA 2027 COLOURED $1 BLUEY CRICKET DOLLAR UNCIRCULATED COIN -TRACKING POST",
-     "sale_price": 32.5,
+     "title": "2027 AUSTRALIA COLOURED $1 BLUEY CRICKET DOLLAR UNCIRCULATED COIN -TRACKING POST",
+     "sale_price": 24.99,
      "currency": "AU",
-     "date_sold": "01 Oct 2026",
+     "date_sold": "06 Oct 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-b3910cf0647e67a7"
+     "listing_id": "manual-09385be95dc70fbf"
     },
     {
      "coin_id": "s4_cricket_unc",
@@ -8871,6 +8505,66 @@
      "listing_id": "cricket-c3f9fc703ad3c44f2f14c57f",
      "shipping_price": 0.0,
      "price_basis": "Buy It Now"
+    },
+    {
+     "coin_id": "s4_cricket_unc",
+     "title": "Australia 2027 $1 Bluey Cricket Coloured Uncirculated Coin, FREE POSTAGE",
+     "sale_price": 27.99,
+     "currency": "AU",
+     "date_sold": "05 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-8913b57956b1920e"
+    },
+    {
+     "coin_id": "s4_cricket_unc",
+     "title": "2027 Royal Australian Mint $1 Coloured Uncirculated Coin - Bluey Cricket",
+     "sale_price": 25.0,
+     "currency": "AU",
+     "date_sold": "05 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-83cf08185ebd0db8"
+    },
+    {
+     "coin_id": "s4_cricket_unc",
+     "title": "2027 $1 Bluey Cricket Coloured Uncirculated Coin",
+     "sale_price": 29.0,
+     "currency": "AU",
+     "date_sold": "04 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-b88faddfc9833a5a"
+    },
+    {
+     "coin_id": "s4_cricket_unc",
+     "title": "Australia 2027 $1 Bluey Cricket Coloured Uncirculated Coin",
+     "sale_price": 24.95,
+     "currency": "AU",
+     "date_sold": "04 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-559ca35ba8a25220"
+    },
+    {
+     "coin_id": "s4_cricket_unc",
+     "title": "Australia 2027 Bluey Cricket. Coloured Uncirculated Coin .",
+     "sale_price": 24.99,
+     "currency": "AU",
+     "date_sold": "02 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-36f19c2d3882f1e2"
+    },
+    {
+     "coin_id": "s4_cricket_unc",
+     "title": "AUSTRALIA 2027 COLOURED $1 BLUEY CRICKET DOLLAR UNCIRCULATED COIN -TRACKING POST",
+     "sale_price": 32.5,
+     "currency": "AU",
+     "date_sold": "01 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-b3910cf0647e67a7"
     },
     {
      "coin_id": "s4_cricket_unc",
@@ -8888,26 +8582,6 @@
   },
   "s3_stamp_pack": {
    "products": [
-    {
-     "coin_id": "s3_stamp_pack",
-     "title": "2026 Bluey - Post Office Pack With 12 star shaped MyStamps",
-     "sale_price": 33.5,
-     "currency": "AU",
-     "date_sold": "05 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-fd9ed24997439a54"
-    },
-    {
-     "coin_id": "s3_stamp_pack",
-     "title": "Bluey Stamp Pack 2026",
-     "sale_price": 16.5,
-     "currency": "AU",
-     "date_sold": "04 Aug 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-b61996c3773f9da7"
-    },
     {
      "coin_id": "s3_stamp_pack",
      "title": "2026 Bluey Stamp Set",
@@ -8937,6 +8611,26 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "manual-9bd3cb80dc1a2e68"
+    },
+    {
+     "coin_id": "s3_stamp_pack",
+     "title": "2026 Bluey - Post Office Pack With 12 star shaped MyStamps",
+     "sale_price": 33.5,
+     "currency": "AU",
+     "date_sold": "05 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-fd9ed24997439a54"
+    },
+    {
+     "coin_id": "s3_stamp_pack",
+     "title": "Bluey Stamp Pack 2026",
+     "sale_price": 16.5,
+     "currency": "AU",
+     "date_sold": "04 Aug 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-b61996c3773f9da7"
     }
    ]
   },
@@ -8960,9 +8654,7 @@
      "date_sold": "29 Oct 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-1622c2f5f4744e2f",
-     "shipping_price": 9.6,
-     "delivered_price": 137.5
+     "listing_id": "manual-1622c2f5f4744e2f"
     },
     {
      "coin_id": "s1_10_coin_folder_set",
@@ -8972,9 +8664,7 @@
      "date_sold": "27 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-3b0cdbaa8a8ab29c",
-     "shipping_price": 12.0,
-     "delivered_price": 161.91
+     "listing_id": "manual-3b0cdbaa8a8ab29c"
     },
     {
      "coin_id": "s1_10_coin_folder_set",
@@ -8994,9 +8684,7 @@
      "date_sold": "26 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-6d2cae52bb1a0310",
-     "shipping_price": 5.0,
-     "delivered_price": 74.6
+     "listing_id": "manual-6d2cae52bb1a0310"
     },
     {
      "coin_id": "s1_10_coin_folder_set",
@@ -9016,9 +8704,7 @@
      "date_sold": "24 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-de5b01638535831f",
-     "shipping_price": 10.0,
-     "delivered_price": 110.0
+     "listing_id": "manual-de5b01638535831f"
     },
     {
      "coin_id": "s1_10_coin_folder_set",
@@ -9028,9 +8714,7 @@
      "date_sold": "23 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-21a934582c51537a",
-     "shipping_price": 11.15,
-     "delivered_price": 130.15
+     "listing_id": "manual-21a934582c51537a"
     },
     {
      "coin_id": "s1_10_coin_folder_set",
@@ -9051,9 +8735,7 @@
      "date_sold": "21 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-887bbbd680c78625",
-     "shipping_price": 9.7,
-     "delivered_price": 142.9
+     "listing_id": "manual-887bbbd680c78625"
     },
     {
      "coin_id": "s1_10_coin_folder_set",
@@ -9063,9 +8745,7 @@
      "date_sold": "16 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-4f13c838a8660ebd",
-     "shipping_price": 9.6,
-     "delivered_price": 169.3
+     "listing_id": "manual-4f13c838a8660ebd"
     },
     {
      "coin_id": "s1_10_coin_folder_set",
@@ -9116,9 +8796,7 @@
      "date_sold": "11 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-cbaed3c66c1fc820",
-     "shipping_price": 12.0,
-     "delivered_price": 192.9
+     "listing_id": "manual-cbaed3c66c1fc820"
     },
     {
      "coin_id": "s1_10_coin_folder_set",
@@ -9135,16 +8813,6 @@
   },
   "s1_auspost_stamp_pack": {
    "products": [
-    {
-     "coin_id": "s1_auspost_stamp_pack",
-     "title": "Australia 2024 Bluey Stamps $1.50 x 12 Postage Collector Pack+Large $1.50 Stamp",
-     "sale_price": 34.89,
-     "currency": "AU",
-     "date_sold": "09 Sep 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-e2cf6efde35295cd"
-    },
     {
      "coin_id": "s1_auspost_stamp_pack",
      "title": "NEW Bluey 2024 Stamp Pack EXCLUSIVE DESIGN $1.50 Stamp",
@@ -9176,6 +8844,16 @@
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "236035144049",
      "link": "https://www.ebay.com.au/itm/236035144049"
+    },
+    {
+     "coin_id": "s1_auspost_stamp_pack",
+     "title": "Australia 2024 Bluey Stamps $1.50 x 12 Postage Collector Pack+Large $1.50 Stamp",
+     "sale_price": 34.89,
+     "currency": "AU",
+     "date_sold": "09 Sep 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-e2cf6efde35295cd"
     }
    ]
   },
@@ -9359,18 +9037,6 @@
    "products": [
     {
      "coin_id": "s1_card_blueybingofriends",
-     "title": "2024 $1 Bluey buck coin in card -BLUEY, BINGO & FRIENDS - RAM envelope privymark",
-     "sale_price": 43.1,
-     "currency": "AU",
-     "date_sold": "06 Nov 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-cd53568c34d67b7a",
-     "shipping_price": 5.0,
-     "delivered_price": 48.1
-    },
-    {
-     "coin_id": "s1_card_blueybingofriends",
      "title": "2024 Bluey $1 Privy Mark Coin (Bingo & Friends) Uncirculated On Card",
      "sale_price": 20.0,
      "currency": "AU",
@@ -9412,23 +9078,21 @@
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "147408426831",
      "link": "https://www.ebay.com.au/itm/147408426831"
-    }
-   ]
-  },
-  "s1_card_blueyfriends": {
-   "products": [
+    },
     {
-     "coin_id": "s1_card_blueyfriends",
-     "title": "2024 $1 Bluey buck coin in card - BLUEY & FRIENDS - RAM envelope privymark",
+     "coin_id": "s1_card_blueybingofriends",
+     "title": "2024 $1 Bluey buck coin in card -BLUEY, BINGO & FRIENDS - RAM envelope privymark",
      "sale_price": 43.1,
      "currency": "AU",
      "date_sold": "06 Nov 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-4b7478f728712734",
-     "shipping_price": 5.0,
-     "delivered_price": 48.1
-    },
+     "listing_id": "manual-cd53568c34d67b7a"
+    }
+   ]
+  },
+  "s1_card_blueyfriends": {
+   "products": [
     {
      "coin_id": "s1_card_blueyfriends",
      "title": "2024 Bluey $1 Privy Mark Coin (Bluey & Friends) Uncirculated On Card",
@@ -9448,9 +9112,7 @@
      "date_sold": "21 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-28f1c47ea398873e",
-     "shipping_price": 0.0,
-     "delivered_price": 35.0
+     "listing_id": "manual-28f1c47ea398873e"
     },
     {
      "coin_id": "s1_card_blueyfriends",
@@ -9462,6 +9124,16 @@
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "147408425068",
      "link": "https://www.ebay.com.au/itm/147408425068"
+    },
+    {
+     "coin_id": "s1_card_blueyfriends",
+     "title": "2024 $1 Bluey buck coin in card - BLUEY & FRIENDS - RAM envelope privymark",
+     "sale_price": 43.1,
+     "currency": "AU",
+     "date_sold": "06 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-4b7478f728712734"
     },
     {
      "coin_id": "s1_card_blueyfriends",
@@ -9478,18 +9150,6 @@
   },
   "s1_card_grannies": {
    "products": [
-    {
-     "coin_id": "s1_card_grannies",
-     "title": "2024 Bluey $1 Privy Mark Coin in Card-The Grannies Uncirculated Free Shipping",
-     "sale_price": 59.0,
-     "currency": "AU",
-     "date_sold": "06 Nov 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-508e6e452912ba40",
-     "shipping_price": 0.0,
-     "delivered_price": 59.0
-    },
     {
      "coin_id": "s1_card_grannies",
      "title": "Australia $1 Privy Mark UNC Coin 2024 Bluey Dollar Buck in Card The Grannies",
@@ -9521,6 +9181,16 @@
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "147408428024",
      "link": "https://www.ebay.com.au/itm/147408428024"
+    },
+    {
+     "coin_id": "s1_card_grannies",
+     "title": "2024 Bluey $1 Privy Mark Coin in Card-The Grannies Uncirculated Free Shipping",
+     "sale_price": 59.0,
+     "currency": "AU",
+     "date_sold": "06 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-508e6e452912ba40"
     }
    ]
   },
@@ -9544,9 +9214,7 @@
      "date_sold": "23 Apr 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-317bbcd568dab295",
-     "shipping_price": 10.0,
-     "delivered_price": 50.0
+     "listing_id": "manual-317bbcd568dab295"
     },
     {
      "coin_id": "s1_card_heelers",
@@ -9574,18 +9242,6 @@
   },
   "s1_card_muffinsocks": {
    "products": [
-    {
-     "coin_id": "s1_card_muffinsocks",
-     "title": "2024 $1 Bluey Dollarbucks- Muffin And Socks 'ENVELOPE' Privymark Carded Coin",
-     "sale_price": 40.0,
-     "currency": "AU",
-     "date_sold": "07 Jun 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-16e96e30ccf25e00",
-     "shipping_price": 10.0,
-     "delivered_price": 50.0
-    },
     {
      "coin_id": "s1_card_muffinsocks",
      "title": "Australia $1 Privy Mark UNC Coin 2024 Bluey Dollar Buck in Card Muffin & Socks",
@@ -9618,6 +9274,16 @@
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "147408427538",
      "link": "https://www.ebay.com.au/itm/147408427538"
+    },
+    {
+     "coin_id": "s1_card_muffinsocks",
+     "title": "2024 $1 Bluey Dollarbucks- Muffin And Socks 'ENVELOPE' Privymark Carded Coin",
+     "sale_price": 40.0,
+     "currency": "AU",
+     "date_sold": "07 Jun 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-16e96e30ccf25e00"
     }
    ]
   },
@@ -9651,18 +9317,6 @@
    "products": [
     {
      "coin_id": "s1_card_radfrisky",
-     "title": "2024 Bluey Dollarbucks $1 Privy Mark Coin-in-Card – Rad & Frisky",
-     "sale_price": 30.0,
-     "currency": "AU",
-     "date_sold": "07 Jun 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-1146825f68a9b160",
-     "shipping_price": 5.4,
-     "delivered_price": 35.4
-    },
-    {
-     "coin_id": "s1_card_radfrisky",
      "title": "2024 BLUEY SINGLE CARD COIN - RAD & FRISKY PRIVY MARKED $1 COLLECTABLE COIN",
      "sale_price": 25.0,
      "currency": "AU",
@@ -9682,6 +9336,16 @@
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "147408428642",
      "link": "https://www.ebay.com.au/itm/147408428642"
+    },
+    {
+     "coin_id": "s1_card_radfrisky",
+     "title": "2024 Bluey Dollarbucks $1 Privy Mark Coin-in-Card – Rad & Frisky",
+     "sale_price": 30.0,
+     "currency": "AU",
+     "date_sold": "07 Jun 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-1146825f68a9b160"
     },
     {
      "coin_id": "s1_card_radfrisky",
@@ -9843,9 +9507,7 @@
      "date_sold": "30 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-c35a985f02862d9e",
-     "shipping_price": 9.6,
-     "delivered_price": 212.25
+     "listing_id": "manual-c35a985f02862d9e"
     },
     {
      "coin_id": "s1_impressions_pnc_3coin",
@@ -9856,18 +9518,6 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "manual-81436447148e98d9"
-    },
-    {
-     "coin_id": "s1_impressions_pnc_3coin",
-     "title": "Bluey 2024 Limited Edition Coloured 3-Coin Postal Numismatic Cover (PNC) #525",
-     "sale_price": 250.0,
-     "currency": "AU",
-     "date_sold": "03 Jul 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-46c37a7861f2836b",
-     "shipping_price": 12.0,
-     "delivered_price": 262.0
     },
     {
      "coin_id": "s1_impressions_pnc_3coin",
@@ -9888,9 +9538,7 @@
      "date_sold": "25 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-d8d60b61853f6422",
-     "shipping_price": 15.0,
-     "delivered_price": 214.99
+     "listing_id": "manual-d8d60b61853f6422"
     },
     {
      "coin_id": "s1_impressions_pnc_3coin",
@@ -9987,6 +9635,16 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "manual-6bc6c12433a40080"
+    },
+    {
+     "coin_id": "s1_impressions_pnc_3coin",
+     "title": "Bluey 2024 Limited Edition Coloured 3-Coin Postal Numismatic Cover (PNC) #525",
+     "sale_price": 250.0,
+     "currency": "AU",
+     "date_sold": "03 Jul 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-46c37a7861f2836b"
     }
    ]
   },
@@ -10000,9 +9658,7 @@
      "date_sold": "27 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-cbc6d028a686191c",
-     "shipping_price": 12.0,
-     "delivered_price": 31.0
+     "listing_id": "manual-cbc6d028a686191c"
     },
     {
      "coin_id": "s1_pnc_bingo",
@@ -10067,9 +9723,7 @@
      "date_sold": "27 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-763e4b347eb06fb2",
-     "shipping_price": 12.0,
-     "delivered_price": 31.5
+     "listing_id": "manual-763e4b347eb06fb2"
     },
     {
      "coin_id": "s1_pnc_grannies",
@@ -10079,9 +9733,7 @@
      "date_sold": "22 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-ce503336b92b4e6c",
-     "shipping_price": 10.15,
-     "delivered_price": 20.15
+     "listing_id": "manual-ce503336b92b4e6c"
     },
     {
      "coin_id": "s1_pnc_grannies",
@@ -10320,9 +9972,7 @@
      "date_sold": "20 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-db00ffa8b3e4120f",
-     "shipping_price": 12.0,
-     "delivered_price": 1112.0
+     "listing_id": "manual-db00ffa8b3e4120f"
     },
     {
      "coin_id": "s1_proof_silver",
@@ -10458,6 +10108,104 @@
     }
    ]
   },
+  "76604950": {
+   "products": [
+    {
+     "coin_id": "76604950",
+     "title": "2026 Bluey The Heelers $2 Coloured Proof PNC Limited Edition /200",
+     "sale_price": 220.0,
+     "currency": "AU",
+     "date_sold": "29 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "paste-20261130-76604950-22000a",
+     "shipping_price": 0.0,
+     "price_basis": "Buy It Now"
+    },
+    {
+     "coin_id": "76604950",
+     "title": "2026 Bluey The Heelers $2 Bronze Proof Coin Limited EDITION PNC Impressions 200",
+     "sale_price": 229.95,
+     "currency": "AU",
+     "date_sold": "27 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "paste-20261130-76604950-22995",
+     "shipping_price": 0.0,
+     "price_basis": "Buy It Now"
+    },
+    {
+     "coin_id": "76604950",
+     "title": "✅Confirmed Presale✅ Heelers Proof Limited-Edition Postal Numismatic Cover (PNC)",
+     "sale_price": 199.0,
+     "currency": "AU",
+     "date_sold": "25 Nov 2026",
+     "shipping_price": null,
+     "source_type": "user_pasted_search",
+     "import_source": "user-sold-paste-2026-11-27",
+     "import_id": "impressions-sold-paste-2026-11-27",
+     "record_status": "Retained",
+     "record_reason": "Paste row 18: dated eBay AU Sold result mapped to the official 2026 Impressions catalogue product; pasted sale mode was Buy It Now. Marketplace item ID and link were not present in the source paste.",
+     "best_offer": false,
+     "price_basis": "Buy It Now; displayed sale price and postage from dated Sold result",
+     "review_flag": "price-confirmed",
+     "source_row": 18
+    },
+    {
+     "coin_id": "76604950",
+     "title": "PRESALE 2026 Bluey The Heelers $2 Coloured Proof PNC Limited Edition /200",
+     "sale_price": 219.99,
+     "currency": "AU",
+     "date_sold": "24 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-d6869033f29f9e19"
+    },
+    {
+     "coin_id": "76604950",
+     "title": "pre-order 2026 Heelers $2 proof PNC /200",
+     "sale_price": 210.0,
+     "currency": "AU",
+     "date_sold": "24 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch4-d1fe9e8f8570bcda8046e574",
+     "shipping_price": 0.0,
+     "price_basis": "Best Offer (accepted price unknown)",
+     "value_eligible": false
+    },
+    {
+     "coin_id": "76604950",
+     "title": "Bluey: The Heelers Proof Limited Edition (PNC) /200 CONFIRMED PRESALE",
+     "sale_price": 260.0,
+     "currency": "AU",
+     "date_sold": "23 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch3-cb87d45a4f504c12a868f420",
+     "shipping_price": 0.0,
+     "price_basis": "Buy It Now",
+     "value_eligible": false
+    },
+    {
+     "coin_id": "76604950",
+     "title": "✅Confirmed Presale✅ Heelers Proof Limited-Edition Postal Numismatic Cover (PNC)",
+     "sale_price": 220.0,
+     "currency": "AU",
+     "date_sold": "23 Nov 2026",
+     "shipping_price": 8.26,
+     "source_type": "user_pasted_search",
+     "import_source": "user-sold-paste-2026-11-27",
+     "import_id": "impressions-sold-paste-2026-11-27",
+     "record_status": "Retained",
+     "record_reason": "Paste row 16: dated eBay AU Sold result mapped to the official 2026 Impressions catalogue product; pasted sale mode was Buy It Now. Marketplace item ID and link were not present in the source paste.",
+     "best_offer": false,
+     "price_basis": "Buy It Now; displayed sale price and postage from dated Sold result",
+     "review_flag": "price-confirmed",
+     "source_row": 16
+    }
+   ]
+  },
   "s3_babyrace_privy": {
    "products": [
     {
@@ -10580,9 +10328,7 @@
      "date_sold": "15 Jul 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-c6c03dc9711d8688",
-     "shipping_price": 12.5,
-     "delivered_price": 47.5
+     "listing_id": "manual-c6c03dc9711d8688"
     },
     {
      "title": "2026 Australian Bluey $2 Privy Mark Uncirculated Coin - Camping",
@@ -10734,25 +10480,13 @@
    "products": [
     {
      "coin_id": "s3_pin_granny",
-     "title": "Australia 2026 Bluey Bingo Stamp & Pin Cover - Granny Mobile",
-     "sale_price": 38.95,
-     "currency": "AU",
-     "date_sold": "07 Sep 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-23dfe15c7a9a8c76"
-    },
-    {
-     "coin_id": "s3_pin_granny",
      "title": "Bluey 2026 Pin Cover & Stamp set GRANNY MOBILE 652/3000",
      "sale_price": 27.12,
      "currency": "AU",
      "date_sold": "29 Oct 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-c9257281b27ac76f",
-     "shipping_price": 10.0,
-     "delivered_price": 37.12
+     "listing_id": "manual-c9257281b27ac76f"
     },
     {
      "coin_id": "s3_pin_granny",
@@ -10764,18 +10498,6 @@
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "267674197548",
      "link": "https://www.ebay.com.au/itm/267674197548"
-    },
-    {
-     "coin_id": "s3_pin_granny",
-     "title": "2026 Bluey Stamp and Pin Cover – Granny Mobile Only 3000 Limited Edition Covers",
-     "sale_price": 32.5,
-     "currency": "AU",
-     "date_sold": "02 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-634675cfcd24bbdb",
-     "shipping_price": 5.1,
-     "delivered_price": 37.6
     },
     {
      "coin_id": "s3_pin_granny",
@@ -10792,16 +10514,6 @@
     },
     {
      "coin_id": "s3_pin_granny",
-     "title": "2026 Australia PNC Bluey Granny Mobile Stamp & Pin Cover (Individually Numbered)",
-     "sale_price": 16.66,
-     "currency": "AU",
-     "date_sold": "02 Aug 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-be5e7f385fa3f777"
-    },
-    {
-     "coin_id": "s3_pin_granny",
      "title": "2026 Bluey - Granny Mobile- Pin cover, Mintage 3000",
      "sale_price": 28.5,
      "currency": "AU",
@@ -10810,6 +10522,36 @@
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "267702844459",
      "link": "https://www.ebay.com.au/itm/267702844459"
+    },
+    {
+     "coin_id": "s3_pin_granny",
+     "title": "Australia 2026 Bluey Bingo Stamp & Pin Cover - Granny Mobile",
+     "sale_price": 38.95,
+     "currency": "AU",
+     "date_sold": "07 Sep 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-23dfe15c7a9a8c76"
+    },
+    {
+     "coin_id": "s3_pin_granny",
+     "title": "2026 Bluey Stamp and Pin Cover – Granny Mobile Only 3000 Limited Edition Covers",
+     "sale_price": 32.5,
+     "currency": "AU",
+     "date_sold": "02 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-634675cfcd24bbdb"
+    },
+    {
+     "coin_id": "s3_pin_granny",
+     "title": "2026 Australia PNC Bluey Granny Mobile Stamp & Pin Cover (Individually Numbered)",
+     "sale_price": 16.66,
+     "currency": "AU",
+     "date_sold": "02 Aug 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-be5e7f385fa3f777"
     }
    ]
   },
@@ -10935,28 +10677,6 @@
    "products": [
     {
      "coin_id": "s3_sleepytime_insert",
-     "title": "2026 Bluey coloured SleepyTime Unc coin",
-     "sale_price": 188.0,
-     "currency": "AU",
-     "date_sold": "08 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-d348972af6ebdf1e",
-     "shipping_price": 12.0,
-     "delivered_price": 200.0
-    },
-    {
-     "coin_id": "s3_sleepytime_insert",
-     "title": "2026 Australia $2 Coin -Bluey Coloured Sleepytime - BU Coin",
-     "sale_price": 182.0,
-     "currency": "AU",
-     "date_sold": "07 Sep 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-1c0959ed81937ffd"
-    },
-    {
-     "coin_id": "s3_sleepytime_insert",
      "title": "2026 coloured sleepytime bluey coin in capsule uncirculated",
      "sale_price": 175.81,
      "currency": "AU",
@@ -11021,6 +10741,26 @@
     },
     {
      "coin_id": "s3_sleepytime_insert",
+     "title": "2026 Bluey coloured SleepyTime Unc coin",
+     "sale_price": 188.0,
+     "currency": "AU",
+     "date_sold": "08 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-d348972af6ebdf1e"
+    },
+    {
+     "coin_id": "s3_sleepytime_insert",
+     "title": "2026 Australia $2 Coin -Bluey Coloured Sleepytime - BU Coin",
+     "sale_price": 182.0,
+     "currency": "AU",
+     "date_sold": "07 Sep 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-1c0959ed81937ffd"
+    },
+    {
+     "coin_id": "s3_sleepytime_insert",
      "title": "Bluey Coloured Sleepytime 2026 Two Dollar $2 Coin Sleepy Time - Single Unc Coin",
      "sale_price": 186.2,
      "currency": "AU",
@@ -11045,40 +10785,6 @@
   },
   "s3_sleepytime_privy": {
    "products": [
-    {
-     "coin_id": "s3_sleepytime_privy",
-     "title": "2026 BLUEY SLEEPY TIME $2 Privy Mark Carded RAM Coin",
-     "sale_price": 20.82,
-     "currency": "AU",
-     "date_sold": "08 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-20f67d404bb0582c",
-     "shipping_price": 9.0,
-     "delivered_price": 29.82
-    },
-    {
-     "coin_id": "s3_sleepytime_privy",
-     "title": "⚪️UNC 2026 BLUEY SLEEPYTIME- $2 TWO DOLLAR CARDED COIN UNCIRCULATED⭐️PRIVY MARK",
-     "sale_price": 33.0,
-     "currency": "AU",
-     "date_sold": "07 Nov 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-622ebfe3cd2d68b9"
-    },
-    {
-     "coin_id": "s3_sleepytime_privy",
-     "title": "2026 Australian Bluey $2 Coin Privy Mark 💙 Sleepytime 😴 In Hand Free Post 📫",
-     "sale_price": 34.88,
-     "currency": "AU",
-     "date_sold": "05 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-f50527c38af0a349",
-     "shipping_price": 0.0,
-     "delivered_price": 34.88
-    },
     {
      "coin_id": "s3_sleepytime_privy",
      "title": "2026 Bluey Sleepytime Privy mark 2 Dollar coin in Card Australia",
@@ -11107,9 +10813,7 @@
      "date_sold": "21 Jun 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-a42d076485794b82",
-     "shipping_price": 10.0,
-     "delivered_price": 45.0
+     "listing_id": "manual-a42d076485794b82"
     },
     {
      "coin_id": "s3_sleepytime_privy",
@@ -11119,9 +10823,7 @@
      "date_sold": "19 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-a9a387db0ef5a79d",
-     "shipping_price": 12.5,
-     "delivered_price": 47.5
+     "listing_id": "manual-a9a387db0ef5a79d"
     },
     {
      "coin_id": "s3_sleepytime_privy",
@@ -11141,9 +10843,7 @@
      "date_sold": "13 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-f4293236898413e6",
-     "shipping_price": 9.7,
-     "delivered_price": 42.9
+     "listing_id": "manual-f4293236898413e6"
     },
     {
      "coin_id": "s3_sleepytime_privy",
@@ -11153,9 +10853,37 @@
      "date_sold": "12 Oct 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-0e99d529de1e0840",
-     "shipping_price": 7.95,
-     "delivered_price": 37.9
+     "listing_id": "manual-0e99d529de1e0840"
+    },
+    {
+     "coin_id": "s3_sleepytime_privy",
+     "title": "2026 BLUEY SLEEPY TIME $2 Privy Mark Carded RAM Coin",
+     "sale_price": 20.82,
+     "currency": "AU",
+     "date_sold": "08 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-20f67d404bb0582c"
+    },
+    {
+     "coin_id": "s3_sleepytime_privy",
+     "title": "⚪️UNC 2026 BLUEY SLEEPYTIME- $2 TWO DOLLAR CARDED COIN UNCIRCULATED⭐️PRIVY MARK",
+     "sale_price": 33.0,
+     "currency": "AU",
+     "date_sold": "07 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-622ebfe3cd2d68b9"
+    },
+    {
+     "coin_id": "s3_sleepytime_privy",
+     "title": "2026 Australian Bluey $2 Coin Privy Mark 💙 Sleepytime 😴 In Hand Free Post 📫",
+     "sale_price": 34.88,
+     "currency": "AU",
+     "date_sold": "05 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-f50527c38af0a349"
     },
     {
      "coin_id": "s3_sleepytime_privy",
@@ -11165,48 +10893,12 @@
      "date_sold": "01 Nov 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-5741309fa9312d85",
-     "shipping_price": 8.26,
-     "delivered_price": 35.46
+     "listing_id": "manual-5741309fa9312d85"
     }
    ]
   },
   "s3_till_bingo": {
    "products": [
-    {
-     "coin_id": "s3_till_bingo",
-     "title": "2026 $2 BLUEY COLOURED TILL COIN PAIR (BINGO & BLUEY)",
-     "sale_price": 18.0,
-     "currency": "AU",
-     "date_sold": "08 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-4f90e677df0e3b7a",
-     "shipping_price": 7.0,
-     "delivered_price": 25.0
-    },
-    {
-     "coin_id": "s3_till_bingo",
-     "title": "2026 Bluey $2 Bluey & Bingo Coloured aUNC Coins Set Till Design 2 x Coins.",
-     "sale_price": 10.0,
-     "currency": "AU",
-     "date_sold": "04 Aug 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-57f4badfe1c42704",
-     "shipping_price": 8.0,
-     "delivered_price": 18.0
-    },
-    {
-     "coin_id": "s3_till_bingo",
-     "title": "2026 Bluey $2 Dollar Bucks Coloured Coin - Bingo - Hooray - CIRC",
-     "sale_price": 6.95,
-     "currency": "AU",
-     "date_sold": "03 Aug 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-8cbdc9bd9241bded"
-    },
     {
      "coin_id": "s3_till_bingo",
      "title": "2026 Bluey 10 x $2 UNC COLOURED TILL COINS (5 BLUEY & 5 BINGO)",
@@ -11239,9 +10931,7 @@
      "date_sold": "25 Jul 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-128aaf037324916e",
-     "shipping_price": 10.0,
-     "delivered_price": 20.0
+     "listing_id": "manual-128aaf037324916e"
     },
     {
      "coin_id": "s3_till_bingo",
@@ -11261,9 +10951,7 @@
      "date_sold": "20 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-f6be0a6dc5279f3e",
-     "shipping_price": 8.0,
-     "delivered_price": 27.98
+     "listing_id": "manual-f6be0a6dc5279f3e"
     },
     {
      "coin_id": "s3_till_bingo",
@@ -11284,9 +10972,7 @@
      "date_sold": "18 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-5018aa6a1e93633e",
-     "shipping_price": 9.0,
-     "delivered_price": 24.0
+     "listing_id": "manual-5018aa6a1e93633e"
     },
     {
      "coin_id": "s3_till_bingo",
@@ -11338,9 +11024,7 @@
      "date_sold": "14 Jun 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-0b3925dfb37c1396",
-     "shipping_price": 10.0,
-     "delivered_price": 26.0
+     "listing_id": "manual-0b3925dfb37c1396"
     },
     {
      "coin_id": "s3_till_bingo",
@@ -11350,9 +11034,7 @@
      "date_sold": "13 Jun 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-ad49bec239f0eb0f",
-     "shipping_price": 10.5,
-     "delivered_price": 25.5
+     "listing_id": "manual-ad49bec239f0eb0f"
     },
     {
      "coin_id": "s3_till_bingo",
@@ -11372,9 +11054,17 @@
      "date_sold": "10 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-2df48e41d0ed0d6d",
-     "shipping_price": 10.0,
-     "delivered_price": 25.0
+     "listing_id": "manual-2df48e41d0ed0d6d"
+    },
+    {
+     "coin_id": "s3_till_bingo",
+     "title": "2026 $2 BLUEY COLOURED TILL COIN PAIR (BINGO & BLUEY)",
+     "sale_price": 18.0,
+     "currency": "AU",
+     "date_sold": "08 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-4f90e677df0e3b7a"
     },
     {
      "coin_id": "s3_till_bingo",
@@ -11400,6 +11090,26 @@
     },
     {
      "coin_id": "s3_till_bingo",
+     "title": "2026 Bluey $2 Bluey & Bingo Coloured aUNC Coins Set Till Design 2 x Coins.",
+     "sale_price": 10.0,
+     "currency": "AU",
+     "date_sold": "04 Aug 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-57f4badfe1c42704"
+    },
+    {
+     "coin_id": "s3_till_bingo",
+     "title": "2026 Bluey $2 Dollar Bucks Coloured Coin - Bingo - Hooray - CIRC",
+     "sale_price": 6.95,
+     "currency": "AU",
+     "date_sold": "03 Aug 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-8cbdc9bd9241bded"
+    },
+    {
+     "coin_id": "s3_till_bingo",
      "title": "2026 $2 BLUEY COLOURED TILL COIN ( Bingo ) UNCIRCULATED 🔥 FREE POSTAGE",
      "sale_price": 7.99,
      "currency": "AU",
@@ -11413,28 +11123,6 @@
   },
   "s3_till_bluey": {
    "products": [
-    {
-     "coin_id": "s3_till_bluey",
-     "title": "2026 $2 Bluey Coloured Coins (till coins)",
-     "sale_price": 15.0,
-     "currency": "AU",
-     "date_sold": "08 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-ab649ad8d041205a",
-     "shipping_price": 9.0,
-     "delivered_price": 24.0
-    },
-    {
-     "coin_id": "s3_till_bluey",
-     "title": "2026 Bluey $2 Dollar Bucks Coin Collection - Bluey - for Real Life",
-     "sale_price": 5.9,
-     "currency": "AU",
-     "date_sold": "05 Sep 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-affa0680c71eb0ba"
-    },
     {
      "coin_id": "s3_till_bluey",
      "title": "2026 $2 BLUEY COLOURED TILL COIN ( Bluey ) UNCIRCULATED 🔥 FREE POSTAGE",
@@ -11485,9 +11173,27 @@
      "date_sold": "15 Jun 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-a6c454218f9ea002",
-     "shipping_price": 10.0,
-     "delivered_price": 40.0
+     "listing_id": "manual-a6c454218f9ea002"
+    },
+    {
+     "coin_id": "s3_till_bluey",
+     "title": "2026 $2 Bluey Coloured Coins (till coins)",
+     "sale_price": 15.0,
+     "currency": "AU",
+     "date_sold": "08 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-ab649ad8d041205a"
+    },
+    {
+     "coin_id": "s3_till_bluey",
+     "title": "2026 Bluey $2 Dollar Bucks Coin Collection - Bluey - for Real Life",
+     "sale_price": 5.9,
+     "currency": "AU",
+     "date_sold": "05 Sep 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-affa0680c71eb0ba"
     }
    ]
   },
@@ -11502,16 +11208,6 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "manual-56693020091545a9"
-    },
-    {
-     "coin_id": "s3_pin_sleepytime",
-     "title": "2026 Australia PNC Bluey Sleepytime Stamp & Pin Cover (Individually Numbered)",
-     "sale_price": 21.9,
-     "currency": "AU",
-     "date_sold": "02 Aug 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-a8c228bc42a43f1e"
     },
     {
      "coin_id": "s3_pin_sleepytime",
@@ -11532,6 +11228,16 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "manual-0fec07bdfde08f38"
+    },
+    {
+     "coin_id": "s3_pin_sleepytime",
+     "title": "2026 Australia PNC Bluey Sleepytime Stamp & Pin Cover (Individually Numbered)",
+     "sale_price": 21.9,
+     "currency": "AU",
+     "date_sold": "02 Aug 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-a8c228bc42a43f1e"
     }
    ]
   },
@@ -11551,40 +11257,6 @@
   },
   "s3_sleepytime": {
    "products": [
-    {
-     "coin_id": "s3_sleepytime",
-     "title": "2026 BLUEY SLEEPY TIME $2 Privy Mark Carded RAM Coin",
-     "sale_price": 20.82,
-     "currency": "AU",
-     "date_sold": "08 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-6664e97901e0b935",
-     "shipping_price": 9.0,
-     "delivered_price": 29.82
-    },
-    {
-     "coin_id": "s3_sleepytime",
-     "title": "⚪️UNC 2026 BLUEY SLEEPYTIME- $2 TWO DOLLAR CARDED COIN UNCIRCULATED⭐️PRIVY MARK",
-     "sale_price": 33.0,
-     "currency": "AU",
-     "date_sold": "07 Nov 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-5980800ca0cd7b10"
-    },
-    {
-     "coin_id": "s3_sleepytime",
-     "title": "2026 Australian Bluey $2 Coin Privy Mark 💙 Sleepytime 😴 In Hand Free Post 📫",
-     "sale_price": 34.88,
-     "currency": "AU",
-     "date_sold": "05 Oct 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-5218c854e02fcd3d",
-     "shipping_price": 0.0,
-     "delivered_price": 34.88
-    },
     {
      "coin_id": "s3_sleepytime",
      "title": "2026 Bluey Sleepytime Privy mark 2 Dollar coin in Card Australia",
@@ -11623,9 +11295,7 @@
      "date_sold": "13 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-b280b21822d2dcb6",
-     "shipping_price": 9.7,
-     "delivered_price": 42.9
+     "listing_id": "manual-b280b21822d2dcb6"
     },
     {
      "coin_id": "s3_sleepytime",
@@ -11635,9 +11305,37 @@
      "date_sold": "12 Oct 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-5a3e38250dd2751a",
-     "shipping_price": 7.95,
-     "delivered_price": 37.9
+     "listing_id": "manual-5a3e38250dd2751a"
+    },
+    {
+     "coin_id": "s3_sleepytime",
+     "title": "2026 BLUEY SLEEPY TIME $2 Privy Mark Carded RAM Coin",
+     "sale_price": 20.82,
+     "currency": "AU",
+     "date_sold": "08 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-6664e97901e0b935"
+    },
+    {
+     "coin_id": "s3_sleepytime",
+     "title": "⚪️UNC 2026 BLUEY SLEEPYTIME- $2 TWO DOLLAR CARDED COIN UNCIRCULATED⭐️PRIVY MARK",
+     "sale_price": 33.0,
+     "currency": "AU",
+     "date_sold": "07 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-5980800ca0cd7b10"
+    },
+    {
+     "coin_id": "s3_sleepytime",
+     "title": "2026 Australian Bluey $2 Coin Privy Mark 💙 Sleepytime 😴 In Hand Free Post 📫",
+     "sale_price": 34.88,
+     "currency": "AU",
+     "date_sold": "05 Oct 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-5218c854e02fcd3d"
     },
     {
      "coin_id": "s3_sleepytime",
@@ -11647,9 +11345,7 @@
      "date_sold": "01 Nov 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-03504a4d1b284144",
-     "shipping_price": 8.26,
-     "delivered_price": 35.46
+     "listing_id": "manual-03504a4d1b284144"
     }
    ]
   },
@@ -11707,9 +11403,7 @@
      "date_sold": "17 Jun 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-eb7adcb860971de8",
-     "shipping_price": 9.5,
-     "delivered_price": 299.5
+     "listing_id": "manual-eb7adcb860971de8"
     },
     {
      "coin_id": "s1_pnc_set_ten",
@@ -11719,9 +11413,7 @@
      "date_sold": "16 Apr 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-b5d40759e6c68274",
-     "shipping_price": 10.0,
-     "delivered_price": 360.0
+     "listing_id": "manual-b5d40759e6c68274"
     },
     {
      "coin_id": "s1_pnc_set_ten",
@@ -11745,9 +11437,7 @@
      "date_sold": "27 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-a8a943e4bcf18087",
-     "shipping_price": 12.0,
-     "delivered_price": 32.5
+     "listing_id": "manual-a8a943e4bcf18087"
     },
     {
      "coin_id": "s1_pnc_radfrisky",
@@ -11829,9 +11519,7 @@
      "date_sold": "14 Apr 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-e3e422ae11336431",
-     "shipping_price": 10.0,
-     "delivered_price": 50.0
+     "listing_id": "manual-e3e422ae11336431"
     },
     {
      "coin_id": "s1_pnc_blueybingofriends",
@@ -11849,39 +11537,13 @@
    "products": [
     {
      "coin_id": "s3_folder_opened",
-     "title": "Opened - 2026 $2 Bluey 7 X Coin Set OPENED Tube & Folder + 2 Till Coloured Coins",
-     "sale_price": 39.5,
-     "currency": "AU",
-     "date_sold": "09 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-c10adec833c40169",
-     "shipping_price": 9.95,
-     "delivered_price": 49.45
-    },
-    {
-     "coin_id": "s3_folder_opened",
-     "title": "2026 BLUEY $2 x 5 Coin Complete Set - Collectable Folder and opened tube w/till",
-     "sale_price": 44.0,
-     "currency": "AU",
-     "date_sold": "05 Sep 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-f061505414ce08df",
-     "shipping_price": 10.9,
-     "delivered_price": 54.9
-    },
-    {
-     "coin_id": "s3_folder_opened",
      "title": "2026 $2 Bluey Opened Tube/Folder set INCLUDES 2 x TILL COINS",
      "sale_price": 39.0,
      "currency": "AU",
      "date_sold": "30 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-950b1aeef4d7b0a6",
-     "shipping_price": 12.0,
-     "delivered_price": 51.0
+     "listing_id": "manual-950b1aeef4d7b0a6"
     },
     {
      "coin_id": "s3_folder_opened",
@@ -11891,21 +11553,7 @@
      "date_sold": "30 Oct 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-b0c735a539141876",
-     "shipping_price": 12.0,
-     "delivered_price": 42.0
-    },
-    {
-     "coin_id": "s3_folder_opened",
-     "title": "2026 $2 Bluey - Folder/Tube ✨RRP + FREE Till Coins In Capsules ✨OPENED",
-     "sale_price": 34.0,
-     "currency": "AU",
-     "date_sold": "03 Nov 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-4e29e4c17a92da50",
-     "shipping_price": 12.0,
-     "delivered_price": 46.0
+     "listing_id": "manual-b0c735a539141876"
     },
     {
      "coin_id": "s3_folder_opened",
@@ -11925,9 +11573,7 @@
      "date_sold": "25 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-61ea5b15e3189e07",
-     "shipping_price": 9.95,
-     "delivered_price": 47.95
+     "listing_id": "manual-61ea5b15e3189e07"
     },
     {
      "coin_id": "s3_folder_opened",
@@ -11937,9 +11583,7 @@
      "date_sold": "24 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-75265dbd8bd8b2ce",
-     "shipping_price": 10.5,
-     "delivered_price": 40.5
+     "listing_id": "manual-75265dbd8bd8b2ce"
     },
     {
      "coin_id": "s3_folder_opened",
@@ -11949,9 +11593,7 @@
      "date_sold": "23 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-6e5801eaba9a4bb7",
-     "shipping_price": 9.5,
-     "delivered_price": 30.04
+     "listing_id": "manual-6e5801eaba9a4bb7"
     },
     {
      "coin_id": "s3_folder_opened",
@@ -11961,9 +11603,7 @@
      "date_sold": "21 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-be27a1ed49aca169",
-     "shipping_price": 10.8,
-     "delivered_price": 57.8
+     "listing_id": "manual-be27a1ed49aca169"
     },
     {
      "coin_id": "s3_folder_opened",
@@ -11973,9 +11613,7 @@
      "date_sold": "20 Oct 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-ae39f38983db8d7b",
-     "shipping_price": 10.0,
-     "delivered_price": 43.0
+     "listing_id": "manual-ae39f38983db8d7b"
     },
     {
      "coin_id": "s3_folder_opened",
@@ -11985,9 +11623,7 @@
      "date_sold": "19 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-29f43d6581b6ae8a",
-     "shipping_price": 12.0,
-     "delivered_price": 29.0
+     "listing_id": "manual-29f43d6581b6ae8a"
     },
     {
      "coin_id": "s3_folder_opened",
@@ -12007,9 +11643,7 @@
      "date_sold": "18 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-4a600e2aeeb82af2",
-     "shipping_price": 9.5,
-     "delivered_price": 42.0
+     "listing_id": "manual-4a600e2aeeb82af2"
     },
     {
      "coin_id": "s3_folder_opened",
@@ -12040,41 +11674,41 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "manual-bc14b3056024516f"
+    },
+    {
+     "coin_id": "s3_folder_opened",
+     "title": "Opened - 2026 $2 Bluey 7 X Coin Set OPENED Tube & Folder + 2 Till Coloured Coins",
+     "sale_price": 39.5,
+     "currency": "AU",
+     "date_sold": "09 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-c10adec833c40169"
+    },
+    {
+     "coin_id": "s3_folder_opened",
+     "title": "2026 BLUEY $2 x 5 Coin Complete Set - Collectable Folder and opened tube w/till",
+     "sale_price": 44.0,
+     "currency": "AU",
+     "date_sold": "05 Sep 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-f061505414ce08df"
+    },
+    {
+     "coin_id": "s3_folder_opened",
+     "title": "2026 $2 Bluey - Folder/Tube ✨RRP + FREE Till Coins In Capsules ✨OPENED",
+     "sale_price": 34.0,
+     "currency": "AU",
+     "date_sold": "03 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-4e29e4c17a92da50"
     }
    ]
   },
   "s3_folder_chase": {
    "products": [
-    {
-     "coin_id": "s3_folder_chase",
-     "title": "🔥 2026 $2 Bluey Rare Colour Sleepytime Coin, Tube, Folder and Till Coins UNC 🔥",
-     "sale_price": 249.0,
-     "currency": "AU",
-     "date_sold": "08 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-d85e8b831fb449ee"
-    },
-    {
-     "coin_id": "s3_folder_chase",
-     "title": "2026 $2 BLUEY Coloured Sleepytime（folder and tube 5 coins+2*$2 colour Till Coin)",
-     "sale_price": 220.0,
-     "currency": "AU",
-     "date_sold": "07 May 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-4cbc7f721609e041"
-    },
-    {
-     "coin_id": "s3_folder_chase",
-     "title": "COLOURED SLEEPYTIME - 2026 BLUEY $2 UNC COLLECTOR FOLDER + 2 COLOURED TILL COINS",
-     "sale_price": 225.0,
-     "currency": "AU",
-     "date_sold": "05 Jun 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-f0133554767618e5"
-    },
     {
      "coin_id": "s3_folder_chase",
      "title": "2026 Bluey Coloured Sleepytime 5 Coin Set In Tube with Folder.",
@@ -12084,18 +11718,6 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "manual-c392c946a3f05d94"
-    },
-    {
-     "coin_id": "s3_folder_chase",
-     "title": "2026 $2 Bluey Coloured 'Sleepytime' folder and tube *INCLUDES TILL COINS*",
-     "sale_price": 220.0,
-     "currency": "AU",
-     "date_sold": "03 Jul 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-2a18f96c868cbee6",
-     "shipping_price": 10.0,
-     "delivered_price": 230.0
     },
     {
      "coin_id": "s3_folder_chase",
@@ -12125,9 +11747,7 @@
      "date_sold": "27 Jun 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-99fa6acbb0777deb",
-     "shipping_price": 12.0,
-     "delivered_price": 192.0
+     "listing_id": "manual-99fa6acbb0777deb"
     },
     {
      "coin_id": "s3_folder_chase",
@@ -12187,9 +11807,7 @@
      "date_sold": "23 Aug 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-2d45d6584994c34d",
-     "shipping_price": 10.0,
-     "delivered_price": 210.0
+     "listing_id": "manual-2d45d6584994c34d"
     },
     {
      "coin_id": "s3_folder_chase",
@@ -12199,9 +11817,7 @@
      "date_sold": "22 Jun 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-de478fd5365ea42a",
-     "shipping_price": 8.0,
-     "delivered_price": 163.0
+     "listing_id": "manual-de478fd5365ea42a"
     },
     {
      "coin_id": "s3_folder_chase",
@@ -12211,9 +11827,7 @@
      "date_sold": "22 Jul 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-90247461205aa74d",
-     "shipping_price": 12.0,
-     "delivered_price": 182.0
+     "listing_id": "manual-90247461205aa74d"
     },
     {
      "coin_id": "s3_folder_chase",
@@ -12233,9 +11847,7 @@
      "date_sold": "20 Oct 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-b70af125a0006f33",
-     "shipping_price": 10.0,
-     "delivered_price": 205.0
+     "listing_id": "manual-b70af125a0006f33"
     },
     {
      "coin_id": "s3_folder_chase",
@@ -12245,9 +11857,7 @@
      "date_sold": "20 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-68e465ac56ddf133",
-     "shipping_price": 10.0,
-     "delivered_price": 160.0
+     "listing_id": "manual-68e465ac56ddf133"
     },
     {
      "coin_id": "s3_folder_chase",
@@ -12277,9 +11887,7 @@
      "date_sold": "13 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-6a213c398c008531",
-     "shipping_price": 12.0,
-     "delivered_price": 200.0
+     "listing_id": "manual-6a213c398c008531"
     },
     {
      "coin_id": "s3_folder_chase",
@@ -12289,9 +11897,7 @@
      "date_sold": "11 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-820170b4df1f345f",
-     "shipping_price": 10.0,
-     "delivered_price": 160.0
+     "listing_id": "manual-820170b4df1f345f"
     },
     {
      "coin_id": "s3_folder_chase",
@@ -12302,80 +11908,46 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "manual-eff43621f523a9f7"
-    }
-   ]
-  },
-  "76604950": {
-   "products": [
-    {
-     "coin_id": "76604950",
-     "title": "✅Confirmed Presale✅ Heelers Proof Limited-Edition Postal Numismatic Cover (PNC)",
-     "sale_price": 199.0,
-     "currency": "AU",
-     "date_sold": "25 Nov 2026",
-     "shipping_price": null,
-     "source_type": "user_pasted_search",
-     "import_source": "user-sold-paste-2026-11-27",
-     "import_id": "impressions-sold-paste-2026-11-27",
-     "record_status": "Retained",
-     "record_reason": "Paste row 18: dated eBay AU Sold result mapped to the official 2026 Impressions catalogue product; pasted sale mode was Buy It Now. Marketplace item ID and link were not present in the source paste.",
-     "best_offer": false,
-     "price_basis": "Buy It Now; displayed sale price and postage from dated Sold result",
-     "review_flag": "price-confirmed",
-     "source_row": 18
     },
     {
-     "coin_id": "76604950",
-     "title": "PRESALE 2026 Bluey The Heelers $2 Coloured Proof PNC Limited Edition /200",
-     "sale_price": 219.99,
+     "coin_id": "s3_folder_chase",
+     "title": "🔥 2026 $2 Bluey Rare Colour Sleepytime Coin, Tube, Folder and Till Coins UNC 🔥",
+     "sale_price": 249.0,
      "currency": "AU",
-     "date_sold": "24 Nov 2026",
+     "date_sold": "08 May 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-d6869033f29f9e19"
+     "listing_id": "manual-d85e8b831fb449ee"
     },
     {
-     "coin_id": "76604950",
-     "title": "pre-order 2026 Heelers $2 proof PNC /200",
-     "sale_price": 210.0,
-     "currency": "AU",
-     "date_sold": "24 Nov 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "batch4-d1fe9e8f8570bcda8046e574",
-     "shipping_price": 0.0,
-     "price_basis": "Best Offer (accepted price unknown)",
-     "value_eligible": false
-    },
-    {
-     "coin_id": "76604950",
-     "title": "Bluey: The Heelers Proof Limited Edition (PNC) /200 CONFIRMED PRESALE",
-     "sale_price": 260.0,
-     "currency": "AU",
-     "date_sold": "23 Nov 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "batch3-cb87d45a4f504c12a868f420",
-     "shipping_price": 0.0,
-     "price_basis": "Buy It Now",
-     "value_eligible": false
-    },
-    {
-     "coin_id": "76604950",
-     "title": "✅Confirmed Presale✅ Heelers Proof Limited-Edition Postal Numismatic Cover (PNC)",
+     "coin_id": "s3_folder_chase",
+     "title": "2026 $2 BLUEY Coloured Sleepytime（folder and tube 5 coins+2*$2 colour Till Coin)",
      "sale_price": 220.0,
      "currency": "AU",
-     "date_sold": "23 Nov 2026",
-     "shipping_price": 8.26,
-     "source_type": "user_pasted_search",
-     "import_source": "user-sold-paste-2026-11-27",
-     "import_id": "impressions-sold-paste-2026-11-27",
-     "record_status": "Retained",
-     "record_reason": "Paste row 16: dated eBay AU Sold result mapped to the official 2026 Impressions catalogue product; pasted sale mode was Buy It Now. Marketplace item ID and link were not present in the source paste.",
-     "best_offer": false,
-     "price_basis": "Buy It Now; displayed sale price and postage from dated Sold result",
-     "review_flag": "price-confirmed",
-     "source_row": 16
+     "date_sold": "07 May 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-4cbc7f721609e041"
+    },
+    {
+     "coin_id": "s3_folder_chase",
+     "title": "COLOURED SLEEPYTIME - 2026 BLUEY $2 UNC COLLECTOR FOLDER + 2 COLOURED TILL COINS",
+     "sale_price": 225.0,
+     "currency": "AU",
+     "date_sold": "05 Jun 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-f0133554767618e5"
+    },
+    {
+     "coin_id": "s3_folder_chase",
+     "title": "2026 $2 Bluey Coloured 'Sleepytime' folder and tube *INCLUDES TILL COINS*",
+     "sale_price": 220.0,
+     "currency": "AU",
+     "date_sold": "03 Jul 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-2a18f96c868cbee6"
     }
    ]
   },
@@ -12538,6 +12110,17 @@
   },
   "76604951": {
    "products": [
+    {
+     "coin_id": "76604951",
+     "title": "Australia Impressions 2026 PNC $2 UNC Silver Proof Bluey The Heelers (In Stock)",
+     "sale_price": 239.95,
+     "currency": "AU",
+     "date_sold": "28 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "257872431018",
+     "link": "https://www.ebay.com.au/itm/257872431018?_skw=Heelers+Silver+Proof+PNC&hash=item3c0a6507aa:g:Z84AAeSw-UNrB3ay"
+    },
     {
      "coin_id": "76604951",
      "title": "Heelers Silver $2 Proof Limited-Edition Postal Numismatic Cover (PNC) ✅",
@@ -12802,6 +12385,7 @@
   "397683151768",
   "397942380497",
   "397947411381",
+  "407386063841",
   "batch3-5bbf29c68989f35a5a347a23",
   "batch3-687fe0264b0a801cb0ea3647",
   "batch3-6b5fbfcc3eafb120a99adf6a",
@@ -12814,11 +12398,22 @@
   "batch5-a666efeb32f649b9a8b5ea91",
   "manual-4ef06af2af21c69f",
   "manual-5dd43cff2cc01012",
+  "manual-a1443dbf3c50c28d",
   "manual-a3398fbb9406e540",
   "manual-a9f68431c406d67d",
   "manual-bada3248bd228d74",
   "manual-d990adf59415fab6",
   "manual-dc54f3172b02a0e9",
-  "manual-f84b9476498be3f8"
+  "manual-f84b9476498be3f8",
+  "paste-20261130-76604950-21000",
+  "paste-20261130-76604950-21500",
+  "paste-20261130-76604950-22000b",
+  "paste-20261130-76604950-28800",
+  "paste-20261130-76604951-23000",
+  "paste-20261130-76604951-28500",
+  "paste-20261130-76604958-38600",
+  "paste-20261130-76604958-40000",
+  "paste-20261130-76604958-44060",
+  "paste-20261130-heelers2024-16995"
  ]
 }
