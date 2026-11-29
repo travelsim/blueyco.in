@@ -1347,12 +1347,17 @@ def _market_median(coin_id):
         if not isinstance(p, dict):
             continue
         _item = _parse_price(p.get('sale_price') or p.get('price'))
-        _ship = _parse_price(p.get('shipping_price') or p.get('postage') or 0) or 0
-        price = round(_item + _ship, 2) if _item else None
+        # Unknown postage is not free postage: use the stated delivered total
+        # when postage is known, otherwise the item price alone.
+        _ship_raw = p.get('shipping_price', p.get('postage'))
+        _ship = _parse_price(_ship_raw) if _ship_raw not in (None, '') else None
+        price = round(_item + _ship, 2) if _item and _ship else _item
         if not price or price <= 0:
             continue
         title = p.get('title') or ''
-        key = (title.strip().lower(), price)
+        # One row per real sale: the same title, price and date is one sale even
+        # when a pasted row and a ledger row both carry it.
+        key = (title.strip().lower(), price, str(p.get('date_sold') or '').lstrip('0'))
         if key in seen:
             continue
         seen.add(key)

@@ -394,10 +394,14 @@ def generate(rows, json_index, json_newest, holds, excluded_ids,
     return coins, manifest
 
 
-def _dedupe_key(row):
-    """Mirror api/prices._quality_filter_ebay's duplicate key."""
-    return str(row.get("item_id") or row.get("link") or (
-        row.get("title"), row.get("date_sold"), row.get("sale_price")))
+def _dedupe_key(row, prices):
+    """The same sale identity the serving projection uses.
+
+    One definition (api/prices._sale_dedupe_key) so the file the publisher
+    writes and the payload the site serves cannot disagree about what counts
+    as one sale.
+    """
+    return prices._sale_dedupe_key(row)
 
 
 def carry_over_committed(coins, committed_path, emitted_ids,
@@ -408,14 +412,16 @@ def carry_over_committed(coins, committed_path, emitted_ids,
     A committed row describing the same sale as a freshly emitted row
     (same item/link, else same title/date/price for the same product) is
     also skipped: the ledger copy carries the verified evidence, and the
-    serving projection collapses such pairs to one visible sale anyway.
+    serving projection collapses such pairs to one visible sale anyway. If
+    the committed copy is the only one that stated postage, that figure moves
+    onto the kept row before it is dropped, so the delivered total survives.
     Committed rows absent from the ledger are kept verbatim. Returns count.
     """
     data = json.load(open(committed_path, encoding="utf-8"))
     _, _, prices = _live_matchers()
     omitted_ids = set(emitted_ids) | set(dropped_ids or ())
-    generated_keys = {
-        (cid, _dedupe_key(row))
+    generated = {
+        (cid, _dedupe_key(row, prices)): row
         for cid, entry in coins.items()
         for row in entry.get("products", [])
         if isinstance(row, dict)
@@ -427,7 +433,12 @@ def carry_over_committed(coins, committed_path, emitted_ids,
                 continue
             if prices._sale_ids(row) & omitted_ids:
                 continue
-            if (cid, _dedupe_key(row)) in generated_keys:
+            duplicate = generated.get((cid, _dedupe_key(row, prices)))
+            if duplicate is not None:
+                if duplicate.get("shipping_price") is None:
+                    amount = prices._postage_amount(row)
+                    if amount is not None:
+                        duplicate["shipping_price"] = amount
                 continue
             entry_out = coins.setdefault(cid, {"products": []})
             entry_out["products"].append(dict(row))
@@ -511,6 +522,24 @@ def verify_against_live(coins, base_url, suppressed_ids=()):
             "errors": errors, "count_diff": count_diff}
 
 
+def normalise_feed(coins, prices):
+    """Dedupe every product's sales and state postage only when stated.
+
+    The committed file is carried forward on every nightly run, so a pasted row
+    that duplicated a ledger sale, or claimed $0 postage for a sale that never
+    stated any, would otherwise come straight back. The API applies the same
+    rules when serving, so the file and the payload agree.
+    """
+    report = {}
+    for cid, entry in coins.items():
+        rows = [prices._normalise_sale_row(row)
+                for row in entry.get("products") or [] if isinstance(row, dict)]
+        rows, dropped = prices._dedupe_sales(rows)
+        entry["products"] = rows
+        report[cid] = {"kept": len(rows), "dropped": dropped}
+    return report
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", default=".")
@@ -562,6 +591,7 @@ def main(argv=None):
     feed = {"coins": coins, "suppressed_listing_ids": suppressed_ids}
     if args.mode in ("dry-run", "write"):
         staging = os.path.join(args.root, "staging_manual_ebay_sales.json")
+        normalise_feed(coins, prices)
         json.dump(feed, open(staging, "w", encoding="utf-8"),
                   indent=1, ensure_ascii=False)
         manifest_path = os.path.join(args.root, "publish_manifest.json")
@@ -577,13 +607,16 @@ def main(argv=None):
         carried = carry_over_committed(coins, committed_path, emitted_ids,
                                        dropped_ids=set(suppressed_ids))
         manifest["carried_over_committed_only"] = carried
+        report = normalise_feed(coins, prices)
+        deduped = sum(item["dropped"] for item in report.values())
+        manifest["deduped_repeat_sales"] = deduped
         json.dump(feed,
                   open(committed_path, "w", encoding="utf-8"),
                   indent=1, ensure_ascii=False)
         json.dump(manifest, open(os.path.join(args.root, "publish_manifest.json"),
                                  "w", encoding="utf-8"), indent=2)
-        print("wrote: %s (carried over %d committed-only rows)"
-              % (committed_path, carried))
+        print("wrote: %s (carried over %d committed-only rows, collapsed %d repeat sales)"
+              % (committed_path, carried, deduped))
     counts = {}
     for item in manifest["rows"]:
         counts[item["disposition"]] = counts.get(item["disposition"], 0) + 1
