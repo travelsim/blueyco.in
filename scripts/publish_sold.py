@@ -394,22 +394,40 @@ def generate(rows, json_index, json_newest, holds, excluded_ids,
     return coins, manifest
 
 
+def _dedupe_key(row):
+    """Mirror api/prices._quality_filter_ebay's duplicate key."""
+    return str(row.get("item_id") or row.get("link") or (
+        row.get("title"), row.get("date_sold"), row.get("sale_price")))
+
+
 def carry_over_committed(coins, committed_path, emitted_ids,
                          dropped_ids=None):
     """Keep committed rows the fresh batch did not supersede, verbatim.
 
     Explicitly suppressed IDs and IDs superseded by fresh rows are skipped.
+    A committed row describing the same sale as a freshly emitted row
+    (same item/link, else same title/date/price for the same product) is
+    also skipped: the ledger copy carries the verified evidence, and the
+    serving projection collapses such pairs to one visible sale anyway.
     Committed rows absent from the ledger are kept verbatim. Returns count.
     """
     data = json.load(open(committed_path, encoding="utf-8"))
     _, _, prices = _live_matchers()
     omitted_ids = set(emitted_ids) | set(dropped_ids or ())
+    generated_keys = {
+        (cid, _dedupe_key(row))
+        for cid, entry in coins.items()
+        for row in entry.get("products", [])
+        if isinstance(row, dict)
+    }
     carried = 0
     for cid, entry in (data.get("coins", data)).items():
         for row in entry.get("products", []):
             if not isinstance(row, dict):
                 continue
             if prices._sale_ids(row) & omitted_ids:
+                continue
+            if (cid, _dedupe_key(row)) in generated_keys:
                 continue
             entry_out = coins.setdefault(cid, {"products": []})
             entry_out["products"].append(dict(row))
