@@ -1723,7 +1723,7 @@ def _ebay_live_options(retailer, keywords, coin_id=''):
     return sorted(out, key=_buy_total_sort_key)[:10]
 
 
-def _ebay_live_tracking_options(retailer, keywords, coin_id='', details=False, page_budget=3):
+def _ebay_live_tracking_options(retailer, keywords, coin_id='', details=False, page_budget=6):
     """Fetch all paginated, product-matched eBay results for durable tracking.
 
     Returns (items, complete). Any failed page or Browse API's 10,000-result
