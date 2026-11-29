@@ -2,6 +2,7 @@ import base64
 import json
 import os
 import re
+import random
 import time
 import threading
 import urllib.request
@@ -1225,7 +1226,7 @@ def _coinxchange_buy_options(retailer, keywords, coin_id=None):
     } for l in sorted(matched, key=_buy_total_sort_key)[:10]]
 
 
-def _get_ebay_token():
+def _get_ebay_token(timeout=10):
     """Mint (or reuse) an eBay OAuth2 application access token via the
     client-credentials grant. Raises on failure — callers treat that as
     'Browse API unavailable' and fall back accordingly."""
@@ -1242,7 +1243,7 @@ def _get_ebay_token():
         'Authorization': f'Basic {creds}',
         'Content-Type':  'application/x-www-form-urlencoded',
     }, method='POST')
-    with urllib.request.urlopen(req, timeout=10) as r:
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         data = json.loads(r.read())
 
     token = data['access_token']
@@ -1406,13 +1407,13 @@ def _deal_fields(item_price, postage, market_median):
     return fields
 
 
-def _ebay_browse_search_page(keywords, limit=200, offset=0, sort='price'):
+def _ebay_browse_search_page(keywords, limit=200, offset=0, sort='price', timeout=12):
     """Return one Browse API page, its total, and whether it parsed safely."""
     if not (EBAY_CLIENT_ID and EBAY_CLIENT_SECRET):
         return [], None, False
 
     try:
-        token = _get_ebay_token()
+        token = _get_ebay_token(timeout=timeout)
     except Exception as e:
         print(f'eBay OAuth token error: {type(e).__name__}')
         return [], None, False
@@ -1430,18 +1431,27 @@ def _ebay_browse_search_page(keywords, limit=200, offset=0, sort='price'):
         'Accept': 'application/json',
         **_ebay_enduserctx_headers(),
     })
-    try:
-        with urllib.request.urlopen(req, timeout=12) as response:
-            data = json.loads(response.read())
-    except urllib.error.HTTPError as e:
-        if e.code == 401:
-            with _ebay_token_lock:
-                _ebay_token['value'] = None
-        print(f'eBay Browse API error: {e.code}')
-        return [], None, False
-    except Exception as e:
-        print(f'eBay Browse API error: {type(e).__name__}')
-        return [], None, False
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as response:
+                data = json.loads(response.read())
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 401:
+                with _ebay_token_lock:
+                    _ebay_token['value'] = None
+            retryable = e.code == 429 or 500 <= e.code <= 599
+            error_name = str(e.code)
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            retryable = True
+            error_name = type(e).__name__
+        except (ValueError, TypeError) as e:
+            print(f'eBay Browse API invalid response: {type(e).__name__}')
+            return [], None, False
+        if not retryable or attempt == 2:
+            print(f'eBay Browse API error at offset {offset}: {error_name}')
+            return [], None, False
+        time.sleep(random.uniform(0.02, 0.08) * (attempt + 1))
 
     if not isinstance(data, dict):
         return [], None, False
@@ -1713,7 +1723,7 @@ def _ebay_live_options(retailer, keywords, coin_id=''):
     return sorted(out, key=_buy_total_sort_key)[:10]
 
 
-def _ebay_live_tracking_options(retailer, keywords, coin_id=''):
+def _ebay_live_tracking_options(retailer, keywords, coin_id='', details=False, page_budget=6):
     """Fetch all paginated, product-matched eBay results for durable tracking.
 
     Returns (items, complete). Any failed page or Browse API's 10,000-result
@@ -1734,27 +1744,50 @@ def _ebay_live_tracking_options(retailer, keywords, coin_id=''):
         product = None
         api_prices = None
     if not product:
-        return [], False
+        return ([], False, False) if details else ([], False)
     found = {}
     complete = True
+    absences = True
+    pages = 0
+    # Stay inside the 10s function limit while still giving each query one
+    # page: a 1s ceiling was short enough to drop real results entirely.
+    deadline = time.monotonic() + 8.0 if details else None
     for query in [keywords] + _query_variants(coin_id, MAX_ACTIVE_QUERIES - 1):
         browse_kw = _browse_keywords(query)
         offset = 0
         total = None
         query_seen = set()
         while total is None or offset < total:
+            if details and pages >= page_budget:
+                absences = False
+                print(f'partial {coin_id}: page budget at offset {offset}')
+                break
+            kwargs = {}
+            if details:
+                remaining = deadline - time.monotonic()
+                if remaining < 1.5:
+                    absences = False
+                    print(f'partial {coin_id}: time budget at offset {offset}')
+                    break
+                kwargs = {'timeout': min(6.0, remaining)}
             page, page_total, ok = _ebay_browse_search_page(
-                browse_kw, limit=200, offset=offset, sort='newlyListed')
-            if not ok or (total is not None and page_total != total):
+                browse_kw, limit=200, offset=offset, sort='newlyListed', **kwargs)
+            pages += 1
+            if not ok:
                 complete = False
                 break
-            total = page_total
+            if total is None:
+                total = page_total
+            elif page_total != total:
+                absences = False
+                print(f'partial {coin_id}: total drift at offset {offset}')
             if total > 10000:
-                complete = False
-                break
+                absences = False
+                total = 10000
             if offset + len(page) < total and len(page) != 200:
-                complete = False
-                break
+                absences = False
+                print(f'partial {coin_id}: short page at offset {offset}')
+                total = offset + len(page)
             for it in page:
                 title = re.sub(r'(?i)(?<![a-z])dollarbuck(?![a-z])',
                                'Dollarbucks', it.get('title') or '')
@@ -1785,8 +1818,9 @@ def _ebay_live_tracking_options(retailer, keywords, coin_id=''):
                 if key in query_seen:
                     # A duplicate across pages means the result set shifted
                     # during pagination; do not infer absences from that run.
-                    complete = False
-                    break
+                    absences = False
+                    print(f'partial {coin_id}: duplicate {key} at offset {offset}')
+                    continue
                 query_seen.add(key)
                 option = {
                     'retailer_id': retailer['id'],
@@ -1815,7 +1849,8 @@ def _ebay_live_tracking_options(retailer, keywords, coin_id=''):
             offset += 200
         if not complete:
             break
-    return sorted(found.values(), key=_buy_total_sort_key), complete
+    result = sorted(found.values(), key=_buy_total_sort_key)
+    return (result, complete, absences and complete) if details else (result, complete)
 
 
 def _link_only_option(retailer, keywords, coin_id=''):

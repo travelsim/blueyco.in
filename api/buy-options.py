@@ -272,12 +272,16 @@ def postage_reference():
             'postcode': legacy._ebay_reference_postcode()}
 
 
-def get_buy_options(coin_id, keywords, tracking=False):
+def get_buy_options(coin_id, keywords, tracking=False, tracking_details=False):
     if tracking:
         retailer = next((r for r in legacy.RETAILERS if r.get('id') == 'ebay'), None)
         if retailer is None:
-            return [], False
-        return legacy._ebay_live_tracking_options(retailer, keywords, coin_id)
+            return ([], False, False) if tracking_details else ([], False)
+        result = legacy._ebay_live_tracking_options(
+            retailer, keywords, coin_id, **({'details': True} if tracking_details else {}))
+        options, complete = result[:2]
+        filtered = [option for option in options if not _excluded(coin_id, option)]
+        return (filtered, complete, result[2]) if tracking_details else (filtered, complete)
 
     now = time.time()
     hit = _cache.get(coin_id)
@@ -389,7 +393,12 @@ class handler(BaseHTTPRequestHandler):
         tracking = body.get('tracking') is True
 
         try:
-            options, complete = get_buy_options(coin_id, coin['search'], tracking=tracking)
+            if tracking:
+                options, complete, absences = get_buy_options(
+                    coin_id, coin['search'], tracking=True, tracking_details=True)
+            else:
+                options, complete = get_buy_options(coin_id, coin['search'])
+                absences = False
         except Exception as e:
             print(f"buy-options handler error: {e}")
             self._json(500, {'error': 'Could not load retailer prices.'})
@@ -404,12 +413,12 @@ class handler(BaseHTTPRequestHandler):
             payload['projection'] = projection
         if not tracking:
             payload['ledger'] = ledger_status()
-        self._json(200, payload, complete=complete, tracking=tracking)
+        self._json(200, payload, complete=complete, tracking=tracking, absences=absences)
 
     def do_GET(self):
         self._json(405, {'error': 'Use POST with a JSON body containing coinId.'})
 
-    def _json(self, status, payload, complete=True, tracking=False):
+    def _json(self, status, payload, complete=True, tracking=False, absences=False):
         data = json.dumps(payload).encode()
         self.send_response(status)
         self.send_header('Content-Type', 'application/json')
@@ -418,5 +427,6 @@ class handler(BaseHTTPRequestHandler):
         self.send_header('X-Buy-Options-Complete', 'true' if complete else 'false')
         if tracking:
             self.send_header('X-Buy-Options-Mode', 'tracking-v1')
+            self.send_header('X-Buy-Options-Absences', 'true' if absences else 'false')
         self.end_headers()
         self.wfile.write(data)

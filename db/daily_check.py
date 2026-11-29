@@ -105,6 +105,22 @@ def uniquely_matches_product(title, product_id, now=None):
     return owners == {aliases.get(str(product_id), str(product_id))}
 
 
+def partition_ambiguous_items(product_id, items):
+    held = {item_id for item_id, option in items.items()
+            if not uniquely_matches_product(option.get("title") or option.get("name") or "", product_id)}
+    return {item_id: option for item_id, option in items.items() if item_id not in held}, held
+
+
+def repair_unclaimed_owner(conn, lid, old_pid, pid, status, sold, claimed):
+    """Transfer only unclaimed, unsold legacy rows with no competing live offer."""
+    if status != 'available' or sold is not None or claimed is not None:
+        return False
+    if conn.execute("SELECT 1 FROM active_offers WHERE listing_id=%s AND product_id<>%s AND expires_at>now() LIMIT 1", (lid, pid)).fetchone():
+        return False
+    row = conn.execute("UPDATE listings SET product_id=%s WHERE listing_id=%s AND product_id=%s AND claimed_at IS NULL AND date_sold IS NULL AND status='available' RETURNING listing_id", (pid, lid, old_pid)).fetchone()
+    return row is not None
+
+
 def snapshot_is_usable(prices_complete, options_complete, options, items,
                        invalid_items=0, mismatched_items=0):
     """Accept only nonempty, complete, unambiguous product snapshots."""
@@ -117,7 +133,7 @@ def snapshot_is_usable(prices_complete, options_complete, options, items,
     return True
 
 
-def apply_product_snapshot(conn, product_id, entry, items, excluded_ids=()):
+def apply_product_snapshot(conn, product_id, entry, items, excluded_ids=(), held_ids=(), absences=True):
     """Write one product snapshot after evaluating listing history.
 
     The single-use check runs before any ledger row is inserted or changed, so
@@ -154,12 +170,14 @@ def apply_product_snapshot(conn, product_id, entry, items, excluded_ids=()):
             conn, product_id, "ebay",
             [{**option, "url": option.get("url")} for option in publishable.values()],
             complete=True, excluded_ids=excluded_ids)
+        if not absences:
+            return 0
         cur = conn.execute(
             "UPDATE listings SET status='likely_sold' "
             "WHERE product_id=%s AND status='available' "
             "AND source='browse_daily' AND listing_id <> ALL(%s) "
             "RETURNING listing_id",
-            (product_id, list(publishable)))
+            (product_id, list(set(publishable) | set(held_ids) | set(excluded_ids))))
         return len(cur.fetchall())
 
 
@@ -247,35 +265,39 @@ def main(argv=None):
             unresolved += 1
             continue
         items, invalid = ebay_items(options) if isinstance(options, list) else ({}, 0)
-        mismatched = sum(not uniquely_matches_product(
-            option.get("title") or option.get("name") or "", pid)
-            for option in items.values())
+        items, held = partition_ambiguous_items(pid, items)
+        if held:
+            print(f"hold {pid}: ambiguous item IDs {', '.join(sorted(held))}")
         usable = snapshot_is_usable(
             True, complete_header(headers, "X-Buy-Options-Complete"), options,
-            items, invalid_items=invalid, mismatched_items=mismatched)
+            items, invalid_items=invalid)
         if not usable:
             print(f"skip {pid}: incomplete, empty, ambiguous, or capped results; state preserved")
             skipped += 1
             unresolved += 1
             continue
-        snapshots[pid] = {"entry": entry or {}, "items": items}
+        absences = complete_header(headers, "X-Buy-Options-Absences")
+        if not absences:
+            print(f"partial {pid}: absences not trusted; unseen listings preserved")
+        snapshots[pid] = {"entry": entry or {}, "items": items, "held": held,
+                          "absences": absences}
 
-    # An item returned under multiple products is ambiguous. Preserve state for
-    # every affected product rather than letting one search hide another.
+    # Conflicting IDs are held individually for every candidate product.
     owners = {}
     conflicts = set()
     for pid, snapshot in snapshots.items():
         for item_id in snapshot["items"]:
-            prior = owners.get(item_id)
-            if prior is not None and prior != pid:
-                conflicts.update((prior, pid))
+            if item_id in owners and owners[item_id] != pid:
+                conflicts.add(item_id)
             else:
                 owners[item_id] = pid
-    for pid in sorted(conflicts):
-        snapshots.pop(pid, None)
-        print(f"skip {pid}: item ID matched multiple products; state preserved")
-        skipped += 1
-        unresolved += 1
+    for item_id in sorted(conflicts):
+        for pid, snapshot in snapshots.items():
+            if item_id in snapshot["items"]:
+                snapshot["items"].pop(item_id)
+                snapshot["held"].add(item_id)
+                print(f"hold {pid}: conflicting item ID {item_id}")
+        owners.pop(item_id, None)
 
     seen_products = 0
     moved_to_review = 0
@@ -285,25 +307,37 @@ def main(argv=None):
             ids = sorted(owners)
             existing = {}
             if ids:
-                existing = {lid: pid for lid, pid in conn.execute(
-                    "SELECT listing_id, product_id FROM listings WHERE listing_id = ANY(%s)",
+                existing = {lid: (pid, status, sold, claimed) for lid, pid, status, sold, claimed in conn.execute(
+                    "SELECT listing_id, product_id, status, date_sold, claimed_at FROM listings WHERE listing_id = ANY(%s)",
                     (ids,)).fetchall()}
-            db_conflicts = {pid for lid, old_pid in existing.items()
-                            if lid in owners and old_pid != owners[lid]
-                            for pid in (old_pid, owners[lid])}
-            for pid in sorted(db_conflicts):
-                snapshots.pop(pid, None)
-                print(f"skip {pid}: existing item ID belongs to another product; state preserved")
-                skipped += 1
-                unresolved += 1
+            for lid, (old_pid, status, sold, claimed) in existing.items():
+                pid = owners.get(lid)
+                if not pid or old_pid == pid:
+                    continue
+                if repair_unclaimed_owner(conn, lid, old_pid, pid, status, sold, claimed):
+                    if old_pid in snapshots:
+                        snapshots[old_pid]["held"].add(lid)
+                    print(f"repair {lid}: {old_pid} -> {pid}")
+                    continue
+                snapshots[pid]["items"].pop(lid, None)
+                snapshots[pid]["held"].add(lid)
+                if old_pid in snapshots:
+                    snapshots[old_pid]["held"].add(lid)
+                print(f"hold {pid}: item ID {lid} belongs to {old_pid}")
 
             for pid, snapshot in snapshots.items():
+                if not snapshot["items"]:
+                    print(f"skip {pid}: no items after ownership checks; state preserved")
+                    skipped += 1
+                    unresolved += 1
+                    continue
                 try:
                     # A savepoint prevents a late uniqueness conflict from
                     # leaving a partially applied product snapshot.
                     moved_to_review += apply_product_snapshot(
                         conn, pid, snapshot["entry"], snapshot["items"],
-                        excluded_ids=BUY_OPTIONS_API.EXCLUDED_EBAY_ITEMS.get(pid, ()))
+                        excluded_ids=BUY_OPTIONS_API.EXCLUDED_EBAY_ITEMS.get(pid, ()),
+                        held_ids=snapshot["held"], absences=snapshot["absences"])
                     seen_products += 1
                 except RuntimeError as exc:
                     print(f"skip {pid}: {exc}; state preserved")
