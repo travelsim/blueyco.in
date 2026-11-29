@@ -128,6 +128,7 @@ def restore_cached_postage(rows, path, prices):
     with open(path, encoding="utf-8") as cache_file:
         cache = json.load(cache_file)
     evidence = {}
+    by_title = {}
     for product_id, entry in cache.items():
         ebay = entry.get("ebay") or {}
         for section in ("products", "historical_products", "outliers", "historical_outliers"):
@@ -137,17 +138,26 @@ def restore_cached_postage(rows, path, prices):
                 day = drift.parse_date(sale.get("date_sold"))
                 if day is None:
                     continue
+                record = {
+                    "item_price": sale.get("sale_price"),
+                    "postage": sale.get("shipping_price"),
+                    "delivery": sale.get("postage"),
+                }
                 for listing_id in prices._sale_ids(sale):
-                    evidence.setdefault((product_id, listing_id, day), []).append({
-                        "item_price": sale.get("sale_price"),
-                        "postage": sale.get("shipping_price"),
-                        "delivery": sale.get("postage"),
-                    })
+                    evidence.setdefault((product_id, listing_id, day), []).append(record)
+                title = " ".join(str(sale.get("title") or "").lower().split())
+                if title:
+                    by_title.setdefault((product_id, title, day), []).append(record)
     for row in rows:
         if "shipping_price" in row:
             continue
         key = (row["product_id"], row["listing_id"], drift.parse_date(row["date_sold"]))
         amount = verified_postage(row["price_aud"], evidence.get(key, []))
+        if amount is None:
+            title_key = (row["product_id"],
+                         " ".join(str(row.get("title") or "").lower().split()),
+                         drift.parse_date(row["date_sold"]))
+            amount = verified_postage(row["price_aud"], by_title.get(title_key, []))
         if amount is not None:
             row["shipping_price"] = amount
 
