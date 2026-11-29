@@ -8031,7 +8031,8 @@
      "date_sold": "30 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-19fac0eecdd8d5f4"
+     "listing_id": "manual-19fac0eecdd8d5f4",
+     "shipping_price": 0.0
     },
     {
      "coin_id": "s1_impressions_pnc_colour",
@@ -8076,7 +8077,8 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "277957592261",
-     "link": "https://www.ebay.com.au/itm/277957592261?_skw=2024+Bluey+limited+edition+coloured+PNC&hash=item40b79044c5:g:0IsAAeSwl5xp-T19&mkrid=705-53470-19255-0&siteid=15&mkcid=1&campid=5339153744&customid=5339153744&toolid=10001&mkevt=1"
+     "link": "https://www.ebay.com.au/itm/277957592261?_skw=2024+Bluey+limited+edition+coloured+PNC&hash=item40b79044c5:g:0IsAAeSwl5xp-T19&mkrid=705-53470-19255-0&siteid=15&mkcid=1&campid=5339153744&customid=5339153744&toolid=10001&mkevt=1",
+     "shipping_price": 8.26
     },
     {
      "coin_id": "s1_impressions_pnc_colour",
@@ -8137,7 +8139,8 @@
      "date_sold": "16 Oct 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-276bc8376edf45be"
+     "listing_id": "manual-276bc8376edf45be",
+     "shipping_price": 8.26
     },
     {
      "coin_id": "s1_impressions_pnc_colour",
@@ -8147,7 +8150,8 @@
      "date_sold": "14 Nov 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "owner-paste-20261129-pnccolour-1254"
+     "listing_id": "owner-paste-20261129-pnccolour-1254",
+     "shipping_price": 8.26
     },
     {
      "coin_id": "s1_impressions_pnc_colour",
@@ -8169,6 +8173,7 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "manual-ad4963754793a633",
+     "shipping_price": 0.0,
      "link": "https://www.ebay.com.au/itm/168600689669"
     },
     {
@@ -8200,7 +8205,8 @@
      "date_sold": "07 Oct 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-0b7ef9a6d63ab3be"
+     "listing_id": "manual-0b7ef9a6d63ab3be",
+     "shipping_price": 11.7
     },
     {
      "coin_id": "s1_impressions_pnc_colour",
@@ -8210,7 +8216,8 @@
      "date_sold": "05 Oct 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-d6aaa4d72ede1bc3"
+     "listing_id": "manual-d6aaa4d72ede1bc3",
+     "shipping_price": 0.0
     },
     {
      "coin_id": "s1_impressions_pnc_colour",
@@ -8221,6 +8228,7 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "manual-f838f8114c36bbac",
+     "shipping_price": 0.0,
      "link": "https://www.ebay.com.au/itm/167879339905"
     },
     {
@@ -8231,7 +8239,8 @@
      "date_sold": "03 Nov 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-f37ecbc5e3e82073"
+     "listing_id": "manual-f37ecbc5e3e82073",
+     "shipping_price": 0.0
     },
     {
      "coin_id": "s1_impressions_pnc_colour",
@@ -8255,7 +8264,8 @@
      "date_sold": "26 Sep 2026",
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-e89394bfa885d735"
+     "listing_id": "manual-e89394bfa885d735",
+     "shipping_price": 0.0
     },
     {
      "coin_id": "s1_impressions_pnc_2coin",
@@ -8277,7 +8287,8 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "406247146993",
-     "link": "https://www.ebay.com.au/itm/406247146993"
+     "link": "https://www.ebay.com.au/itm/406247146993",
+     "shipping_price": 12.0
     },
     {
      "coin_id": "s1_impressions_pnc_2coin",
@@ -9606,7 +9617,8 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "237080142596",
-     "link": "https://www.ebay.com.au/itm/237080142596"
+     "link": "https://www.ebay.com.au/itm/237080142596",
+     "shipping_price": 0.0
     },
     {
      "coin_id": "s1_impressions_pnc_3coin",
@@ -9647,7 +9659,8 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "237086696594",
-     "link": "https://www.ebay.com.au/itm/237086696594"
+     "link": "https://www.ebay.com.au/itm/237086696594",
+     "shipping_price": 8.26
     },
     {
      "coin_id": "s1_impressions_pnc_3coin",
@@ -9668,7 +9681,8 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "237082697066",
-     "link": "https://www.ebay.com.au/itm/237082697066"
+     "link": "https://www.ebay.com.au/itm/237082697066",
+     "shipping_price": 8.26
     },
     {
      "coin_id": "s1_impressions_pnc_3coin",
@@ -9702,7 +9716,8 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "168737469435",
-     "link": "https://www.ebay.com.au/itm/168737469435"
+     "link": "https://www.ebay.com.au/itm/168737469435",
+     "shipping_price": 0.0
     },
     {
      "coin_id": "s1_impressions_pnc_3coin",
