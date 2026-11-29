@@ -1723,7 +1723,7 @@ def _ebay_live_options(retailer, keywords, coin_id=''):
     return sorted(out, key=_buy_total_sort_key)[:10]
 
 
-def _ebay_live_tracking_options(retailer, keywords, coin_id='', details=False, page_budget=1):
+def _ebay_live_tracking_options(retailer, keywords, coin_id='', details=False, page_budget=3):
     """Fetch all paginated, product-matched eBay results for durable tracking.
 
     Returns (items, complete). Any failed page or Browse API's 10,000-result
@@ -1749,6 +1749,9 @@ def _ebay_live_tracking_options(retailer, keywords, coin_id='', details=False, p
     complete = True
     absences = True
     pages = 0
+    # Stay inside the 10s function limit while still giving each query one
+    # page: a 1s ceiling was short enough to drop real results entirely.
+    deadline = time.monotonic() + 8.0 if details else None
     for query in [keywords] + _query_variants(coin_id, MAX_ACTIVE_QUERIES - 1):
         browse_kw = _browse_keywords(query)
         offset = 0
@@ -1759,7 +1762,14 @@ def _ebay_live_tracking_options(retailer, keywords, coin_id='', details=False, p
                 absences = False
                 print(f'partial {coin_id}: page budget at offset {offset}')
                 break
-            kwargs = {'timeout': 1.0} if details else {}
+            kwargs = {}
+            if details:
+                remaining = deadline - time.monotonic()
+                if remaining < 1.5:
+                    absences = False
+                    print(f'partial {coin_id}: time budget at offset {offset}')
+                    break
+                kwargs = {'timeout': min(6.0, remaining)}
             page, page_total, ok = _ebay_browse_search_page(
                 browse_kw, limit=200, offset=offset, sort='newlyListed', **kwargs)
             pages += 1

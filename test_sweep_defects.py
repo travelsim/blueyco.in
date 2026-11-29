@@ -53,6 +53,28 @@ class SweepDefectTests(unittest.TestCase):
             _, complete, absences = server._ebay_live_tracking_options(retailer, '2024 $1 Bluey Dollarbuck coin uncirculated', 's1_bluey', details=True, page_budget=1)
         self.assertTrue(complete and absences)
 
+    def test_tracking_timeout_is_usable_and_deadline_suppresses_absences(self):
+        retailer = next(r for r in server.RETAILERS if r['id'] == 'ebay')
+        item = {'price': 10, 'title': '2024 Bluey $1 Dollarbucks Uncirculated Coin', 'url': 'https://www.ebay.com.au/itm/100001'}
+        seen = {}
+
+        def fake_page(*args, **kwargs):
+            seen.update(kwargs)
+            return [item], 1, True
+
+        with mock.patch.object(server, '_query_variants', return_value=[]), mock.patch.object(server, '_ebay_browse_search_page', side_effect=fake_page):
+            _, complete, absences = server._ebay_live_tracking_options(
+                retailer, '2024 $1 Bluey Dollarbuck coin uncirculated', 's1_bluey', details=True)
+        self.assertGreaterEqual(seen.get('timeout', 0), 2.0)
+        self.assertTrue(complete and absences)
+
+        expired = iter([0.0, 100.0])
+        with mock.patch.object(server, '_query_variants', return_value=[]), mock.patch.object(server.time, 'monotonic', side_effect=lambda: next(expired)), mock.patch.object(server, '_ebay_browse_search_page', side_effect=AssertionError('no request after deadline')):
+            _, complete, absences = server._ebay_live_tracking_options(
+                retailer, '2024 $1 Bluey Dollarbuck coin uncirculated', 's1_bluey', details=True)
+        self.assertTrue(complete)
+        self.assertFalse(absences)
+
     def test_ownership_repair_refuses_claimed_and_sold(self):
         conn = mock.MagicMock()
         conn.execute.side_effect = [mock.Mock(fetchone=lambda: None), mock.Mock(fetchone=lambda: ('123',))]
