@@ -890,6 +890,344 @@ def _sold_postage(product):
     return None
 
 
+# ── SOLD EVIDENCE: POSTAGE, DEDUPE, CONFIGURATION, ESTIMATE ──────────────────
+# A pasted sale row used to carry shipping_price 0 together with a reason
+# saying postage was excluded. That is a fabricated free-postage figure: an
+# unstated postage is unknown, not zero. Every row now states postage only when
+# the sale itself said so, and the public payload keeps delivered_price null in
+# step so the client renders its dagger marker instead of an inflated total.
+_FREE_POSTAGE_RE = re.compile(
+    r'\bfree\s+(?:exp(?:ress)?|post(?:age)?|ship(?:ping)?|deliv(?:ery)?)\b'
+    r'|\bpostage\s+included\b|\bincludes\s+postage\b', re.IGNORECASE)
+_EXCLUDES_POSTAGE_RE = re.compile(
+    r'\bexclud(?:es|ing|ed)?\s+postage\b|\bpostage\s+(?:excluded|extra|not\s+included)\b'
+    r'|\bplus\s+postage\b|\bnot\s+includ(?:ed|ing)\s+postage\b', re.IGNORECASE)
+
+
+def _postage_was_stated(product):
+    """True only when this sale itself said what postage was.
+
+    Ledger rows are evidence-checked by scripts/publish_sold.verified_postage,
+    so a ledger 0 is a stated zero. A pasted row is stated only when its own
+    text says free postage (or explicitly includes it).
+    """
+    if _published_ledger_row(product):
+        return True
+    text = ' '.join(str(product.get(key) or '') for key in
+                    ('title', 'price_basis', 'import_source'))
+    if _EXCLUDES_POSTAGE_RE.search(text):
+        return False
+    return bool(_FREE_POSTAGE_RE.search(text))
+
+
+def _postage_amount(product):
+    """Stated postage, or None when the sale did not state one."""
+    amount = _sold_postage(product)
+    if amount == 0 and not _postage_was_stated(product):
+        return None
+    return amount
+
+
+_SALE_TITLE_NOISE = re.compile(r'\s+')
+
+
+def _normal_sale_title(value):
+    text = str(value or '').lower()
+    text = re.sub(r'[^a-z0-9]+', ' ', text)
+    return _SALE_TITLE_NOISE.sub(' ', text).strip()
+
+
+def _sale_day(product):
+    stamp = _sold_timestamp(product.get('date_sold') or product.get('sold_date'))
+    if stamp is None:
+        return None
+    return datetime.fromtimestamp(stamp, timezone.utc).date().isoformat()
+
+
+def _sale_price_value(product):
+    try:
+        return round(float(str(product.get('sale_price', product.get('price'))).replace('$', '').replace(',', '').strip()), 2)
+    except (TypeError, ValueError):
+        return None
+
+
+def _sale_identity(product):
+    """The sale this row describes, independent of the row that carries it.
+
+    Same listing id is the same sale; otherwise the same normalised title,
+    sale price and sale date is the same sale. Pasted rows carry no listing id,
+    so the second rule is what pairs them with their ledger twin.
+    """
+    title = _normal_sale_title(product.get('title'))
+    price = _sale_price_value(product)
+    day = _sale_day(product)
+    if not title or price is None or day is None:
+        return None
+    return (title, price, day)
+
+
+def _sale_dedupe_key(product):
+    identity = _sale_identity(product)
+    if identity is None:
+        ids = _sale_ids(product)
+        return ('ids',) + tuple(sorted(ids)) if ids else None
+    return identity
+
+
+def _prefer_sale_row(current, candidate):
+    """Choose which of two copies of one sale is kept: the ledger row wins."""
+    current_ledger = _published_ledger_row(current)
+    candidate_ledger = _published_ledger_row(candidate)
+    if candidate_ledger != current_ledger:
+        return candidate if candidate_ledger else current
+    current_postage = current.get('shipping_price')
+    candidate_postage = candidate.get('shipping_price')
+    if (candidate_postage is not None) != (current_postage is not None):
+        return candidate if candidate_postage is not None else current
+    return current
+
+
+def _merge_sale_rows(keep, others):
+    """Fill gaps on the kept row from the copies being dropped."""
+    merged = dict(keep)
+    if not _sale_ids(merged):
+        for other in others:
+            if _sale_ids(other):
+                merged['listing_id'] = other.get('listing_id') or merged.get('listing_id')
+                merged['link'] = other.get('link') or merged.get('link')
+                break
+    if _postage_amount(merged) is None:
+        for other in others:
+            amount = _postage_amount(other)
+            if amount is not None:
+                merged['shipping_price'] = amount
+                price = _sale_price_value(merged)
+                if price is not None:
+                    merged['delivered_price'] = round(price + amount, 2)
+                break
+    if not merged.get('link'):
+        for other in others:
+            if other.get('link'):
+                merged['link'] = other['link']
+                break
+    return merged
+
+
+def _dedupe_sales(rows):
+    """One row per real sale, ledger copy kept, gaps filled from the duplicate.
+
+    Returns (rows, dropped) where dropped counts the rows collapsed away.
+    """
+    groups = {}
+    order = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        key = _sale_dedupe_key(row)
+        if key is None:
+            order.append((None, [row]))
+            continue
+        if key not in groups:
+            groups[key] = []
+            order.append((key, groups[key]))
+        groups[key].append(row)
+    out = []
+    dropped = 0
+    for key, members in order:
+        if key is None:
+            out.extend(members)
+            continue
+        keep = members[0]
+        for candidate in members[1:]:
+            keep = _prefer_sale_row(keep, candidate)
+        others = [row for row in members if row is not keep]
+        dropped += len(others)
+        out.append(_merge_sale_rows(keep, others))
+    return out, dropped
+
+
+def _normalise_sale_row(product):
+    """One published row with postage stated only when the sale stated it."""
+    postage = _postage_amount(product)
+    if postage == _sold_postage(product):
+        return product
+    row = dict(product)
+    row['shipping_price'] = None
+    row.pop('delivered_price', None)
+    reason = str(row.get('record_reason') or '')
+    if reason:
+        row['record_reason'] = _EXCLUDES_POSTAGE_RE.sub(
+            'postage not stated in the sold listing', reason)
+    return row
+
+
+_PACKAGING_CHASE_RE = re.compile(r'\bchase\b|\bsleepy\s?time\b|\bsleeptime\b', re.IGNORECASE)
+_PACKAGING_OPENED_RE = re.compile(r'\bopened\b|\bopen\s+tube\b|\bunsealed\b', re.IGNORECASE)
+
+
+def _sold_configuration(product):
+    """(packaging, coins) read from a sold listing's own title.
+
+    A folder/tube sale that never says "opened" describes the factory-sealed
+    product: sellers only mention the state when it is not sealed.
+    """
+    title = str(product.get('title') or '')
+    if _PACKAGING_CHASE_RE.search(title):
+        packaging = 'chase'
+    elif _PACKAGING_OPENED_RE.search(title):
+        packaging = 'opened'
+    else:
+        packaging = 'sealed'
+    return packaging, _product_quantity(title)
+
+
+# A sale of the plain 5-coin tube and folder states the five coins and adds
+# nothing else. "+2 till coins", "= 7", "2x coloured" are different products:
+# they are the set of $2 till coins bundled with the folder, and they sell for
+# more than the folder's own five coins.
+_FIVE_COIN_RE = re.compile(
+    r'\b5[\s-]*(?:coin|coins|piece|pieces)\b|\bfive[\s-]*(?:coin|coins|piece|pieces)\b'
+    r'|\b5\s*[x×]\s*(?:\$?\d|coin)', re.IGNORECASE)
+_EXTRA_COIN_RE = re.compile(
+    r'\btill\b|\b(?:2|two)\s*[x×*]\s*(?:\$?\d|colou?red)|\+\s*2\b|=\s*7\b'
+    r'|\b7[\s-]*coins?\b|\bseven[\s-]*coins?\b', re.IGNORECASE)
+
+
+# The catalogue product each card prices, expressed as the sale configuration
+# it must be priced from. A sale that does not match stays visible in the sold
+# history, but it never sets that product's estimate.
+_EXPECTED_CONFIGURATION = {
+    's3_folder':        {'mode': 'plain5', 'packaging': 'sealed'},
+    's3_folder_opened': {'mode': 'plain5', 'packaging': 'opened'},
+    's3_folder_chase':  {'mode': 'chase'},
+    's3_till_bluey':    {'mode': 'single'},
+    's3_till_bingo':    {'mode': 'single'},
+    's1_bluey':         {'mode': 'single'},
+    's1_bingo':         {'mode': 'single'},
+    's4_cricket_proof': {'mode': 'single'},
+}
+
+
+def _plain_five_coin(title):
+    return bool(_FIVE_COIN_RE.search(title)) and not _EXTRA_COIN_RE.search(title)
+
+
+def _like_for_like(product, coin):
+    """True when this sale is the same configuration as the catalogue product."""
+    expected = _EXPECTED_CONFIGURATION.get(coin.get('id') if isinstance(coin, dict) else None)
+    if not expected:
+        return True
+    title = str(product.get('title') or '')
+    mode = expected['mode']
+    if mode == 'plain5':
+        packaging = _sold_configuration(product)[0]
+        return packaging == expected['packaging'] and _plain_five_coin(title)
+    if mode == 'chase':
+        # The chase page prices the chase collection itself; the market sells
+        # it complete with the folder's till coins, so only the chase coin and
+        # the folder have to match.
+        return bool(_PACKAGING_CHASE_RE.search(title))
+    return _product_quantity(title) == 1
+
+
+def _same_packaging(product, coin):
+    expected = _EXPECTED_CONFIGURATION.get(coin.get('id') if isinstance(coin, dict) else None)
+    if not expected or 'packaging' not in expected:
+        return True
+    return _sold_configuration(product)[0] == expected['packaging']
+
+
+def _median_of(values):
+    ordered = sorted(values)
+    if not ordered:
+        return None
+    mid = len(ordered) // 2
+    if len(ordered) % 2:
+        return ordered[mid]
+    return (ordered[mid - 1] + ordered[mid]) / 2.0
+
+
+# Recent evidence wins: a monthly window is used when it holds enough sales,
+# otherwise the quarter. A falling market must not be hidden by launch prices.
+ESTIMATE_RECENT_DAYS = 30
+ESTIMATE_RECENT_MIN_SALES = 5
+ESTIMATE_WINDOW_DAYS = 90
+ESTIMATE_DISPLAY_CAP = 20
+
+
+def _sale_value(product):
+    if product.get('delivered_price') is not None:
+        return product['delivered_price']
+    return product.get('sale_price')
+
+
+def _estimate_from_sales(products, coin, now=None):
+    """The estimate the card shows, with the evidence behind it.
+
+    Median of deduped, like-for-like, postage-aware sales: the trailing 30 days
+    when they hold at least ESTIMATE_RECENT_MIN_SALES sales, otherwise the
+    trailing 90 days. The figure can never exceed the highest price shown in
+    the card's own sold list.
+    """
+    now = time.time() if now is None else now
+    eligible = []
+    for product in products:
+        if product.get('value_eligible') is False:
+            continue
+        value = _sale_value(product)
+        if value is None:
+            continue
+        stamp = _sold_timestamp(product.get('date_sold'))
+        if stamp is None:
+            continue
+        eligible.append((stamp, product))
+    if not eligible:
+        return None
+    like_for_like = [(stamp, product) for stamp, product in eligible
+                     if _like_for_like(product, coin)]
+    if like_for_like:
+        pool, scope = like_for_like, 'like-for-like'
+    else:
+        # Never invent a figure from nothing: widen to the same packaging state
+        # first, then to every eligible sale, and say which one was used.
+        same_packaging = [(stamp, product) for stamp, product in eligible
+                          if _same_packaging(product, coin)]
+        pool, scope = (same_packaging, 'same-packaging') if same_packaging else (eligible, 'all-sales')
+    day = 24 * 3600
+    recent = [(stamp, product) for stamp, product in pool
+              if 0 <= now - stamp <= ESTIMATE_RECENT_DAYS * day]
+    window = [(stamp, product) for stamp, product in pool
+              if 0 <= now - stamp <= ESTIMATE_WINDOW_DAYS * day]
+    if len(recent) >= ESTIMATE_RECENT_MIN_SALES:
+        chosen, basis = recent, ESTIMATE_RECENT_DAYS
+    else:
+        chosen, basis = window, ESTIMATE_WINDOW_DAYS
+    if not chosen:
+        return None
+    value = _median_of([_sale_value(product) for _, product in chosen])
+    shown = sorted(eligible, key=lambda item: item[0], reverse=True)[:ESTIMATE_DISPLAY_CAP]
+    shown_max = max((_sale_value(product) for _, product in shown), default=None)
+    if shown_max is not None:
+        value = min(value, shown_max)
+    if value is None:
+        return None
+    recent_values = [_sale_value(product) for _, product in recent]
+    window_values = [_sale_value(product) for _, product in window]
+    return {
+        'value': round(value, 2),
+        'basis_days': basis,
+        'basis_sales': len(chosen),
+        'basis_scope': scope,
+        'like_for_like': bool(like_for_like),
+        'recent_days': ESTIMATE_RECENT_DAYS,
+        'recent_sales': len(recent),
+        'recent_median': round(_median_of(recent_values), 2) if recent_values else None,
+        'window_days': ESTIMATE_WINDOW_DAYS,
+        'window_sales': len(window),
+        'window_median': round(_median_of(window_values), 2) if window_values else None,
+    }
+
+
 def _quality_filter_ebay(data, coin, now=None, suppressed_ids=(), ledger_ids=()):
     """Keep older matched sales as history; use only recent sales for current stats. Stats use delivered totals (sale_price + shipping)."""
     if not isinstance(data, dict):
@@ -899,8 +1237,9 @@ def _quality_filter_ebay(data, coin, now=None, suppressed_ids=(), ledger_ids=())
     historical_products = []
     # Prefer the current product snapshot when one item ID appears in both
     # current and historical data; a refreshed sale can supersede a stale copy.
+    # Duplicates are resolved after normalisation by _dedupe_sales, which keeps
+    # the ledger copy and carries across any postage only the pasted copy held.
     inputs = list(data.get('products') or []) + list(data.get('historical_products') or [])
-    seen = set()
     for product in inputs:
         if not isinstance(product, dict):
             continue
@@ -934,11 +1273,6 @@ def _quality_filter_ebay(data, coin, now=None, suppressed_ids=(), ledger_ids=())
                 continue
         elif not _product_matches_coin(product, coin, now=now, max_age_days=None):
             continue
-        dedupe_key = str(product.get('item_id') or product.get('link') or (
-            product.get('title'), product.get('date_sold'), product.get('sale_price')))
-        if dedupe_key in seen:
-            continue
-        seen.add(dedupe_key)
         currency = str(product.get('currency') or '').strip().lower()
         if currency not in {'au', 'aud', 'a$'}:
             continue
@@ -948,11 +1282,29 @@ def _quality_filter_ebay(data, coin, now=None, suppressed_ids=(), ledger_ids=())
             continue
         if not math.isfinite(sale_price) or sale_price <= 0:
             continue
-        postage = _sold_postage(product)
+        postage = _postage_amount(product)
         normalized = {**product, 'sale_price': sale_price, 'shipping_price': postage,
                       'delivered_price': round(sale_price + postage, 2) if postage is not None else None}
+        if postage is None and product.get('shipping_price') == 0:
+            # Unstated postage is unknown, never zero: the client shows its
+            # dagger marker off a null shipped price.
+            normalized['shipping_price'] = None
+            normalized['delivered_price'] = None
         age = now - (_sold_timestamp(product.get('date_sold')) or now)
         (current_products if age <= 90 * 24 * 3600 else historical_products).append(normalized)
+    current_products, _ = _dedupe_sales(current_products)
+    # A sale that appears in both the current and the historical snapshot is
+    # one sale: the current copy wins and the stale copy is dropped.
+    current_keys = {key for key in (_sale_dedupe_key(row) for row in current_products)
+                    if key is not None}
+    current_ids = set()
+    for row in current_products:
+        current_ids |= _sale_ids(row)
+    historical_products = [
+        row for row in historical_products
+        if _sale_dedupe_key(row) not in current_keys
+        and not (_sale_ids(row) & current_ids)]
+    historical_products, _ = _dedupe_sales(historical_products)
     current_products.sort(key=lambda p: _sold_timestamp(p.get('date_sold')) or 0, reverse=True)
     historical_products.sort(key=lambda p: _sold_timestamp(p.get('date_sold')) or 0, reverse=True)
     valid_current, current_outliers = _filter_price_outliers(current_products, coin)
@@ -965,6 +1317,9 @@ def _quality_filter_ebay(data, coin, now=None, suppressed_ids=(), ledger_ids=())
         valid_market, _ = _filter_price_outliers(market_products, coin)
     prices = [p['delivered_price'] if p['delivered_price'] is not None else p['sale_price']
               for p in valid_market]
+    # The estimate is the like-for-like median of recent evidence; min/max and
+    # average keep describing every current sale the card displays.
+    estimate = _estimate_from_sales(valid_market, coin, now=now)
     result = dict(data)
     result['products'] = valid_current
     result['outliers'] = current_outliers
@@ -974,13 +1329,14 @@ def _quality_filter_ebay(data, coin, now=None, suppressed_ids=(), ledger_ids=())
     result['raw_results'] = data.get('total_results', data.get('results'))
     result['results'] = result['total_results'] = len(valid_current)
     result['matched_results'] = len(valid_current)
+    result['estimate'] = estimate
     if prices:
         ordered = sorted(prices)
         mid = len(ordered) // 2
         median = ordered[mid] if len(ordered) % 2 else (ordered[mid - 1] + ordered[mid]) / 2
         result.update({
             'average_price': round(sum(prices) / len(prices), 2),
-            'median_price': round(median, 2),
+            'median_price': round(estimate['value'], 2) if estimate else round(median, 2),
             'min_price': min(prices),
             'max_price': max(prices),
         })

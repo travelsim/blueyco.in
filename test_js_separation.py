@@ -102,7 +102,8 @@ console.log(JSON.stringify({
 @unittest.skipIf(shutil.which("node") is None, "node not available")
 class TestRecentVsMarketSeparation(unittest.TestCase):
     def test_estimate_uses_postage_and_respects_older_sale_boundary(self):
-        names = WANTED + ("_normSold", "_referenceFromEntry", "_historicalSoldMedian")
+        names = WANTED + ("_normSold", "_referenceFromEntry", "_historicalSoldMedian",
+                          "_soldEstimate")
         funcs = extract_functions(INDEX.read_text(encoding="utf-8"), names)
         harness = """
 const _validSold = r => Number.isFinite(r.price) && Number.isFinite(r.soldAt);

@@ -4123,6 +4123,7 @@ function buildCard(coin) {
   const historicalMedian = currentMedian == null ? _historicalSoldMedian(coinEntry, coin) : null;
   const median = currentMedian ?? historicalMedian;
   const hasMedian = Number.isFinite(median) && median > 0;
+  const estimateInfo = _soldEstimate(coinEntry);
   const guide = _guidePrice(coin);
   const refPrice = hasMedian ? median : guide;
   // Impressions 2026 entries carry askingEstimate (lowest Buy It Now, not sold); RRP is a sold-out reference only.
@@ -4221,6 +4222,12 @@ function buildCard(coin) {
     priceCard.append(issueRow);
   }
   // Sold-result and Buy It Now footers (with match counts and check dates) are not shown on cards.
+  if (estimateInfo && estimateInfo.sales) {
+    const scopeNote = estimateInfo.scope === 'all-sales' ? ' (all configurations)'
+      : estimateInfo.scope === 'same-packaging' ? ' (same packaging)' : '';
+    priceCard.append(el('div', 'metric-footnote',
+      `Based on ${estimateInfo.sales} ${estimateInfo.sales === 1 ? 'sale' : 'sales'} in the last ${estimateInfo.days} days${scopeNote}`));
+  }
   if (historicalMedian != null) {
     priceCard.append(el('div', 'metric-footnote', 'Based on older sold listings'));
   }
@@ -4365,9 +4372,10 @@ function buildCard(coin) {
 
     const sources = Array.from(new Set(soldRecords.map(p => p.source)));
     salesList.append(el('div', 'sales-list-title', `Matched sold listings · ${sources.join(' + ')} · ${soldRecords.length} records`));
-    salesList.append(el('div', 'bp-note', 'Lowest to highest. Prices include stated postage. † Item price only, postage unknown.'));
-    // Lowest to highest sale price, so the spread of what this has sold for reads at a glance.
-    soldRecords.slice().sort((x, y) => x.valuePrice - y.valuePrice).slice(0, 20).forEach(p => {
+    salesList.append(el('div', 'bp-note', 'Newest first. Prices include stated postage. † Item price only, postage unknown.'));
+    // Newest first on every product card: the freshest sales are the evidence
+    // for the estimate above, so the list has to lead with them.
+    _soldListOrder(soldRecords, 20).forEach(p => {
       const row      = el('div', 'sale-row');
       const raw      = safeText(p.title);
       const short    = raw.length > 42 ? raw.substring(0, 42) + '…' : raw;
@@ -4569,6 +4577,22 @@ async function handleBuyNow(coinId, keywords) {
 // ────────────────────────────────────────────────
 // RENDER BUY OPTIONS
 // ────────────────────────────────────────────────
+// Cheapest delivered total first; unknown postage after known; links last.
+// Shared with the ordering test so the panel cannot quietly change direction.
+function _buyOrderKey(opt) {
+  if (opt.link_only || opt.price == null || !Number.isFinite(Number(opt.price))) return [2, Infinity];
+  const post = Number(opt.postage);
+  if (opt.postage == null || !Number.isFinite(post) || post < 0) return [1, Number(opt.price)];
+  return [0, Number(opt.price) + post];
+}
+
+function _sortBuyOptions(options) {
+  return (options || []).slice().sort((x, y) => {
+    const a = _buyOrderKey(x), b = _buyOrderKey(y);
+    return a[0] - b[0] || a[1] - b[1];
+  });
+}
+
 function renderBuyOptions(panel, options, meta) {
   // Remove everything after the title
   while (panel.childNodes.length > 1) panel.removeChild(panel.lastChild);
@@ -4586,13 +4610,7 @@ function renderBuyOptions(panel, options, meta) {
   }
 
   // Cheapest delivered total first; unknown postage after known; links last.
-  const _buyKey = opt => {
-    if (opt.link_only || opt.price == null || !Number.isFinite(Number(opt.price))) return [2, Infinity];
-    const post = Number(opt.postage);
-    if (opt.postage == null || !Number.isFinite(post) || post < 0) return [1, Number(opt.price)];
-    return [0, Number(opt.price) + post];
-  };
-  options = options.slice().sort((x, y) => { const a = _buyKey(x), b = _buyKey(y); return a[0] - b[0] || a[1] - b[1]; });
+  options = _sortBuyOptions(options);
 
   options.forEach(opt => {
     const row  = el('div', 'retailer-row');
@@ -4930,6 +4948,29 @@ function _soldEvidenceThin(entry, coin) {
   return Date.now() - newest > 60 * 24 * 60 * 60 * 1000;
 }
 
+// The server's estimate block: median of deduped, like-for-like, postage-aware
+// sales with the recency window and sale count behind it.
+function _soldEstimate(entry) {
+  const est = entry && entry.ebay && entry.ebay.estimate;
+  if (!est) return null;
+  const value = Number(est.value);
+  if (!Number.isFinite(value) || value <= 0) return null;
+  return {
+    value,
+    days: Number(est.basis_days) || 90,
+    sales: Number(est.basis_sales) || 0,
+    scope: est.basis_scope || 'like-for-like',
+  };
+}
+
+// Newest first across every product; equal dates fall back to the higher price
+// so the strongest evidence leads.
+function _soldListOrder(records, limit) {
+  return records.slice()
+    .sort((x, y) => (y.soldAt - x.soldAt) || (y.valuePrice - x.valuePrice))
+    .slice(0, limit || 20);
+}
+
 // Live fixed-price Buy It Now figures, refreshed nightly from the offer ledger.
 function _liveAsking(entry) {
   const asking = entry && entry.asking;
@@ -4947,6 +4988,10 @@ function _liveAsking(entry) {
 function _referenceFromEntry(entry) {
   const coin = arguments[1] || (entry && (entry.coin || (typeof COINS !== 'undefined' && COINS.find(c => (coinData[c.id] === entry)))));
   const ebay = (entry && entry.ebay) || {};
+  // The server estimate already applies the configuration split and the
+  // recency window, so it is the single source of truth for the card value.
+  const estimate = _soldEstimate(entry);
+  if (estimate) return estimate.value;
   const feedMedian = parseFloat(ebay.median_price);
   const usableFeed = Number.isFinite(feedMedian) && feedMedian > 0;
   const current = _currentSoldRecords(entry, coin);
