@@ -8,7 +8,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $branch = 'br-damp-sun-bky4w0l6'
-$connection = @(neon connection-string $branch --project-id falling-surf-51551585 --database-name bluey 2>$null)
+$connection = @(neon connection-string $branch --project-id falling-surf-51551585 --database-name bluey --role-name bluey_prod 2>$null)
 if ($LASTEXITCODE -ne 0 -or $connection.Count -ne 1 -or $connection[0] -notmatch '^postgres(ql)?://') {
     throw 'The production Neon connection could not be loaded.'
 }

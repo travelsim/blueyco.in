@@ -174,6 +174,27 @@ class TestCarryOver(unittest.TestCase):
         titles = [r["title"] for r in coins["p1"]["products"]]
         self.assertIn("Old", titles)
 
+    def test_reimported_row_supersedes_stale_committed_copy(self):
+        # Same sale re-imported into the ledger under a new id: the fresh
+        # row wins and the stale committed copy is not carried again.
+        coins = {"p1": {"products": [{"listing_id": "fresh9", "title": "Coin",
+                                      "sale_price": 260.0,
+                                      "date_sold": "23 Nov 2026"}]}}
+        committed = {"coins": {"p1": {"products": [
+            {"listing_id": "stale1", "title": "Coin", "sale_price": 260.0,
+             "date_sold": "23 Nov 2026"},
+            {"listing_id": "other1", "title": "Coin", "sale_price": 99.0,
+             "date_sold": "23 Nov 2026"},
+        ]}}}
+        with mock.patch("builtins.open", mock.mock_open()):
+            with mock.patch("json.load", return_value=committed):
+                carried = pub.carry_over_committed(coins, "x", {"fresh9"})
+        self.assertEqual(carried, 1)
+        ids = [r["listing_id"] for r in coins["p1"]["products"]]
+        self.assertNotIn("stale1", ids)
+        self.assertIn("other1", ids)
+        self.assertIn("fresh9", ids)
+
     def test_superseded_rows_not_duplicated(self):
         coins = {"p1": {"products": [{"listing_id": "a", "title": "New",
                                       "sale_price": 1.0,

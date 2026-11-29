@@ -1,6 +1,6 @@
 {
-  "batch_id": "ledger-publish-20261129-224326",
-  "generated_at": "2026-11-29T22:43:26",
+  "batch_id": "ledger-publish-20261129-225434",
+  "generated_at": "2026-11-29T22:54:34",
   "total_input": 1129,
   "rows": [
     {
@@ -174,7 +174,7 @@
       "product_id": "s4_cricket_proof",
       "price": 169.0,
       "date": "27 Nov 2026",
-      "disposition": "approved-awaiting",
+      "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
     },
     {
@@ -789,7 +789,7 @@
       "product_id": "s4_cricket_proof",
       "price": 149.1,
       "date": "27 Nov 2026",
-      "disposition": "approved-awaiting",
+      "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
     },
     {
@@ -3406,7 +3406,7 @@
       "product_id": "s4_cricket_proof",
       "price": 143.8,
       "date": "26 Nov 2026",
-      "disposition": "approved-awaiting",
+      "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
     },
     {
@@ -8337,7 +8337,7 @@
       "product_id": "s1_impressions_pnc_colour",
       "price": 190.17,
       "date": "14 Nov 2026",
-      "disposition": "approved-awaiting",
+      "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
     },
     {
@@ -8947,7 +8947,7 @@
       "product_id": "s1_impressions_pnc_colour",
       "price": 212.7,
       "date": "24 Nov 2026",
-      "disposition": "approved-awaiting",
+      "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
     },
     {
@@ -9022,5 +9022,5 @@
     "batch5-a666efeb32f649b9a8b5ea91",
     "manual-5dd43cff2cc01012"
   ],
-  "carried_over_committed_only": 456
+  "carried_over_committed_only": 153
 }
