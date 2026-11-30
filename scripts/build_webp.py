@@ -43,6 +43,13 @@ def referenced_images():
             src = ((page.get('image') or {}).get('src') or '').lstrip('/')
             if re.match(r'^(?:coin-images|img|frames)/.*\.(?:png|jpe?g)$', src, re.I):
                 found.add(src)
+    # Bare coin faces are referenced through computed names in the coin tree,
+    # so add the whole folder explicitly.
+    faces = os.path.join(ROOT, 'coin-images', 'coin-faces')
+    if os.path.isdir(faces):
+        for name in sorted(os.listdir(faces)):
+            if re.search(r'\.(?:png|jpe?g)$', name, re.I):
+                found.add('coin-images/coin-faces/' + name)
     return sorted(found)
 
 

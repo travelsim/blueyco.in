@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com/gsi/client https://appleid.cdn-apple.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com; connect-src 'self' https://accounts.google.com/gsi/ https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.google.com; frame-src https://accounts.google.com/gsi/; img-src 'self' data: https://accounts.google.com/ https://*.google-analytics.com https://*.googletagmanager.com;">
 <title>Blueycoin — Complete Bluey Coins Value Guide & Collector Tracker (2024–2027)</title>
 <meta name="keywords" content="Bluey coins, Bluey coin values, Bluey dollarbucks, Royal Australian Mint Bluey, Bluey coin price guide, rare Bluey coins, Bluey till coins, 2024 Bluey dollarbuck, Bluey coin frames, Bluey coin checklist">
-<meta name="description" content="Track 79 Bluey collectibles, including coins and stamps, with official Royal Australian Mint issue figures, market evidence, eBay sold prices, and a collection dashboard.">
+<meta name="description" content="Track 84 Bluey collectibles, including coins and stamps, with official Royal Australian Mint issue figures, market evidence, eBay sold prices, and a collection dashboard.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" id="canonical-url" href="https://blueyco.in/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -1704,34 +1704,49 @@
   .coin-page-static dt { font-weight: 700; color: var(--navy); }
   .coin-page-static dd { margin: 0; }
   @media (min-width: 720px) { .coin-page { max-width: 640px; padding-top: 24px; } }
-  /* Coin tree: one card per release, coins in a swipeable row, packaging folded below. */
+  /* Coin tree: bare coins in release order. The base coin sits on top of its
+     variants; tapping a coin flips it to the obverse, and the variant pill
+     fans the stack out into a row. */
   .coin-tree-section { padding-top: 22px; }
-  .coin-tree { display: grid; gap: 14px; }
-  .tree-release { background: var(--white); border: 1px solid var(--border); border-radius: 18px; padding: 14px 0 10px; box-shadow: var(--shadow); }
-  .tree-release-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 0 14px 8px; }
+  .coin-tree { display: grid; gap: 16px; }
+  .tree-release { background: var(--white); border: 1px solid var(--border); border-radius: 18px; padding: 14px 14px 8px; box-shadow: var(--shadow); }
+  .tree-release-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 2px; }
   .tree-release-title { font-family: 'Fredoka', sans-serif; font-size: 1.12rem; margin: 0; color: #1e3152; }
-  .tree-release-count { font-size: .76rem; color: var(--slate); white-space: nowrap; }
-  .tree-row { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 14px 10px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
-  .tree-node { flex: 0 0 136px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 3px; padding: 8px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); color: var(--text); text-decoration: none; position: relative; }
-  .tree-node:active { transform: translateY(1px); }
-  .tree-node:focus-visible, .tree-node:hover { border-color: var(--navy); }
-  .tree-media { display: flex; align-items: center; justify-content: center; height: 92px; border-radius: 10px; background: #fff; overflow: hidden; }
-  .tree-media img { max-width: 100%; max-height: 92px; object-fit: contain; }
-  .tree-tier { align-self: flex-start; font-size: .66rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: #eef1f8; color: var(--navy); margin-top: 4px; }
-  .tier-privy .tree-tier { background: #f3eefc; }
-  .tier-coloured .tree-tier { background: #e5f5f3; color: #2b7b74; }
-  .tier-chase .tree-tier { background: #fff1d6; color: #9a5b00; }
-  .tier-albr-proof .tree-tier { background: #fbe9dc; color: #a2532a; }
-  .tier-silver-proof .tree-tier { background: #e9edf2; color: #45556b; }
-  .tree-name { font-size: .78rem; font-weight: 700; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em; }
-  .tree-value { font-family: 'Fredoka', sans-serif; font-weight: 800; font-size: 1rem; color: #1e3152; }
-  .tree-supply { font-size: .7rem; color: var(--slate); }
-  .tree-packaging { margin: 2px 14px 0; border-top: 1px dashed var(--border); padding-top: 8px; }
-  .tree-packaging > summary { cursor: pointer; font-size: .85rem; font-weight: 700; color: var(--navy); padding: 6px 0; min-height: 36px; }
-  .tree-packaging .tree-row { padding-left: 0; padding-right: 0; }
-  .tree-row-small .tree-node { flex-basis: 120px; }
-  .tree-row-small .tree-media { height: 70px; }
-  .tree-row-small .tree-media img { max-height: 70px; }
+  .tree-release-count { font-size: .74rem; color: var(--slate); white-space: nowrap; }
+  .coin-family-wrap { border-top: 1px dashed var(--border); padding: 10px 0 6px; }
+  .coin-family-wrap:first-of-type { border-top: 0; padding-top: 4px; }
+  .coin-family { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: center; }
+  .coin-stage { position: relative; width: 104px; height: 108px; }
+  .coin-stack { position: relative; width: 94px; height: 94px; margin: 7px 0 0 3px; border: 0; padding: 0; background: none; cursor: pointer; perspective: 700px; }
+  .coin-layer { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #fff; box-shadow: 0 1px 4px rgba(20, 30, 50, .16); transition: transform .3s ease; pointer-events: none; }
+  .coin-layer img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .coin-layer[data-depth="1"] { transform: translate(6px, -6px) scale(.95) rotate(4deg); }
+  .coin-layer[data-depth="2"] { transform: translate(11px, -11px) scale(.90) rotate(8deg); }
+  .coin-layer[data-depth="3"] { transform: translate(16px, -16px) scale(.85) rotate(12deg); }
+  .coin-layer[data-depth="4"] { transform: translate(21px, -21px) scale(.80) rotate(16deg); }
+  .coin-layer[data-depth="5"] { transform: translate(26px, -26px) scale(.75) rotate(20deg); }
+  .coin-disc { position: relative; width: 100%; height: 100%; border: 0; padding: 0; background: none; cursor: pointer; perspective: 700px; -webkit-tap-highlight-color: transparent; }
+  .coin-base { position: absolute; inset: 0; z-index: 6; }
+  .coin-flip { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.35, .1, .25, 1); }
+  .coin-disc.flipped .coin-flip { transform: rotateY(180deg); }
+  .coin-face { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #fff; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 2px 8px rgba(20, 30, 50, .18); }
+  .coin-face img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .coin-face.back { transform: rotateY(180deg); }
+  .coin-meta { min-width: 0; }
+  .coin-family-title { font-size: .98rem; margin: 0 0 2px; color: #1e3152; }
+  .coin-family-sub { font-size: .75rem; color: var(--slate); margin: 0; }
+  .coin-family-mintage { font-size: .75rem; color: #2b7b74; font-weight: 700; margin: 2px 0 7px; }
+  .variant-toggle { border: 1px solid var(--border); background: var(--card); color: var(--navy); font-weight: 700; font-size: .75rem; padding: 5px 11px; border-radius: 999px; cursor: pointer; min-height: 32px; }
+  .variant-toggle[aria-expanded="true"] { background: var(--navy); color: #fff; }
+  .coin-family-link { font-size: .76rem; font-weight: 700; color: var(--navy); }
+  .coin-fan { display: flex; gap: 12px; overflow-x: auto; padding: 12px 2px 8px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .coin-fan[hidden] { display: none; }
+  .fan-coin { flex: 0 0 94px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 2px; animation: fan-in .32s ease both; }
+  .fan-disc { width: 74px; height: 74px; flex: 0 0 74px; }
+  .fan-label { font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; color: var(--navy); text-align: center; line-height: 1.2; }
+  .fan-mintage { font-size: .66rem; color: var(--slate); text-align: center; line-height: 1.25; }
+  .fan-link { font-size: .64rem; color: var(--slate); }
+  @keyframes fan-in { from { opacity: 0; transform: translateY(6px) scale(.86); } to { opacity: 1; transform: none; } }
   .more-links { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
   .more-links a { display: block; padding: 12px 14px; border-radius: 12px; background: var(--white); border: 1px solid var(--border); color: var(--navy); font-weight: 700; text-decoration: none; }
   .mobile-dock-btn[aria-current="page"] { color: var(--orange); }
@@ -1740,7 +1755,7 @@
     .hero { padding: 26px 18px 30px; }
     .nav-toggle { display: none; }
   }
-  @media (min-width: 900px) { .coin-tree { gap: 18px; } .tree-node { flex-basis: 150px; } }
+  @media (min-width: 720px) { .coin-family { grid-template-columns: 140px 1fr; } .coin-stage { width: 132px; height: 136px; } .coin-stack { width: 118px; height: 118px; margin: 8px 0 0 4px; } .coin-tree { gap: 18px; } }
 </style>
     <!-- Agentic Discovery & Catalogs -->
     <link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog">
@@ -1955,7 +1970,7 @@
 <div class="view-panel" id="view-prices" role="tabpanel" aria-labelledby="tab-prices">
 <section id="coin-tree" class="section coin-tree-section" aria-labelledby="coin-tree-heading">
   <h2 id="coin-tree-heading" class="section-title">The Bluey coin tree</h2>
-  <p class="page-sub">Each release coin by coin: the plain coin, then the privy, coloured and chase coins, then the AlBr and silver proofs. Every coin that is not silver is aluminium bronze (AlBr). Tap a coin for its value, recent sales and where to buy. Prefer a list? See <a href="/coins">every Bluey coin and collectable in one index</a>.</p>
+  <p class="page-sub">Every Bluey coin in release order, face first. Tap a coin to flip it to the obverse; where a design has variants &mdash; coloured, privy, chase, AlBr proof or silver proof &mdash; they sit behind the base coin and fan out with the variants button. Each coin shows its mintage. Tap through for value, recent sales and where to buy. Prefer a list? See <a href="/coins">every Bluey coin and collectable in one index</a>.</p>
   <div id="coin-tree-body" class="coin-tree"></div>
 </section>
 <!-- Answer Engine Optimization (AEO) Collector Summary Capsule -->
@@ -3663,6 +3678,11 @@ window.COINS = [
   { id: 's3_sleepytime_insert', series: 'series3', name: '2026 Bluey Sleepytime $2 Special Coloured Coin · Tube Insert', keywords: 'sleepytime 2026 insert', denomination: 2, year: 2026, mintage: null, mintageLabel: 'About 1 in 10 tubes; total not yet known. RAM’s 2025–26 report counts 15,000 sets made by 30 June 2026 (about 1,500 chase coins by then), and production continued after that date', derivedScarcity: null, mintPrice: null, color: true, marketLow: 120, marketHigh: 400, collectionNote: 'A special-coloured Sleepytime coin is randomly packed in about 1 in 10 tubes (RAM product 11956). RAM’s 2025–26 report counts 15,000 tube sets made by 30 June 2026, so about 1,500 chase coins existed by then; production continued, and the full total arrives with the next RAM annual report. The coloured Sleepytime coin is also in the 2026 Sleepytime Limited-Edition PNC (3,500 made).', sourceUrl: 'https://www.ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection' },
   { id: 's3_till_bluey', series: 'series3', name: '2026 Bluey $2 Coloured Till Coin', keywords: 'till coin 2026 coloured', denomination: 2, year: 2026, mintage: null, mintageLabel: 'Circulating till coin (Face value $2)', mintPrice: null, color: true, marketLow: 30, marketHigh: 70, collectionNote: 'One of two additional coloured $2 designs that fit the 2026 folder. Bluey and Bingo till coins are obtained separately in change at participating Australia Post stores.' },
   { id: 's3_till_bingo', series: 'series3', name: '2026 Bluey Bingo $2 Coloured Till Coin', keywords: 'till coin 2026 bingo', denomination: 2, year: 2026, mintage: null, mintageLabel: 'Circulating till coin (Face value $2)', mintPrice: null, color: true, marketLow: 30, marketHigh: 70, collectionNote: 'One of two additional coloured $2 designs that fit the 2026 folder. Bluey and Bingo till coins are obtained separately in change at participating Australia Post stores.' },
+  { id: 's3_rain_privy', series: 'series3', name: '2026 Bluey Rain $2 Privy Mark', keywords: '2026 $2 Bluey Rain privy mark coin in card', denomination: 2, year: 2026, mintage: 20500, mintPrice: 20, color: false, marketLow: 15, marketHigh: 45, productCode: '12001', issueQuantity: 20500, sourceUrl: 'https://ramint.runfair.com/en-US/au/2026-2-dollar-privy-mark-uncirculated-coin-in-card-bluey-rain', sourceLabel: 'Royal Australian Mint product page' },
+  { id: 's3_sleepytime_privy', series: 'series3', name: '2026 Bluey Sleepytime $2 Privy Mark', keywords: '2026 $2 Bluey Sleepytime privy mark coin in card', denomination: 2, year: 2026, mintage: 20500, mintPrice: 20, color: false, marketLow: 15, marketHigh: 45, productCode: '12003', issueQuantity: 20500, sourceUrl: 'https://ramint.runfair.com/en-US/au/2026-2-dollar-privy-mark-uncirculated-coin-in-card-bluey-sleepytime', sourceLabel: 'Royal Australian Mint product page' },
+  { id: 's3_camping_privy', series: 'series3', name: '2026 Bluey Camping $2 Privy Mark', keywords: '2026 $2 Bluey Camping privy mark coin in card', denomination: 2, year: 2026, mintage: 20500, mintPrice: 20, color: false, marketLow: 15, marketHigh: 45, productCode: '12005', issueQuantity: 20500, sourceUrl: 'https://ramint.runfair.com/en-US/au/2026-2-dollar-privy-mark-uncirculated-coin-in-card-bluey-camping', sourceLabel: 'Royal Australian Mint product page' },
+  { id: 's3_babyrace_privy', series: 'series3', name: '2026 Bluey Baby Race $2 Privy Mark', keywords: '2026 $2 Bluey Baby Race privy mark coin in card', denomination: 2, year: 2026, mintage: 20500, mintPrice: 20, color: false, marketLow: 15, marketHigh: 45, productCode: '12007', issueQuantity: 20500, sourceUrl: 'https://ramint.runfair.com/en-US/au/2026-2-dollar-privy-mark-uncirculated-coin-in-card-bluey-baby-race', sourceLabel: 'Royal Australian Mint product page' },
+  { id: 's3_granny_privy', series: 'series3', name: '2026 Bluey Granny Mobile $2 Privy Mark', keywords: '2026 $2 Bluey Granny Mobile privy mark coin in card', denomination: 2, year: 2026, mintage: 20500, mintPrice: 20, color: false, marketLow: 15, marketHigh: 45, productCode: '12009', issueQuantity: 20500, sourceUrl: 'https://ramint.runfair.com/en-US/au/2026-2-dollar-privy-mark-uncirculated-coin-in-card-bluey-granny-mobile', sourceLabel: 'Royal Australian Mint product page' },
   { id: 's3_pnc_bluey', series: 'series3', name: '2026 Bluey For Real Life $2 PNC', keywords: 'pnc 2026 bluey for real life', denomination: 2, year: 2026, mintage: 10000, mintageLabel: '10,000 covers produced', mintPrice: 27, color: true, marketLow: 40, marketHigh: 80, issueQuantity: 10000, sourceUrl: 'https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2026/stamp-bulletin-401/stamp-bulletin-401.pdf', sourceLabel: 'AusPost Stamp Bulletin 401 ↗' },
   { id: 's3_pnc_bingo', series: 'series3', name: '2026 Bluey Bingo Hooray $2 PNC', keywords: 'pnc 2026 bingo hooray', denomination: 2, year: 2026, mintage: 10000, mintageLabel: '10,000 covers produced', mintPrice: 27, color: true, marketLow: 40, marketHigh: 80, issueQuantity: 10000, sourceUrl: 'https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2026/stamp-bulletin-401/stamp-bulletin-401.pdf', sourceLabel: 'AusPost Stamp Bulletin 401 ↗' },
   { id: 's3_pin_babyrace', series: 'series3', name: '2026 Bluey Stamp and Pin Cover - Baby Race', keywords: 'pin cover 2026 baby race', denomination: null, year: 2026, mintage: 3000, mintageLabel: '3,000 covers produced', issueQuantity: 3000, productCode: '2336511', mintPrice: 20, color: false, marketLow: 25, marketHigh: 50, sourceUrl: 'https://auspost.com.au/shop/product/bluey-stamp-and-pin-cover-baby-race-2336511int', sourceLabel: 'Australia Post Stamp Bulletin 401 ↗' },
@@ -4040,6 +4060,76 @@ const COIN_PRODUCT_IMAGES = {
   s4_cricket_unc: { src: 'coin-images/2027-cricket-unc.png', alt: '2027 Bluey Cricket $1 coloured uncirculated coin in its circular presentation card', source: 'https://www.ramint.gov.au/about-us/whats-new/bluey-cricket-collectible-coins-celebrating-aussie-tradition' },
   s4_cricket_proof: { src: 'coin-images/2027-cricket-proof.png', alt: '2027 Bluey Cricket $1 coloured silver proof coin in its cricket-ball tin', source: 'https://www.ramint.gov.au/about-us/whats-new/bluey-cricket-collectible-coins-celebrating-aussie-tradition' },
 };
+
+// Bare coin faces for the coin tree: the Mint's own render of each coin, and
+// the shared obverse for that year, denomination and finish. Product photos
+// stay in COIN_PRODUCT_IMAGES for the product pages.
+const COIN_FACE_OBVERSE = {
+  s1_bluey: 'obverse-2024-1d',
+  s1_bingo: 'obverse-2024-1d',
+  s1_coloured_bluey: 'obverse-2024-1d',
+  s1_coloured_heelers: 'obverse-2024-1d',
+  s1_coloured_grannies: 'obverse-2024-1d',
+  s1_coloured_insert_variant: 'obverse-2024-1d',
+  s1_card_bluey: 'obverse-2024-1d',
+  s1_card_heelers: 'obverse-2024-1d',
+  s1_card_bingo: 'obverse-2024-1d',
+  s1_card_muffinsocks: 'obverse-2024-1d',
+  s1_card_radfrisky: 'obverse-2024-1d',
+  s1_card_stripes: 'obverse-2024-1d',
+  s1_card_blueybingofriends: 'obverse-2024-1d',
+  s1_card_blueyfriends: 'obverse-2024-1d',
+  s1_card_mumdad: 'obverse-2024-1d',
+  s1_card_grannies: 'obverse-2024-1d',
+  s1_proof_coloured: 'obverse-2024-1d-proof',
+  s1_proof_silver: 'obverse-2024-1d-proof',
+  s2_xmas_unc: 'obverse-2025-1d',
+  s2_xmas_silv: 'obverse-2025-1d-proof',
+  s3_till_bluey: 'obverse-2026-2d',
+  s3_till_bingo: 'obverse-2026-2d',
+  s3_rain_privy: 'obverse-2026-2d',
+  s3_sleepytime_privy: 'obverse-2026-2d',
+  s3_camping_privy: 'obverse-2026-2d',
+  s3_babyrace_privy: 'obverse-2026-2d',
+  s3_granny_privy: 'obverse-2026-2d',
+  s3_sleepytime_insert: 'obverse-2026-2d',
+  s3_proof_ab: 'obverse-2026-2d-proof-ab',
+  s3_proof_silv: 'obverse-2026-2d-proof-ag',
+  s4_cricket_unc: 'obverse-2027-1d',
+  s4_cricket_proof: 'obverse-2027-1d-proof',
+};
+
+const COIN_TREE_GROUPS = [
+  { key: '2024', title: '2024 Dollarbucks', note: 'June to September 2024' },
+  { key: '2025', title: '2025 Christmas', note: 'November 2025' },
+  { key: '2026', title: '2026 Bluey collection', note: 'May 2026' },
+  { key: 'cricket', title: '2027 Cricket', note: 'Released September 2026' },
+];
+
+// One family per coin design, in release order. coins[0] is the base coin
+// shown on top; the rest are its variants, fanned out behind it.
+const COIN_TREE_FAMILIES = [
+  { key: 'bluey-1d', group: '2024', title: 'Bluey $1', note: 'Dollarbucks | June-September 2024', coins: ['s1_bluey', 's1_coloured_bluey', 's1_card_bluey', 's1_coloured_insert_variant', 's1_proof_coloured', 's1_proof_silver'] },
+  { key: 'bingo-1d', group: '2024', title: 'Bingo $1', note: 'Dollarbucks | September 2024', coins: ['s1_bingo', 's1_card_bingo'] },
+  { key: 'heelers-1d', group: '2024', title: 'The Heelers $1', note: 'Dollarbucks | June-September 2024', coins: ['s1_coloured_heelers', 's1_card_heelers'] },
+  { key: 'grannies-1d', group: '2024', title: 'The Grannies $1', note: 'Dollarbucks | June-September 2024', coins: ['s1_coloured_grannies', 's1_card_grannies'] },
+  { key: 'muffinsocks-1d', group: '2024', title: 'Muffin & Socks $1', note: 'Dollarbucks | September 2024', coins: ['s1_card_muffinsocks'] },
+  { key: 'stripes-1d', group: '2024', title: 'Stripe, Trixie & Nana $1', note: 'Dollarbucks | September 2024', coins: ['s1_card_stripes'] },
+  { key: 'radfrisky-1d', group: '2024', title: 'Rad & Frisky $1', note: 'Dollarbucks | September 2024', coins: ['s1_card_radfrisky'] },
+  { key: 'blueyfriends-1d', group: '2024', title: 'Bluey & Friends $1', note: 'Dollarbucks | September 2024', coins: ['s1_card_blueyfriends'] },
+  { key: 'blueybingofriends-1d', group: '2024', title: 'Bluey, Bingo & Friends $1', note: 'Dollarbucks | September 2024', coins: ['s1_card_blueybingofriends'] },
+  { key: 'mumdad-1d', group: '2024', title: 'Chilli & Bandit $1', note: 'Dollarbucks | September 2024', coins: ['s1_card_mumdad'] },
+  { key: 'xmas-1d', group: '2025', title: 'Bluey Christmas $1', note: 'Christmas | November 2025', coins: ['s2_xmas_unc', 's2_xmas_silv'] },
+  { key: 'bluey-2d', group: '2026', title: 'Bluey $2', note: 'For Real Life | May 2026', coins: ['s3_till_bluey'] },
+  { key: 'bingo-2d', group: '2026', title: 'Bingo $2', note: 'Hooray | May 2026', coins: ['s3_till_bingo'] },
+  { key: 'rain-2d', group: '2026', title: 'Rain $2', note: 'Privy mark | May 2026', coins: ['s3_rain_privy'] },
+  { key: 'sleepytime-2d', group: '2026', title: 'Sleepytime $2', note: 'Privy mark | May 2026', coins: ['s3_sleepytime_privy', 's3_sleepytime_insert'] },
+  { key: 'camping-2d', group: '2026', title: 'Camping $2', note: 'Privy mark | May 2026', coins: ['s3_camping_privy'] },
+  { key: 'babyrace-2d', group: '2026', title: 'Baby Race $2', note: 'Privy mark | May 2026', coins: ['s3_babyrace_privy'] },
+  { key: 'granny-2d', group: '2026', title: 'Granny Mobile $2', note: 'Privy mark | May 2026', coins: ['s3_granny_privy'] },
+  { key: 'heelerfamily-2d', group: '2026', title: 'The Heeler Family $2', note: 'Proofs | May 2026', coins: ['s3_proof_ab', 's3_proof_silv'] },
+  { key: 'cricket-1d', group: 'cricket', title: 'Bluey Cricket $1', note: 'Cricket | September 2026', coins: ['s4_cricket_unc', 's4_cricket_proof'] },
+];
 
 function getCoinCategory(coin) {
   if (coin.id === 's1_coloured_insert_variant' || coin.id === 's3_sleepytime_insert' || coin.id === 's3_folder_chase') {
@@ -5589,84 +5679,177 @@ function initCoinPage() {
 }
 
 // ────────────────────────────────────────────────
-// COIN TREE: each release as a family. The coins come first, in the order
-// plain/till, privy, coloured, chase, AlBr proof, silver proof; the sets,
-// PNCs, minisheets and stamps they are sold in follow as packaging.
+// COIN TREE: bare coins in release order. Each design is a family: the base
+// coin sits on top, its variants peek out behind, and tapping a coin flips it
+// to the obverse. Packaging products stay in the price grid, not in the tree.
 // ────────────────────────────────────────────────
-function coinTreeTier(coin) {
-  const rank = coinPageRank(coin);
-  const hay = (coin.id + ' ' + coin.name).toLowerCase();
-  if (rank === 1) return /\btill\b/.test(hay) ? 'Till coin' : 'Uncirculated';
-  if (rank === 2) return 'Privy';
-  if (rank === 3) return getCoinCategory(coin).type === 'lucky' ? 'Chase' : 'Coloured';
-  if (rank === 4) return 'AlBr proof';
-  if (rank === 5) return 'Silver proof';
-  return null;
+function coinTreeVariantLabel(coin) {
+  const hay = (coin.id + ' ' + (coin.name || '')).toLowerCase();
+  if (/chase|insert_variant|sleepytime_insert/.test(hay)) return 'Chase · 1 in 10';
+  if (/proof_silver|_silv|\bsilver\b/.test(hay)) return 'Silver proof';
+  if (/proof/.test(hay)) return 'AlBr proof';
+  if (/privy|^s1_card_/.test(hay)) return 'Privy';
+  if (/\btill\b/.test(hay)) return 'Till';
+  if (coin.color) return 'Coloured';
+  return 'Uncirculated';
 }
 
-function coinTreeSupply(coin) {
-  if (coin.mintage != null && Number.isFinite(Number(coin.mintage))) return `${Number(coin.mintage).toLocaleString('en-AU')} minted`;
-  if (coin.issueQuantity != null) return `${Number(coin.issueQuantity).toLocaleString('en-AU')} made`;
-  return 'Total not published';
-}
-
-function _coinTreeNode(coin, tier) {
-  const a = el('a', 'tree-node' + (tier ? ' tier-' + tier.toLowerCase().replace(/[^a-z]+/g, '-') : ''));
-  a.href = coinPageUrl(coin);
-  const img = COIN_PRODUCT_IMAGES[coin.id];
-  const media = el('span', 'tree-media');
-  if (img && img.src) {
-    const pic = document.createElement('img');
-    _applyImg(pic, img.src);
-    pic.alt = '';
-    pic.loading = 'lazy';
-    pic.decoding = 'async';
-    media.append(pic);
+function coinTreeMintageText(coin) {
+  const label = String(coin.mintageLabel || '');
+  if (/circulating/i.test(label)) {
+    return coin.denomination === 2 ? 'Circulating · $2' : 'Circulating · $1';
   }
-  a.append(media);
-  if (tier) a.append(el('span', 'tree-tier', tier));
-  a.append(el('span', 'tree-name', coin.name.replace(/^20\d\d\s+/, '')));
-  const value = _referencePrice(coin);
-  a.append(el('span', 'tree-value', value ? formatAUD(value) : 'No price yet'));
-  a.append(el('span', 'tree-supply', coinTreeSupply(coin)));
-  return a;
+  const minted = Number(coin.mintage);
+  if (coin.mintage != null && Number.isFinite(minted) && minted > 0) {
+    return minted.toLocaleString('en-AU') + ' minted';
+  }
+  if (coin.id === 's1_coloured_insert_variant') return '~15,750 chase coins';
+  if (/1 in 10/i.test(label) || /sleepytime_insert/.test(coin.id)) return '1 in 10 tubes';
+  const issued = Number(coin.issueQuantity);
+  if (coin.issueQuantity != null && Number.isFinite(issued) && issued > 0) {
+    return issued.toLocaleString('en-AU') + ' issued';
+  }
+  if (/unlimited/i.test(label)) return 'Unlimited';
+  return 'Mintage not published';
+}
+
+function coinFaceSrc(coin) {
+  return 'coin-images/coin-faces/' + coin.id + '.png';
+}
+
+function coinObverseSrc(coin) {
+  const key = COIN_FACE_OBVERSE[coin.id];
+  return key ? 'coin-images/coin-faces/' + key + '.png' : null;
+}
+
+function _coinImage(src, alt) {
+  const pic = document.createElement('img');
+  _applyImg(pic, src);
+  pic.alt = alt;
+  pic.loading = 'lazy';
+  pic.decoding = 'async';
+  return pic;
+}
+
+function _coinDisc(coin, extraClass) {
+  const btn = el('button', 'coin-disc' + (extraClass ? ' ' + extraClass : ''));
+  btn.type = 'button';
+  const obverse = coinObverseSrc(coin);
+  const flip = el('span', 'coin-flip');
+  const front = el('span', 'coin-face front');
+  front.append(_coinImage(coinFaceSrc(coin), 'Reverse of ' + coin.name));
+  flip.append(front);
+  if (obverse) {
+    const back = el('span', 'coin-face back');
+    back.append(_coinImage(obverse, 'Obverse of ' + coin.name));
+    flip.append(back);
+  }
+  btn.append(flip);
+  btn.setAttribute('aria-pressed', 'false');
+  btn.setAttribute('aria-label', 'Flip ' + coin.name + ' to the obverse');
+  btn.addEventListener('click', () => {
+    if (!obverse) return;
+    const flipped = btn.classList.toggle('flipped');
+    btn.setAttribute('aria-pressed', String(flipped));
+    btn.setAttribute('aria-label', flipped
+      ? 'Show the reverse of ' + coin.name
+      : 'Flip ' + coin.name + ' to the obverse');
+  });
+  return btn;
+}
+
+function _coinFamily(family, byId) {
+  const coins = family.coins.map(id => byId.get(id)).filter(Boolean);
+  if (!coins.length) return null;
+  const base = coins[0];
+  const variants = coins.slice(1);
+  const wrap = el('div', 'coin-family-wrap');
+  const row = el('div', 'coin-family');
+  const stage = el('div', 'coin-stage');
+  const stack = el('div', 'coin-stack');
+
+  // Variants sit behind the base coin, peeking out to the upper right.
+  variants.slice().reverse().slice(0, 5).forEach((coin, index) => {
+    const layer = el('span', 'coin-layer');
+    layer.dataset.depth = String(Math.min(index + 1, 5));
+    layer.append(_coinImage(coinFaceSrc(coin), coin.name));
+    stack.append(layer);
+  });
+
+  const baseDisc = _coinDisc(base);
+  baseDisc.classList.add('coin-base');
+  stack.append(baseDisc);
+  stage.append(stack);
+  row.append(stage);
+
+  const meta = el('div', 'coin-meta');
+  meta.append(el('h4', 'coin-family-title', family.title));
+  meta.append(el('p', 'coin-family-sub', family.note + ' · ' + coinTreeVariantLabel(base)));
+  meta.append(el('p', 'coin-family-mintage', coinTreeMintageText(base)));
+
+  if (!variants.length) {
+    const link = el('a', 'coin-family-link', 'View coin');
+    link.href = coinPageUrl(base);
+    meta.append(link);
+    row.append(meta);
+    wrap.append(row);
+    return wrap;
+  }
+
+  const label = variants.length + (variants.length === 1 ? ' variant' : ' variants');
+  const toggle = el('button', 'variant-toggle', label);
+  toggle.type = 'button';
+  toggle.setAttribute('aria-expanded', 'false');
+  meta.append(toggle);
+
+  const fan = el('div', 'coin-fan');
+  fan.hidden = true;
+  coins.forEach(coin => {
+    const card = el('div', 'fan-coin');
+    card.append(_coinDisc(coin, 'fan-disc'));
+    card.append(el('span', 'fan-label', coinTreeVariantLabel(coin)));
+    card.append(el('span', 'fan-mintage', coinTreeMintageText(coin)));
+    const link = el('a', 'fan-link', 'Details');
+    link.href = coinPageUrl(coin);
+    card.append(link);
+    fan.append(card);
+  });
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Hide variants' : label;
+    fan.hidden = !open;
+  });
+
+  row.append(meta);
+  wrap.append(row, fan);
+  return wrap;
 }
 
 function renderCoinTree() {
   const host = document.getElementById('coin-tree-body');
   if (!host || coinPageId) return;
   while (host.firstChild) host.removeChild(host.firstChild);
-  const order = coinPageOrder();
-  const seriesSeen = [];
-  order.forEach(c => { if (!seriesSeen.includes(c.series)) seriesSeen.push(c.series); });
-  seriesSeen.forEach(series => {
-    const items = order.filter(c => c.series === series);
-    const coins = items.filter(c => coinTreeTier(c));
-    const packaging = items.filter(c => !coinTreeTier(c));
+  const byId = new Map(COINS.map(coin => [coin.id, coin]));
+  COIN_TREE_GROUPS.forEach(group => {
+    const families = COIN_TREE_FAMILIES.filter(family => family.group === group.key);
+    if (!families.length) return;
     const release = el('article', 'tree-release');
-    const head = el('header', 'tree-release-head');
-    const year = items.map(c => c.year).filter(Boolean).sort()[0];
-    head.append(el('h3', 'tree-release-title', SERIES_LABELS[series] || (items.length === 1 ? items[0].name : String(year || 'Bluey'))),
-      el('span', 'tree-release-count', `${coins.length} coin${coins.length === 1 ? '' : 's'} · ${packaging.length} packaged`));
+    const head = el('div', 'tree-release-head');
+    const familyCount = families.length;
+    const coinCount = families.reduce((total, family) =>
+      total + family.coins.filter(id => byId.has(id)).length, 0);
+    head.append(
+      el('h3', 'tree-release-title', group.title),
+      el('span', 'tree-release-count',
+        familyCount + (familyCount === 1 ? ' design' : ' designs') + ' · ' +
+        coinCount + (coinCount === 1 ? ' coin' : ' coins') + ' · ' + group.note)
+    );
     release.append(head);
-    if (coins.length) {
-      // Links stay links: role="listitem" on <a> strips link semantics from
-      // the accessibility tree that agents and screen readers parse.
-      const row = el('div', 'tree-row');
-      coins.forEach(coin => {
-        row.append(_coinTreeNode(coin, coinTreeTier(coin)));
-      });
-      release.append(row);
-    }
-    if (packaging.length) {
-      const box = el('details', 'tree-packaging');
-      if (!coins.length) box.open = true;
-      box.append(el('summary', '', coins.length ? `Sets, PNCs and stamps (${packaging.length})` : `PNCs, sets and minisheets (${packaging.length})`));
-      const row = el('div', 'tree-row tree-row-small');
-      packaging.forEach(coin => row.append(_coinTreeNode(coin, null)));
-      box.append(row);
-      release.append(box);
-    }
+    families.forEach(family => {
+      const node = _coinFamily(family, byId);
+      if (node) release.append(node);
+    });
     host.append(release);
   });
 }
