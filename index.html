@@ -1716,6 +1716,7 @@
   .tree-release-count { font-size: .74rem; color: var(--slate); }
   .tree-release-desc { font-size: .8rem; line-height: 1.45; color: var(--slate); margin: 5px 0 13px; max-width: 74ch; }
   .coin-family-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr)); gap: 10px; align-items: start; }
+  .coin-family-grid.single { grid-template-columns: minmax(0, 560px); }
   .coin-family-wrap { background: var(--white); border: 1px solid #f2ebde; border-radius: 15px; padding: 10px 12px 11px; align-self: start; transition: border-color .18s ease, box-shadow .18s ease; }
   .coin-family-wrap:hover, .coin-family-wrap:focus-within { border-color: #e2d5bd; box-shadow: 0 5px 16px rgba(30, 49, 82, .07); }
   .coin-family { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; align-items: center; }
@@ -1734,7 +1735,7 @@
   .coin-family-sub { font-size: .75rem; color: var(--slate); margin: 0; }
   .coin-family-mintage { font-size: .75rem; color: #2b7b74; font-weight: 700; margin: 3px 0 0; }
   .coin-variants { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
-  .variant-chip { width: 78px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+  .variant-chip { width: 72px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
   .variant-disc { width: 54px; height: 54px; flex: none; }
   .variant-label { font-size: .66rem; font-weight: 700; color: var(--navy); line-height: 1.15; text-decoration: none; min-height: 2.3em; display: flex; align-items: center; justify-content: center; }
   .variant-label:hover, .variant-label:focus-visible { text-decoration: underline; }
@@ -1747,7 +1748,7 @@
     .hero { padding: 26px 18px 30px; }
     .nav-toggle { display: none; }
   }
-  @media (min-width: 720px) { .coin-family { grid-template-columns: 118px minmax(0, 1fr); } .coin-stage { width: 118px; height: 118px; } .coin-variants { gap: 8px 12px; } }
+  @media (min-width: 720px) { .coin-family { grid-template-columns: 118px minmax(0, 1fr); } .coin-stage { width: 118px; height: 118px; } .coin-variants { gap: 8px 12px; } .coin-family-grid.single .coin-family-wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; } .coin-family-grid.single .coin-variants { margin: 0; padding: 2px 2px 2px 14px; border-top: 0; border-left: 1px dashed var(--border); } }
 </style>
     <!-- Agentic Discovery & Catalogs -->
     <link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog">
@@ -5699,7 +5700,7 @@ function coinTreeMintageText(coin) {
   if (coin.mintage != null && Number.isFinite(minted) && minted > 0) {
     return minted.toLocaleString('en-AU') + ' minted';
   }
-  if (coin.id === 's1_coloured_insert_variant') return '~15,750 chase coins';
+  if (coin.id === 's1_coloured_insert_variant') return '~15,750 made';
   if (/1 in 10/i.test(label) || /sleepytime_insert/.test(coin.id)) return '1 in 10 tubes';
   const issued = Number(coin.issueQuantity);
   if (coin.issueQuantity != null && Number.isFinite(issued) && issued > 0) {
@@ -5815,6 +5816,7 @@ function renderCoinTree() {
     release.append(head);
     if (group.desc) release.append(el('p', 'tree-release-desc', group.desc));
     const grid = el('div', 'coin-family-grid');
+    if (families.length === 1) grid.classList.add('single');
     families.forEach(family => {
       const node = _coinFamily(family, byId);
       if (node) grid.append(node);
