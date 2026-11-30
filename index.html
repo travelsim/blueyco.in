@@ -5635,12 +5635,11 @@ function renderCoinTree() {
       el('span', 'tree-release-count', `${coins.length} coin${coins.length === 1 ? '' : 's'} · ${packaging.length} packaged`));
     release.append(head);
     if (coins.length) {
+      // Links stay links: role="listitem" on <a> strips link semantics from
+      // the accessibility tree that agents and screen readers parse.
       const row = el('div', 'tree-row');
-      row.setAttribute('role', 'list');
       coins.forEach(coin => {
-        const node = _coinTreeNode(coin, coinTreeTier(coin));
-        node.setAttribute('role', 'listitem');
-        row.append(node);
+        row.append(_coinTreeNode(coin, coinTreeTier(coin)));
       });
       release.append(row);
     }

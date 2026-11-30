@@ -23,6 +23,31 @@ class TestAgentReadiness(unittest.TestCase):
         self.assertIn('rel="ai-catalog"', content)
         self.assertIn('rel="describedby"', content)
 
+    def test_ai_catalog_identifiers_match_ard_pattern(self):
+        path = os.path.join(REPO_ROOT, ".well-known", "ai-catalog.json")
+        self.assertTrue(os.path.isfile(path), ".well-known/ai-catalog.json must exist")
+        with open(path, "r", encoding="utf-8") as f:
+            doc = json.load(f)
+        import re
+        pattern = re.compile(r"^urn:air:[a-zA-Z0-9.-]+(:[a-zA-Z0-9._-]+)+$")
+        entries = doc.get("entries") or []
+        self.assertTrue(entries, "ai-catalog.json must list at least one entry")
+        for entry in entries:
+            identifier = entry.get("identifier", "")
+            self.assertRegex(identifier, pattern,
+                             f"ARD identifier for {entry.get('displayName')!r} must match urn:air:<publisher>:<namespace>:<agent>")
+            self.assertFalse(identifier.startswith("urn:ai:"),
+                             "urn:ai: is not the ARD scheme; it fails the whole manifest")
+
+    def test_coin_tree_links_keep_link_semantics(self):
+        path = os.path.join(REPO_ROOT, "index.html")
+        with open(path, "r", encoding="utf-8") as f:
+            content = f.read()
+        self.assertNotIn("node.setAttribute('role', 'listitem')", content,
+                         "role=listitem on the coin-tree anchor replaces its link role")
+        self.assertNotIn('row.setAttribute(\'role\', \'list\')', content,
+                         "role=list needs listitem children; the tree row is plain flex markup")
+
     def test_auth_md(self):
         path = os.path.join(REPO_ROOT, "auth.md")
         self.assertTrue(os.path.isfile(path), "auth.md must exist")
