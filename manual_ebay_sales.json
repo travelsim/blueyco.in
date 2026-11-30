@@ -16,6 +16,52 @@
     },
     {
      "coin_id": "s1_bluey",
+     "title": "Bluey Buck 2024 $1 Coin Dollar buck $1 Australia aUNC",
+     "sale_price": 4.21,
+     "currency": "AU",
+     "date_sold": "29 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch6-bac59a9cf8d3d05fc1bbfa92",
+     "shipping_price": 2.5,
+     "price_basis": "Buy It Now"
+    },
+    {
+     "coin_id": "s1_bluey",
+     "title": "2024 Bluey $1 Dollar Bucks Coin Collection - Bluey",
+     "sale_price": 4.99,
+     "currency": "AU",
+     "date_sold": "29 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch6-7751b505c1672bc04960ef8f",
+     "price_basis": "Buy It Now"
+    },
+    {
+     "coin_id": "s1_bluey",
+     "title": "2024 Bluey $1 Dollar Buck Coin lightly circulated in 2x2 flip",
+     "sale_price": 1.9,
+     "currency": "AU",
+     "date_sold": "29 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch6-373bfa0d5008601fb9736d79",
+     "shipping_price": 1.8,
+     "price_basis": "Buy It Now"
+    },
+    {
+     "coin_id": "s1_bluey",
+     "title": "RARE BLUEY 2024 $1.00 DOLLAR BLUEY DOLLAR BUCK COIN",
+     "sale_price": 4.99,
+     "currency": "AU",
+     "date_sold": "29 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch6-25ad1b5a3fd383d82e27234b",
+     "price_basis": "Buy It Now"
+    },
+    {
+     "coin_id": "s1_bluey",
      "title": "2024 BLUEY DOLLARBUCK  $1 dollar Individual Coin Uncirculated from mint bag",
      "sale_price": 8.0,
      "currency": "AU",
@@ -2065,6 +2111,18 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "manual-5d40bac51d12e563"
+    },
+    {
+     "coin_id": "s4_cricket_proof",
+     "title": "2027 $1 - Coloured Silver Proof Coin - UNOPENED - Bluey Cricket - RAM",
+     "sale_price": 126.55,
+     "currency": "AU",
+     "date_sold": "29 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch6-e7645af7ed2849a703c98fbc",
+     "shipping_price": 15.73,
+     "price_basis": "Auction (27 bids)"
     },
     {
      "coin_id": "s4_cricket_proof",
@@ -5058,6 +5116,17 @@
      "listing_id": "267646046753",
      "link": "https://www.ebay.com.au/itm/267646046753?_skw=2026+%242+Bluey+coin+collection+folder+set&itmmeta=01KRXHFSSF34W4Y137X239F3S4&hash=item3e50f29221:g:pbIAAeSwBxJp5vXA&itmprp=enc%3AAQALAAABAGfYFPkwiKCW4ZNSs2u11xC02bd68mM0haeWyXwArOASDwWRj3WQkbPMQf7Fv%2BcK%2FPELYjL7DUMPCl614K8fAHvX8veauQfQBrILFUhMlLeA7gVzJXQ80F7rUznMUIqYJNsDpBiStchvRJpdJFA52QlXYalbVttBx6nkcsWUnMfZgtmRvy1%2Bbpl6C0mX4KYQNHRyRb06ZFRCtIxzoi6nKshY5nfR0uLe3zhxPO9MxwJRkvO97fzbaqijbS2fMmW4V7icEHCfx6cmi9VCriRDY8a3ud3vobO9Dhl3EhlRhWaumLaBvUdmcSx4PbsNg5JCHVRQlHtAPMMZhHMtQvAl6RY%3D%7Ctkp%3ABk9SR5ydv7HHZw",
      "shipping_price": 38.4
+    },
+    {
+     "coin_id": "s3_folder",
+     "title": "2026 Bluey $2 Uncirculated Collection Folder and 5-Coin Set - On-hand",
+     "sale_price": 45.99,
+     "currency": "AU",
+     "date_sold": "29 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch6-b1619995a88020e46a5ed62e",
+     "price_basis": "Buy It Now"
     },
     {
      "coin_id": "s3_folder",
@@ -8508,6 +8577,18 @@
     },
     {
      "coin_id": "s4_cricket_unc",
+     "title": "2027 BLUEY CRICKET $1 COLOURED UNC COIN ON CARD.",
+     "sale_price": 21.9,
+     "currency": "AU",
+     "date_sold": "29 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch6-2d4a10244fadcf764a15090a",
+     "shipping_price": 4.0,
+     "price_basis": "Auction (1 bid)"
+    },
+    {
+     "coin_id": "s4_cricket_unc",
      "title": "2027 AUSTRALIA COLOURED $1 BLUEY CRICKET DOLLAR UNCIRCULATED COIN - IN STOCK NOW",
      "sale_price": 30.0,
      "currency": "AU",
@@ -8516,6 +8597,17 @@
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "manual-4e6762ad0e100c29",
      "shipping_price": 0.0
+    },
+    {
+     "coin_id": "s4_cricket_unc",
+     "title": "2027 $1 Bluey uncirculated coin on RAM display card. Ready to ship",
+     "sale_price": 27.5,
+     "currency": "AU",
+     "date_sold": "28 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch7-bf5d6b0989d9ba9e536053e7",
+     "price_basis": "Buy It Now"
     },
     {
      "coin_id": "s4_cricket_unc",
@@ -8836,6 +8928,30 @@
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "manual-1622c2f5f4744e2f",
      "shipping_price": 9.6
+    },
+    {
+     "coin_id": "s1_10_coin_folder_set",
+     "title": "2024 RAM Bluey Dollarbucks $1 Uncirculated Ten Coin Set in tube with folder",
+     "sale_price": 88.99,
+     "currency": "AU",
+     "date_sold": "28 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch7-b759f719cba5c965972082b2",
+     "shipping_price": 9.6,
+     "price_basis": "Buy It Now"
+    },
+    {
+     "coin_id": "s1_10_coin_folder_set",
+     "title": "2024 BLUEY 10 COIN FOLDER, COMPLETE SET IN PLACE",
+     "sale_price": 102.0,
+     "currency": "AU",
+     "date_sold": "28 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch7-3a9920da6aa9d52cb0796c9e",
+     "shipping_price": 10.0,
+     "price_basis": "Buy It Now"
     },
     {
      "coin_id": "s1_10_coin_folder_set",
@@ -9624,6 +9740,88 @@
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "327272701512",
      "link": "https://www.ebay.com.au/itm/327272701512"
+    }
+   ]
+  },
+  "76604956": {
+   "products": [
+    {
+     "coin_id": "76604956",
+     "title": "2026 Bluey $1 and $2 Limited-Edition 2-Coin Postal Numismatic Cover",
+     "sale_price": 233.27,
+     "currency": "AU",
+     "date_sold": "30 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch5-253a5aaf8d1a2c23fa6ee961",
+     "shipping_price": 8.26,
+     "price_basis": "Buy It Now"
+    },
+    {
+     "coin_id": "76604956",
+     "title": "2026 Bluey $1 and $2 Limited-Edition 2-Coin Postal Numismatic Cover (PNC)",
+     "sale_price": 250.0,
+     "currency": "AU",
+     "date_sold": "26 Nov 2026",
+     "shipping_price": 13.44,
+     "source_type": "user_pasted_search",
+     "import_source": "user-sold-paste-2026-11-27",
+     "import_id": "bluey-2coin-pnc-paste-2026-11-27",
+     "record_status": "Retained",
+     "record_reason": "User-pasted dated eBay Sold result; catalogue Bluey $1 and $2 2-Coin PNC product 76604956; Buy It Now; no listing ID or URL in source.",
+     "best_offer": false,
+     "price_basis": "Buy It Now; displayed sale price and postage from dated Sold result",
+     "review_flag": "price-confirmed",
+     "source_row": 2
+    },
+    {
+     "coin_id": "76604956",
+     "title": "2026 Bluey $1 and $2 Limited-Edition 2-Coin Postal Numismatic Cover (PNC) 💯",
+     "sale_price": 225.0,
+     "currency": "AU",
+     "date_sold": "25 Nov 2026",
+     "shipping_price": null,
+     "source_type": "user_pasted_search",
+     "import_source": "user-sold-paste-2026-11-27",
+     "import_id": "bluey-2coin-pnc-paste-2026-11-27",
+     "record_status": "Retained",
+     "record_reason": "User-pasted dated eBay Sold result; catalogue Bluey $1 and $2 2-Coin PNC product 76604956; Buy It Now; no listing ID or URL in source.",
+     "best_offer": false,
+     "price_basis": "Buy It Now; displayed sale price and postage from dated Sold result",
+     "review_flag": "price-confirmed",
+     "source_row": 3
+    },
+    {
+     "coin_id": "76604956",
+     "title": "2026 Bluey $1 and $2 Limited-Edition 2-Coin Postal Numismatic Cover (PNC)",
+     "sale_price": 288.0,
+     "currency": "AU",
+     "date_sold": "23 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "manual-951f4aee00b51c3f"
+    },
+    {
+     "coin_id": "76604956",
+     "title": "2026 Bluey: Bluey $1 and $2 Limited-Edition 2-Coin PNC 150 ONLY",
+     "sale_price": 239.95,
+     "currency": "AU",
+     "date_sold": "23 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch3-303bc206271e952af024bcc9",
+     "shipping_price": 0.0,
+     "price_basis": "Buy It Now"
+    },
+    {
+     "coin_id": "76604956",
+     "title": "2026 Bluey: Bluey $1 and $2 Limited-Edition 2-Coin PNC 150 ONLY",
+     "sale_price": 239.95,
+     "currency": "AU",
+     "date_sold": "22 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "117536837515"
     }
    ]
   },
@@ -11112,6 +11310,39 @@
    "products": [
     {
      "coin_id": "s3_till_bingo",
+     "title": "2026 $2 Two Dollar Bluey - Bingo Hooray Coin - Circulated - Comes in a 2x2 #10",
+     "sale_price": 4.99,
+     "currency": "AU",
+     "date_sold": "29 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch6-5761a6d08de9b9fd7aaacbb5",
+     "price_basis": "Buy It Now"
+    },
+    {
+     "coin_id": "s3_till_bingo",
+     "title": "2026 $2 Two Dollar Bluey - Bingo Hooray Coin - Circulated - Comes in a 2x2 #3",
+     "sale_price": 4.99,
+     "currency": "AU",
+     "date_sold": "29 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch6-09dc84a184b0a927b3f9be8b",
+     "price_basis": "Buy It Now"
+    },
+    {
+     "coin_id": "s3_till_bingo",
+     "title": "2026 $2 Two Dollar Bluey - Bingo Hooray Coin - Circulated - Comes in a 2x2 #1",
+     "sale_price": 4.99,
+     "currency": "AU",
+     "date_sold": "29 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch6-03b57c7b1cd042790256fba6",
+     "price_basis": "Buy It Now"
+    },
+    {
+     "coin_id": "s3_till_bingo",
      "title": "2026 Bluey 10 x $2 UNC COLOURED TILL COINS (5 BLUEY & 5 BINGO)",
      "sale_price": 25.0,
      "currency": "AU",
@@ -11334,6 +11565,17 @@
   },
   "s3_till_bluey": {
    "products": [
+    {
+     "coin_id": "s3_till_bluey",
+     "title": "Bluey For Real Life 2026 Two Dollar Bucks Coin Bingo Blue $2 Color Australia UNC",
+     "sale_price": 5.43,
+     "currency": "AU",
+     "date_sold": "29 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch6-9c218ea3600590bab8bdc38d",
+     "price_basis": "Buy It Now"
+    },
     {
      "coin_id": "s3_till_bluey",
      "title": "2026 $2 BLUEY COLOURED TILL COIN ( Bluey ) UNCIRCULATED 🔥 FREE POSTAGE",
@@ -12257,76 +12499,6 @@
      "record_status": "AutoApproved",
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "117536821495"
-    }
-   ]
-  },
-  "76604956": {
-   "products": [
-    {
-     "coin_id": "76604956",
-     "title": "2026 Bluey $1 and $2 Limited-Edition 2-Coin Postal Numismatic Cover (PNC)",
-     "sale_price": 250.0,
-     "currency": "AU",
-     "date_sold": "26 Nov 2026",
-     "shipping_price": 13.44,
-     "source_type": "user_pasted_search",
-     "import_source": "user-sold-paste-2026-11-27",
-     "import_id": "bluey-2coin-pnc-paste-2026-11-27",
-     "record_status": "Retained",
-     "record_reason": "User-pasted dated eBay Sold result; catalogue Bluey $1 and $2 2-Coin PNC product 76604956; Buy It Now; no listing ID or URL in source.",
-     "best_offer": false,
-     "price_basis": "Buy It Now; displayed sale price and postage from dated Sold result",
-     "review_flag": "price-confirmed",
-     "source_row": 2
-    },
-    {
-     "coin_id": "76604956",
-     "title": "2026 Bluey $1 and $2 Limited-Edition 2-Coin Postal Numismatic Cover (PNC) 💯",
-     "sale_price": 225.0,
-     "currency": "AU",
-     "date_sold": "25 Nov 2026",
-     "shipping_price": null,
-     "source_type": "user_pasted_search",
-     "import_source": "user-sold-paste-2026-11-27",
-     "import_id": "bluey-2coin-pnc-paste-2026-11-27",
-     "record_status": "Retained",
-     "record_reason": "User-pasted dated eBay Sold result; catalogue Bluey $1 and $2 2-Coin PNC product 76604956; Buy It Now; no listing ID or URL in source.",
-     "best_offer": false,
-     "price_basis": "Buy It Now; displayed sale price and postage from dated Sold result",
-     "review_flag": "price-confirmed",
-     "source_row": 3
-    },
-    {
-     "coin_id": "76604956",
-     "title": "2026 Bluey $1 and $2 Limited-Edition 2-Coin Postal Numismatic Cover (PNC)",
-     "sale_price": 288.0,
-     "currency": "AU",
-     "date_sold": "23 Nov 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "manual-951f4aee00b51c3f"
-    },
-    {
-     "coin_id": "76604956",
-     "title": "2026 Bluey: Bluey $1 and $2 Limited-Edition 2-Coin PNC 150 ONLY",
-     "sale_price": 239.95,
-     "currency": "AU",
-     "date_sold": "23 Nov 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "batch3-303bc206271e952af024bcc9",
-     "shipping_price": 0.0,
-     "price_basis": "Buy It Now"
-    },
-    {
-     "coin_id": "76604956",
-     "title": "2026 Bluey: Bluey $1 and $2 Limited-Edition 2-Coin PNC 150 ONLY",
-     "sale_price": 239.95,
-     "currency": "AU",
-     "date_sold": "22 Nov 2026",
-     "record_status": "AutoApproved",
-     "source_type": "melbourne_confirmed_ledger",
-     "listing_id": "117536837515"
     }
    ]
   },

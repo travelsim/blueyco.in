@@ -1,6 +1,6 @@
 {
-  "batch_id": "ledger-publish-20261130-232555",
-  "generated_at": "2026-11-30T23:25:55",
+  "batch_id": "ledger-publish-20261201-000338",
+  "generated_at": "2026-12-01T00:03:38",
   "total_input": 1194,
   "rows": [
     {
@@ -3426,8 +3426,11 @@
     {
       "listing_id": "batch5-253a5aaf8d1a2c23fa6ee961",
       "product_id": "76604956",
-      "disposition": "pending-review",
-      "reason": "needs reviewer mapping"
+      "review_decision": "also-in-value",
+      "price": 233.27,
+      "date": "30 Nov 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "137549074222",
@@ -8028,7 +8031,7 @@
       "product_id": "s4_cricket_unc",
       "price": 25.0,
       "date": "30 Nov 2026",
-      "disposition": "approved-awaiting",
+      "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
     },
     {
@@ -8318,7 +8321,7 @@
       "product_id": "76604949",
       "price": 89.0,
       "date": "30 Nov 2026",
-      "disposition": "approved-awaiting",
+      "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
     },
     {
@@ -8360,29 +8363,35 @@
     {
       "listing_id": "batch6-b1619995a88020e46a5ed62e",
       "product_id": "s3_folder",
-      "disposition": "pending-review",
-      "reason": "needs reviewer mapping"
+      "review_decision": "also-in-value",
+      "price": 45.99,
+      "date": "29 Nov 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "batch6-b76ba60f5003d0d7058bca96",
       "product_id": "s4_cricket_proof",
       "price": 123.65,
       "date": "29 Nov 2026",
-      "disposition": "approved-awaiting",
+      "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
     },
     {
       "listing_id": "batch6-25ad1b5a3fd383d82e27234b",
       "product_id": "s1_bluey",
-      "disposition": "pending-review",
-      "reason": "needs reviewer mapping"
+      "review_decision": "also-in-value",
+      "price": 4.99,
+      "date": "29 Nov 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "batch6-f4541c53fe9291bb9941faf0",
       "product_id": "s2_xmas_unc",
       "price": 20.0,
       "date": "29 Nov 2026",
-      "disposition": "approved-awaiting",
+      "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
     },
     {
@@ -8404,14 +8413,20 @@
     {
       "listing_id": "batch6-9c218ea3600590bab8bdc38d",
       "product_id": "s3_till_bluey",
-      "disposition": "pending-review",
-      "reason": "needs reviewer mapping"
+      "review_decision": "also-in-value",
+      "price": 5.43,
+      "date": "29 Nov 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "batch6-09dc84a184b0a927b3f9be8b",
       "product_id": "s3_till_bingo",
-      "disposition": "pending-review",
-      "reason": "needs reviewer mapping"
+      "review_decision": "also-in-value",
+      "price": 4.99,
+      "date": "29 Nov 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "batch6-1d86c85e9238f02288d74275",
@@ -8424,7 +8439,7 @@
       "product_id": "s4_cricket_proof",
       "price": 110.65,
       "date": "29 Nov 2026",
-      "disposition": "approved-awaiting",
+      "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
     },
     {
@@ -8440,14 +8455,20 @@
     {
       "listing_id": "batch6-e7645af7ed2849a703c98fbc",
       "product_id": "s4_cricket_proof",
-      "disposition": "pending-review",
-      "reason": "needs reviewer mapping"
+      "review_decision": "also-in-value",
+      "price": 126.55,
+      "date": "29 Nov 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "batch6-5761a6d08de9b9fd7aaacbb5",
       "product_id": "s3_till_bingo",
-      "disposition": "pending-review",
-      "reason": "needs reviewer mapping"
+      "review_decision": "also-in-value",
+      "price": 4.99,
+      "date": "29 Nov 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "batch6-f47faf9e4efe462edd1933c8",
@@ -8470,14 +8491,20 @@
     {
       "listing_id": "batch6-2d4a10244fadcf764a15090a",
       "product_id": "s4_cricket_unc",
-      "disposition": "pending-review",
-      "reason": "needs reviewer mapping"
+      "review_decision": "also-in-value",
+      "price": 21.9,
+      "date": "29 Nov 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "batch6-373bfa0d5008601fb9736d79",
       "product_id": "s1_bluey",
-      "disposition": "pending-review",
-      "reason": "needs reviewer mapping"
+      "review_decision": "also-in-value",
+      "price": 1.9,
+      "date": "29 Nov 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "batch6-fa7629d5b9fc12eb565c23d5",
@@ -8500,14 +8527,20 @@
     {
       "listing_id": "batch6-03b57c7b1cd042790256fba6",
       "product_id": "s3_till_bingo",
-      "disposition": "pending-review",
-      "reason": "needs reviewer mapping"
+      "review_decision": "also-in-value",
+      "price": 4.99,
+      "date": "29 Nov 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "batch6-bac59a9cf8d3d05fc1bbfa92",
       "product_id": "s1_bluey",
-      "disposition": "pending-review",
-      "reason": "needs reviewer mapping"
+      "review_decision": "also-in-value",
+      "price": 4.21,
+      "date": "29 Nov 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "227626858395",
@@ -8533,14 +8566,17 @@
       "product_id": "s4_cricket_unc",
       "price": 24.99,
       "date": "29 Nov 2026",
-      "disposition": "approved-awaiting",
+      "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
     },
     {
       "listing_id": "batch6-7751b505c1672bc04960ef8f",
       "product_id": "s1_bluey",
-      "disposition": "pending-review",
-      "reason": "needs reviewer mapping"
+      "review_decision": "also-in-value",
+      "price": 4.99,
+      "date": "29 Nov 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "manual-44059c72a887621f",
@@ -8579,15 +8615,18 @@
     {
       "listing_id": "batch7-3a9920da6aa9d52cb0796c9e",
       "product_id": "s1_10_coin_folder_set",
-      "disposition": "pending-review",
-      "reason": "needs reviewer mapping"
+      "review_decision": "also-in-value",
+      "price": 102.0,
+      "date": "28 Nov 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "batch7-a0dd98f35e705b1ae64c93eb",
       "product_id": "s4_cricket_unc",
       "price": 24.99,
       "date": "28 Nov 2026",
-      "disposition": "approved-awaiting",
+      "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
     },
     {
@@ -8619,29 +8658,35 @@
     {
       "listing_id": "batch7-b759f719cba5c965972082b2",
       "product_id": "s1_10_coin_folder_set",
-      "disposition": "pending-review",
-      "reason": "needs reviewer mapping"
+      "review_decision": "also-in-value",
+      "price": 88.99,
+      "date": "28 Nov 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "batch7-c8340928c979f614de0d6224",
       "product_id": "s3_proof_silv",
       "price": 199.0,
       "date": "28 Nov 2026",
-      "disposition": "approved-awaiting",
+      "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
     },
     {
       "listing_id": "batch7-bf5d6b0989d9ba9e536053e7",
       "product_id": "s4_cricket_unc",
-      "disposition": "pending-review",
-      "reason": "needs reviewer mapping"
+      "review_decision": "also-in-value",
+      "price": 27.5,
+      "date": "28 Nov 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
     },
     {
       "listing_id": "batch7-076cd019477f13d4102b51b0",
       "product_id": "s2_xmas_unc",
       "price": 32.5,
       "date": "28 Nov 2026",
-      "disposition": "approved-awaiting",
+      "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
     },
     {
@@ -8649,7 +8694,7 @@
       "product_id": "76604951",
       "price": 231.95,
       "date": "28 Nov 2026",
-      "disposition": "old-history",
+      "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
     },
     {
@@ -8683,7 +8728,7 @@
       "product_id": "s4_cricket_unc",
       "price": 27.99,
       "date": "28 Nov 2026",
-      "disposition": "approved-awaiting",
+      "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
     },
     {
@@ -9455,7 +9500,7 @@
   ],
   "review_decisions": {
     "records": null,
-    "unique_listings": 80,
+    "unique_listings": 95,
     "recorded": 0
   },
   "held_listing_ids": [
