@@ -1,7 +1,7 @@
 {
-  "batch_id": "ledger-publish-20261130-023008",
-  "generated_at": "2026-11-30T02:30:08",
-  "total_input": 1144,
+  "batch_id": "ledger-publish-20261130-232555",
+  "generated_at": "2026-11-30T23:25:55",
+  "total_input": 1194,
   "rows": [
     {
       "listing_id": "198341345495",
@@ -3416,6 +3416,18 @@
       "date": "26 Nov 2026",
       "disposition": "published",
       "reason": "verified Melbourne confirmed_sold"
+    },
+    {
+      "listing_id": "batch5-fd3b2752acf2fada7bd462ab",
+      "product_id": "s1_10_coin_folder_set",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
+      "listing_id": "batch5-253a5aaf8d1a2c23fa6ee961",
+      "product_id": "76604956",
+      "disposition": "pending-review",
+      "reason": "needs reviewer mapping"
     },
     {
       "listing_id": "137549074222",
@@ -8012,6 +8024,14 @@
       "reason": "reviewer recent-only"
     },
     {
+      "listing_id": "batch5-e2f48285682171a3d8cfe216",
+      "product_id": "s4_cricket_unc",
+      "price": 25.0,
+      "date": "30 Nov 2026",
+      "disposition": "approved-awaiting",
+      "reason": "verified Melbourne confirmed_sold"
+    },
+    {
       "listing_id": "manual-db6159532d100612",
       "product_id": "76604951",
       "price": 244.9,
@@ -8240,6 +8260,12 @@
       "reason": "verified Melbourne confirmed_sold"
     },
     {
+      "listing_id": "batch5-6717cfbf61e3b1c6c6e7c7ea",
+      "product_id": "s2_xmas_unc",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
       "listing_id": "cricket-f5ae5ae1208affd0d5584544",
       "product_id": "s4_cricket_unc",
       "price": 25.0,
@@ -8288,6 +8314,78 @@
       "reason": "verified Melbourne confirmed_sold"
     },
     {
+      "listing_id": "batch5-f016387df8cbf13484e7d951",
+      "product_id": "76604949",
+      "price": 89.0,
+      "date": "30 Nov 2026",
+      "disposition": "approved-awaiting",
+      "reason": "verified Melbourne confirmed_sold"
+    },
+    {
+      "listing_id": "batch5-9ce8b1dc962d4cd4c3239f07",
+      "product_id": "s3_camping",
+      "disposition": "pending-review",
+      "reason": "needs reviewer mapping"
+    },
+    {
+      "listing_id": "batch5-6e0d0f0bab599dd0758a7f64",
+      "product_id": "s3_granny",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
+      "listing_id": "batch5-b5d07f1f463d459bfdd8a55f",
+      "product_id": "s3_babyrace",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
+      "listing_id": "batch5-0c6856095e9d50b7e6313cad",
+      "product_id": "s3_rain",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
+      "listing_id": "batch5-e963700368a2b3f0e43e8832",
+      "product_id": "s2_xmas_unc",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
+      "listing_id": "batch6-393be9a5dc4accd689dd650b",
+      "product_id": "s3_sleepytime",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
+      "listing_id": "batch6-b1619995a88020e46a5ed62e",
+      "product_id": "s3_folder",
+      "disposition": "pending-review",
+      "reason": "needs reviewer mapping"
+    },
+    {
+      "listing_id": "batch6-b76ba60f5003d0d7058bca96",
+      "product_id": "s4_cricket_proof",
+      "price": 123.65,
+      "date": "29 Nov 2026",
+      "disposition": "approved-awaiting",
+      "reason": "verified Melbourne confirmed_sold"
+    },
+    {
+      "listing_id": "batch6-25ad1b5a3fd383d82e27234b",
+      "product_id": "s1_bluey",
+      "disposition": "pending-review",
+      "reason": "needs reviewer mapping"
+    },
+    {
+      "listing_id": "batch6-f4541c53fe9291bb9941faf0",
+      "product_id": "s2_xmas_unc",
+      "price": 20.0,
+      "date": "29 Nov 2026",
+      "disposition": "approved-awaiting",
+      "reason": "verified Melbourne confirmed_sold"
+    },
+    {
       "listing_id": "267854963661",
       "product_id": "76604949",
       "review_decision": "recent-only",
@@ -8296,6 +8394,38 @@
       "date": "26 Nov 2026",
       "disposition": "published",
       "reason": "reviewer recent-only; sleepytime-gate: ['coin in card, not a cover: product configuration does not match the PNC']"
+    },
+    {
+      "listing_id": "batch6-33d868716e818fc6108a8e55",
+      "product_id": "76605600",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
+      "listing_id": "batch6-9c218ea3600590bab8bdc38d",
+      "product_id": "s3_till_bluey",
+      "disposition": "pending-review",
+      "reason": "needs reviewer mapping"
+    },
+    {
+      "listing_id": "batch6-09dc84a184b0a927b3f9be8b",
+      "product_id": "s3_till_bingo",
+      "disposition": "pending-review",
+      "reason": "needs reviewer mapping"
+    },
+    {
+      "listing_id": "batch6-1d86c85e9238f02288d74275",
+      "product_id": "s3_sleepytime",
+      "disposition": "held",
+      "reason": "taxonomy-gate"
+    },
+    {
+      "listing_id": "batch6-163ab2e88f5dd8e639f1894f",
+      "product_id": "s4_cricket_proof",
+      "price": 110.65,
+      "date": "29 Nov 2026",
+      "disposition": "approved-awaiting",
+      "reason": "verified Melbourne confirmed_sold"
     },
     {
       "listing_id": "840166097677",
@@ -8308,10 +8438,76 @@
       "reason": "reviewer recent-only; sleepytime-gate: ['extra coins named: more than one standalone PNC in the sale']"
     },
     {
+      "listing_id": "batch6-e7645af7ed2849a703c98fbc",
+      "product_id": "s4_cricket_proof",
+      "disposition": "pending-review",
+      "reason": "needs reviewer mapping"
+    },
+    {
+      "listing_id": "batch6-5761a6d08de9b9fd7aaacbb5",
+      "product_id": "s3_till_bingo",
+      "disposition": "pending-review",
+      "reason": "needs reviewer mapping"
+    },
+    {
+      "listing_id": "batch6-f47faf9e4efe462edd1933c8",
+      "product_id": "s3_proof_silv",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
+      "listing_id": "batch6-3764ffab216a18af49f950cc",
+      "product_id": "s3_proof_ab",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
+      "listing_id": "batch6-a31c3ba03dc3bd95629c17cb",
+      "product_id": "s3_proof_ab",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
+      "listing_id": "batch6-2d4a10244fadcf764a15090a",
+      "product_id": "s4_cricket_unc",
+      "disposition": "pending-review",
+      "reason": "needs reviewer mapping"
+    },
+    {
+      "listing_id": "batch6-373bfa0d5008601fb9736d79",
+      "product_id": "s1_bluey",
+      "disposition": "pending-review",
+      "reason": "needs reviewer mapping"
+    },
+    {
+      "listing_id": "batch6-fa7629d5b9fc12eb565c23d5",
+      "product_id": "s3_sleepytime",
+      "disposition": "pending-review",
+      "reason": "needs reviewer mapping"
+    },
+    {
       "listing_id": "168881885869",
       "product_id": "s1_impressions_pnc_2coin",
       "disposition": "held",
       "reason": "excluded-evidence"
+    },
+    {
+      "listing_id": "batch6-7da35329aa902c09341ad039",
+      "product_id": "s3_proof_ab",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
+      "listing_id": "batch6-03b57c7b1cd042790256fba6",
+      "product_id": "s3_till_bingo",
+      "disposition": "pending-review",
+      "reason": "needs reviewer mapping"
+    },
+    {
+      "listing_id": "batch6-bac59a9cf8d3d05fc1bbfa92",
+      "product_id": "s1_bluey",
+      "disposition": "pending-review",
+      "reason": "needs reviewer mapping"
     },
     {
       "listing_id": "227626858395",
@@ -8333,6 +8529,20 @@
       "reason": "reviewer also-in-value; sleepytime-gate: standalone PNC with a confirmed price"
     },
     {
+      "listing_id": "batch6-57423fc3328924b44e0bb3a6",
+      "product_id": "s4_cricket_unc",
+      "price": 24.99,
+      "date": "29 Nov 2026",
+      "disposition": "approved-awaiting",
+      "reason": "verified Melbourne confirmed_sold"
+    },
+    {
+      "listing_id": "batch6-7751b505c1672bc04960ef8f",
+      "product_id": "s1_bluey",
+      "disposition": "pending-review",
+      "reason": "needs reviewer mapping"
+    },
+    {
       "listing_id": "manual-44059c72a887621f",
       "product_id": "76604957",
       "price": 384.43,
@@ -8349,6 +8559,44 @@
       "reason": "verified Melbourne confirmed_sold"
     },
     {
+      "listing_id": "batch6-6a728221993694e72734ab40",
+      "product_id": "s4_cricket_proof",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
+      "listing_id": "batch7-bf311fd5162d344f218d41b7",
+      "product_id": "s3_sleepytime",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
+      "listing_id": "batch7-9fb2b426a625361209065879",
+      "product_id": "s3_babyrace",
+      "disposition": "pending-review",
+      "reason": "needs reviewer mapping"
+    },
+    {
+      "listing_id": "batch7-3a9920da6aa9d52cb0796c9e",
+      "product_id": "s1_10_coin_folder_set",
+      "disposition": "pending-review",
+      "reason": "needs reviewer mapping"
+    },
+    {
+      "listing_id": "batch7-a0dd98f35e705b1ae64c93eb",
+      "product_id": "s4_cricket_unc",
+      "price": 24.99,
+      "date": "28 Nov 2026",
+      "disposition": "approved-awaiting",
+      "reason": "verified Melbourne confirmed_sold"
+    },
+    {
+      "listing_id": "batch7-2df973141b16e7f917607f2a",
+      "product_id": "s3_till_bingo",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
       "listing_id": "manual-e02719fc0018a666",
       "product_id": "s1_proof_coloured",
       "price": 498.9,
@@ -8357,11 +8605,85 @@
       "reason": "verified Melbourne confirmed_sold"
     },
     {
+      "listing_id": "batch7-3ff6e0359e19063738197013",
+      "product_id": "s2_xmas_unc",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
+      "listing_id": "batch7-aec7830e4a9c0856fae8a4a0",
+      "product_id": "s1_coloured_grannies",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
+      "listing_id": "batch7-b759f719cba5c965972082b2",
+      "product_id": "s1_10_coin_folder_set",
+      "disposition": "pending-review",
+      "reason": "needs reviewer mapping"
+    },
+    {
+      "listing_id": "batch7-c8340928c979f614de0d6224",
+      "product_id": "s3_proof_silv",
+      "price": 199.0,
+      "date": "28 Nov 2026",
+      "disposition": "approved-awaiting",
+      "reason": "verified Melbourne confirmed_sold"
+    },
+    {
+      "listing_id": "batch7-bf5d6b0989d9ba9e536053e7",
+      "product_id": "s4_cricket_unc",
+      "disposition": "pending-review",
+      "reason": "needs reviewer mapping"
+    },
+    {
+      "listing_id": "batch7-076cd019477f13d4102b51b0",
+      "product_id": "s2_xmas_unc",
+      "price": 32.5,
+      "date": "28 Nov 2026",
+      "disposition": "approved-awaiting",
+      "reason": "verified Melbourne confirmed_sold"
+    },
+    {
+      "listing_id": "batch7-bf2e1a7cceaf4ec3fadd7366",
+      "product_id": "76604951",
+      "price": 231.95,
+      "date": "28 Nov 2026",
+      "disposition": "old-history",
+      "reason": "verified Melbourne confirmed_sold"
+    },
+    {
       "listing_id": "manual-e80ac1311285141a",
       "product_id": "s1_proof_coloured",
       "price": 530.7,
       "date": "26 Nov 2026",
       "disposition": "published",
+      "reason": "verified Melbourne confirmed_sold"
+    },
+    {
+      "listing_id": "batch7-a36ca3c8c69cda6e6c747356",
+      "product_id": "s3_proof_silv",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
+      "listing_id": "batch7-6d7e1b6f8a6e8e51cfc4fb3b",
+      "product_id": "s2_xmas_silv",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
+      "listing_id": "batch7-4232a8cc82f6bfe3211ea02b",
+      "product_id": "s3_till_bluey",
+      "disposition": "held",
+      "reason": "excluded-evidence"
+    },
+    {
+      "listing_id": "batch7-9e24547aeda802b12ace6b29",
+      "product_id": "s4_cricket_unc",
+      "price": 27.99,
+      "date": "28 Nov 2026",
+      "disposition": "approved-awaiting",
       "reason": "verified Melbourne confirmed_sold"
     },
     {
@@ -9162,9 +9484,30 @@
     "batch3-c13cea496f17e4b682f383e9",
     "batch3-c1ffe1011eb54526a6558b0d",
     "batch3-cf4ecf7548978ca7d6f06703",
+    "batch5-0c6856095e9d50b7e6313cad",
     "batch5-3c44aa0cb768625d973f23b6",
+    "batch5-6717cfbf61e3b1c6c6e7c7ea",
+    "batch5-6e0d0f0bab599dd0758a7f64",
     "batch5-a5a1d3f73c54ce837f229abd",
     "batch5-a666efeb32f649b9a8b5ea91",
+    "batch5-b5d07f1f463d459bfdd8a55f",
+    "batch5-e963700368a2b3f0e43e8832",
+    "batch5-fd3b2752acf2fada7bd462ab",
+    "batch6-1d86c85e9238f02288d74275",
+    "batch6-33d868716e818fc6108a8e55",
+    "batch6-3764ffab216a18af49f950cc",
+    "batch6-393be9a5dc4accd689dd650b",
+    "batch6-6a728221993694e72734ab40",
+    "batch6-7da35329aa902c09341ad039",
+    "batch6-a31c3ba03dc3bd95629c17cb",
+    "batch6-f47faf9e4efe462edd1933c8",
+    "batch7-2df973141b16e7f917607f2a",
+    "batch7-3ff6e0359e19063738197013",
+    "batch7-4232a8cc82f6bfe3211ea02b",
+    "batch7-6d7e1b6f8a6e8e51cfc4fb3b",
+    "batch7-a36ca3c8c69cda6e6c747356",
+    "batch7-aec7830e4a9c0856fae8a4a0",
+    "batch7-bf311fd5162d344f218d41b7",
     "manual-4ef06af2af21c69f",
     "manual-5dd43cff2cc01012",
     "manual-a1443dbf3c50c28d",

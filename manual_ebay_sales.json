@@ -315,6 +315,18 @@
     {
      "coin_id": "s2_xmas_unc",
      "title": "2025 BLUEY CHRISTMAS DOLLARBUCK $1 COLOURED UNCIRCULATED COIN DECORATION RAM",
+     "sale_price": 20.0,
+     "currency": "AU",
+     "date_sold": "29 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch6-f4541c53fe9291bb9941faf0",
+     "shipping_price": 11.95,
+     "price_basis": "Auction (1 bid)"
+    },
+    {
+     "coin_id": "s2_xmas_unc",
+     "title": "2025 BLUEY CHRISTMAS DOLLARBUCK $1 COLOURED UNCIRCULATED COIN DECORATION RAM",
      "sale_price": 26.0,
      "currency": "AU",
      "date_sold": "28 Oct 2026",
@@ -323,6 +335,17 @@
      "listing_id": "batch5-74bba048f62dec14356fba0e",
      "shipping_price": 11.95,
      "price_basis": "14 bids"
+    },
+    {
+     "coin_id": "s2_xmas_unc",
+     "title": "UNC 2025 BLUEY CHRISTMAS- $1 ONE DOLLAR COLOURED COIN RARE ONLY 125K MINTED",
+     "sale_price": 32.5,
+     "currency": "AU",
+     "date_sold": "28 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch7-076cd019477f13d4102b51b0",
+     "price_basis": "Buy It Now"
     },
     {
      "coin_id": "s2_xmas_unc",
@@ -2045,6 +2068,30 @@
     },
     {
      "coin_id": "s4_cricket_proof",
+     "title": "Australia 2027 $1 Bluey Cricket 1 Dollar Coloured Silver Proof Coin",
+     "sale_price": 123.65,
+     "currency": "AU",
+     "date_sold": "29 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch6-b76ba60f5003d0d7058bca96",
+     "shipping_price": 13.0,
+     "price_basis": "Auction (15 bids)"
+    },
+    {
+     "coin_id": "s4_cricket_proof",
+     "title": "2027 $1 Coloured Silver Proof Bluey Cricket Coin RAM COA #614 NEW",
+     "sale_price": 110.65,
+     "currency": "AU",
+     "date_sold": "29 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch6-163ab2e88f5dd8e639f1894f",
+     "shipping_price": 15.0,
+     "price_basis": "Auction (11 bids)"
+    },
+    {
+     "coin_id": "s4_cricket_proof",
      "title": "2027 $1 Coloured Silver Proof Coloured Coin - Bluey Cricket",
      "sale_price": 190.44,
      "currency": "AU",
@@ -2805,6 +2852,18 @@
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "127883840582",
      "link": "https://www.ebay.com.au/itm/127883840582"
+    },
+    {
+     "coin_id": "s3_proof_silv",
+     "title": "2026 BLUEY $2 DOLLAR COLOURED SILVER PROOF STRUCK COIN MINT UNC",
+     "sale_price": 199.0,
+     "currency": "AU",
+     "date_sold": "28 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch7-c8340928c979f614de0d6224",
+     "shipping_price": 11.95,
+     "price_basis": "Buy It Now"
     },
     {
      "coin_id": "s3_proof_silv",
@@ -8404,6 +8463,17 @@
    "products": [
     {
      "coin_id": "s4_cricket_unc",
+     "title": "Bluey Cricket 2026 Australia $1 One Dollar Buck Blue Coloured Coin 2027",
+     "sale_price": 25.0,
+     "currency": "AU",
+     "date_sold": "30 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch5-e2f48285682171a3d8cfe216",
+     "price_basis": "Buy It Now"
+    },
+    {
+     "coin_id": "s4_cricket_unc",
      "title": "2027 Australia Bluey Cricket $1 Colour Aluminium-Bronze Uncirculated Coin",
      "sale_price": 23.95,
      "currency": "AU",
@@ -8426,6 +8496,18 @@
     },
     {
      "coin_id": "s4_cricket_unc",
+     "title": "Australia 2027 $1 Bluey Cricket. Coloured Uncirculated Coin.",
+     "sale_price": 24.99,
+     "currency": "AU",
+     "date_sold": "29 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch6-57423fc3328924b44e0bb3a6",
+     "shipping_price": 7.49,
+     "price_basis": "Buy It Now"
+    },
+    {
+     "coin_id": "s4_cricket_unc",
      "title": "2027 AUSTRALIA COLOURED $1 BLUEY CRICKET DOLLAR UNCIRCULATED COIN - IN STOCK NOW",
      "sale_price": 30.0,
      "currency": "AU",
@@ -8434,6 +8516,28 @@
      "source_type": "melbourne_confirmed_ledger",
      "listing_id": "manual-4e6762ad0e100c29",
      "shipping_price": 0.0
+    },
+    {
+     "coin_id": "s4_cricket_unc",
+     "title": "2027 $1 Bluey Cricket Coloured Uncirculated Coin",
+     "sale_price": 24.99,
+     "currency": "AU",
+     "date_sold": "28 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch7-a0dd98f35e705b1ae64c93eb",
+     "price_basis": "Buy It Now"
+    },
+    {
+     "coin_id": "s4_cricket_unc",
+     "title": "Australia 2027 $1 Coloured Uncirculated Coin - Bluey Cricket.",
+     "sale_price": 27.99,
+     "currency": "AU",
+     "date_sold": "28 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch7-9e24547aeda802b12ace6b29",
+     "price_basis": "Buy It Now"
     },
     {
      "coin_id": "s4_cricket_unc",
@@ -12231,6 +12335,18 @@
     {
      "coin_id": "76604951",
      "title": "Australia Impressions 2026 PNC $2 UNC Silver Proof Bluey The Heelers (In Stock)",
+     "sale_price": 231.95,
+     "currency": "AU",
+     "date_sold": "28 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch7-bf2e1a7cceaf4ec3fadd7366",
+     "shipping_price": 6.63,
+     "price_basis": "Buy It Now"
+    },
+    {
+     "coin_id": "76604951",
+     "title": "Australia Impressions 2026 PNC $2 UNC Silver Proof Bluey The Heelers (In Stock)",
      "sale_price": 239.95,
      "currency": "AU",
      "date_sold": "28 Nov 2026",
@@ -12369,6 +12485,18 @@
   },
   "76604949": {
    "products": [
+    {
+     "coin_id": "76604949",
+     "title": "2026 $2 Bluey Sleepytime Impressions PNC. 328/3500",
+     "sale_price": 89.0,
+     "currency": "AU",
+     "date_sold": "30 Nov 2026",
+     "record_status": "AutoApproved",
+     "source_type": "melbourne_confirmed_ledger",
+     "listing_id": "batch5-f016387df8cbf13484e7d951",
+     "shipping_price": 5.0,
+     "price_basis": "Buy It Now"
+    },
     {
      "coin_id": "76604949",
      "title": "2026 Bluey Sleepytime Limited-Edition PNC coloured $2, presale, 3500 mintage",
@@ -12511,9 +12639,30 @@
   "batch3-c13cea496f17e4b682f383e9",
   "batch3-c1ffe1011eb54526a6558b0d",
   "batch3-cf4ecf7548978ca7d6f06703",
+  "batch5-0c6856095e9d50b7e6313cad",
   "batch5-3c44aa0cb768625d973f23b6",
+  "batch5-6717cfbf61e3b1c6c6e7c7ea",
+  "batch5-6e0d0f0bab599dd0758a7f64",
   "batch5-a5a1d3f73c54ce837f229abd",
   "batch5-a666efeb32f649b9a8b5ea91",
+  "batch5-b5d07f1f463d459bfdd8a55f",
+  "batch5-e963700368a2b3f0e43e8832",
+  "batch5-fd3b2752acf2fada7bd462ab",
+  "batch6-1d86c85e9238f02288d74275",
+  "batch6-33d868716e818fc6108a8e55",
+  "batch6-3764ffab216a18af49f950cc",
+  "batch6-393be9a5dc4accd689dd650b",
+  "batch6-6a728221993694e72734ab40",
+  "batch6-7da35329aa902c09341ad039",
+  "batch6-a31c3ba03dc3bd95629c17cb",
+  "batch6-f47faf9e4efe462edd1933c8",
+  "batch7-2df973141b16e7f917607f2a",
+  "batch7-3ff6e0359e19063738197013",
+  "batch7-4232a8cc82f6bfe3211ea02b",
+  "batch7-6d7e1b6f8a6e8e51cfc4fb3b",
+  "batch7-a36ca3c8c69cda6e6c747356",
+  "batch7-aec7830e4a9c0856fae8a4a0",
+  "batch7-bf311fd5162d344f218d41b7",
   "manual-4ef06af2af21c69f",
   "manual-5dd43cff2cc01012",
   "manual-a1443dbf3c50c28d",
