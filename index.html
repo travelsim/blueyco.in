@@ -1955,7 +1955,7 @@
 <div class="view-panel" id="view-prices" role="tabpanel" aria-labelledby="tab-prices">
 <section id="coin-tree" class="section coin-tree-section" aria-labelledby="coin-tree-heading">
   <h2 id="coin-tree-heading" class="section-title">The Bluey coin tree</h2>
-  <p class="page-sub">Each release coin by coin: the plain coin, then the privy, coloured and chase coins, then the AlBr and silver proofs. Every coin that is not silver is aluminium bronze (AlBr). Tap a coin for its value, recent sales and where to buy.</p>
+  <p class="page-sub">Each release coin by coin: the plain coin, then the privy, coloured and chase coins, then the AlBr and silver proofs. Every coin that is not silver is aluminium bronze (AlBr). Tap a coin for its value, recent sales and where to buy. Prefer a list? See <a href="/coins">every Bluey coin and collectable in one index</a>.</p>
   <div id="coin-tree-body" class="coin-tree"></div>
 </section>
 <!-- Answer Engine Optimization (AEO) Collector Summary Capsule -->
@@ -3100,7 +3100,7 @@ function _dashRow(coin) {
   if (image) {
     thumb = document.createElement('img');
     thumb.className = 'dash-thumb';
-    thumb.src = image.src;
+    _applyImg(thumb, image.src);
     thumb.alt = '';
     thumb.loading = 'lazy';
     thumb.width = 48; thumb.height = 48;
@@ -3580,6 +3580,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </main>
 
 <footer id="site-footer">
+  <a href="/coins">All coins and collectables</a><br><br>
   eBay AU completed-sale search links · Current eBay asking-price links · Prices in AUD · Not financial advice · Built for collectors<br><br>
   <small>Some links on this site are affiliate links through the eBay Partner Network (EPN). We may earn a commission if you make a purchase through these links, at no extra cost to you.</small><br><br>
   <small>Blueycoin is an independent, fan-run collector guide and price tracker. It is not affiliated with, endorsed by, sponsored by, or associated with Ludo Studio, BBC Studios, the Australian Broadcasting Corporation (ABC), or the Royal Australian Mint.</small><br><br>
@@ -4427,7 +4428,7 @@ function buildCard(coin) {
   if (product) {
     const figure = el('figure', 'coin-product-figure');
     const image = el('img', 'coin-product-image');
-    image.src = product.src;
+    _applyImg(image, product.src);
     image.alt = product.alt;
     image.loading = 'lazy';
     image.decoding = 'async';
@@ -5406,6 +5407,19 @@ function _setHeadAttr(selector, attr, value) {
   if (node) node.setAttribute(attr, value);
 }
 
+// Catalogue images ship as camera-sized PNGs. scripts/build_webp.py writes a
+// WebP sibling at display size; prefer it and fall back to the original if the
+// WebP ever goes missing.
+function _webpSrc(src) {
+  if (!src || /^https?:/i.test(src)) return src;
+  return src.replace(/\.(png|jpe?g)$/i, '.webp');
+}
+
+function _applyImg(img, src) {
+  img.src = _webpSrc(src);
+  img.onerror = function () { img.onerror = null; img.src = src; };
+}
+
 function updateCoinPageMeta(coin) {
   const isProd = /blueyco\.in$/.test(location.hostname);
   const url = (isProd ? 'https://blueyco.in' : location.origin) + coinPageUrl(coin);
@@ -5602,7 +5616,7 @@ function _coinTreeNode(coin, tier) {
   const media = el('span', 'tree-media');
   if (img && img.src) {
     const pic = document.createElement('img');
-    pic.src = img.src;
+    _applyImg(pic, img.src);
     pic.alt = '';
     pic.loading = 'lazy';
     pic.decoding = 'async';
