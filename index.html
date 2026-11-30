@@ -2367,7 +2367,8 @@ function applyFrameFilters() {
     const card = document.createElement('div');
     card.className = 'frame-card' + (isOwned ? ' frame-owned' : '');
     const media = frame.image
-      ? `<img class="frame-photo" src="${frame.image}" alt="${frame.imageAlt}"
+      ? `<img class="frame-photo" src="${_webpSrc(frame.image)}" alt="${frame.imageAlt}"
+                onerror="this.onerror=null;this.src='${frame.image}'"
                 loading="lazy" decoding="async" width="640" height="400">`
       : `<div class="frame-nophoto">
            <div style="font-size:1.6rem; margin-bottom:4px;">🖼️</div>

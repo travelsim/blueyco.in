@@ -73,6 +73,9 @@ class TestWebpSiblings(unittest.TestCase):
             src = ((page.get('image') or {}).get('src') or '').lstrip('/')
             if src:
                 refs.add(src)
+        # Shop frame photos are referenced through FRAME_PHOTOS entries.
+        for name in re.findall(r"file:\s*'([^']+\.(?:png|jpe?g))'", INDEX, re.I):
+            refs.add('frames/' + name)
         self.assertTrue(refs)
         missing = []
         for src in sorted(refs):
