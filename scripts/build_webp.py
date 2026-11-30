@@ -69,9 +69,14 @@ def convert(src):
         im.load()
         if im.mode in ('RGBA', 'LA', 'P'):
             im = im.convert('RGBA')
-            flat = Image.new('RGB', im.size, (255, 255, 255))
-            flat.paste(im, mask=im.split()[-1])
-            im = flat
+            # Keep the alpha channel: the bare coin faces are cut out of their
+            # studio background, and flattening them back onto white would
+            # bring the square white plate into the coin tree.
+            has_alpha = im.getchannel('A').getextrema()[0] < 255
+            if not has_alpha:
+                flat = Image.new('RGB', im.size, (255, 255, 255))
+                flat.paste(im, mask=im.split()[-1])
+                im = flat
         else:
             im = im.convert('RGB')
         im.thumbnail((MAX_EDGE, MAX_EDGE), Image.LANCZOS)

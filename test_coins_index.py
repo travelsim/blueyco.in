@@ -91,6 +91,58 @@ class TestWebpSiblings(unittest.TestCase):
         self.assertEqual(INDEX.count('_applyImg('), 4,
                          'helper plus the dashboard thumb, product image and tree image')
 
+    def test_every_bare_coin_face_has_a_webp(self):
+        faces = sorted((ROOT / 'coin-images' / 'coin-faces').glob('*.png'))
+        self.assertTrue(faces)
+        missing = [p.name for p in faces if not p.with_suffix('.webp').is_file()]
+        self.assertEqual([], missing, 'run python scripts/build_webp.py')
+
+
+class TestCoinTree(unittest.TestCase):
+    FAMILY = re.compile(
+        r"\{ key: '(?P<key>[^']+)', group: '(?P<group>[^']+)', title: '(?P<title>[^']*)', "
+        r"note: '(?P<note>[^']*)', coins: \[(?P<coins>[^\]]*)\] \}")
+
+    def families(self):
+        block = INDEX.split('const COIN_TREE_FAMILIES = [')[1].split('];')[0]
+        rows = [m.groupdict() for m in self.FAMILY.finditer(block)]
+        self.assertTrue(rows, 'coin tree families did not parse')
+        return rows
+
+    def test_2024_dollarbucks_split_into_june_and_september(self):
+        groups = INDEX.split('const COIN_TREE_GROUPS = [')[1].split('];')[0]
+        self.assertIn("key: '2024june'", groups)
+        self.assertIn("key: '2024sep'", groups)
+        june = [f for f in self.families() if f['group'] == '2024june']
+        self.assertEqual(
+            sorted(c for f in june for c in re.findall(r"'([^']+)'", f['coins'])),
+            ['s1_coloured_bluey', 's1_coloured_grannies', 's1_coloured_heelers'],
+            'June 2024 is the three coloured coins with their own artwork')
+
+    def test_no_june_artwork_is_filed_with_the_september_release(self):
+        for family in self.families():
+            ids = re.findall(r"'([^']+)'", family['coins'])
+            if family['group'] == '2024sep':
+                self.assertNotIn('s1_coloured_bluey', ids)
+                self.assertNotIn('s1_coloured_heelers', ids)
+                self.assertNotIn('s1_coloured_grannies', ids)
+            if 's1_card_' in ' '.join(ids):
+                self.assertNotEqual('2024june', family['group'])
+
+    def test_bare_coin_faces_are_transparent_cutouts(self):
+        # IHDR colour type 6 is RGBA. An opaque RGB face would bring its white
+        # studio square (and shadow) back into the tree.
+        faces = sorted((ROOT / 'coin-images' / 'coin-faces').glob('*.png'))
+        self.assertTrue(faces)
+        opaque = []
+        for path in faces:
+            data = path.read_bytes()[:26]
+            self.assertEqual(b'\x89PNG\r\n\x1a\n', data[:8])
+            if data[25] != 6:
+                opaque.append(path.name)
+        self.assertEqual([], opaque,
+                         'run python scripts/normalise_coin_faces.py')
+
 
 if __name__ == '__main__':
     unittest.main()

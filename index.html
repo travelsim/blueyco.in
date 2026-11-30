@@ -1704,49 +1704,41 @@
   .coin-page-static dt { font-weight: 700; color: var(--navy); }
   .coin-page-static dd { margin: 0; }
   @media (min-width: 720px) { .coin-page { max-width: 640px; padding-top: 24px; } }
-  /* Coin tree: bare coins in release order. The base coin sits on top of its
-     variants; tapping a coin flips it to the obverse, and the variant pill
-     fans the stack out into a row. */
+  /* Coin tree: bare coins in release order. Each design is a tile: the coin
+     itself (transparent PNG, no plate or shadow), its finish and mintage, and
+     every variant of the design on a labelled rail underneath. Tapping a coin
+     flips it to the obverse. Packaging products stay in the price grid. */
   .coin-tree-section { padding-top: 22px; }
-  .coin-tree { display: grid; gap: 16px; }
-  .tree-release { background: var(--white); border: 1px solid var(--border); border-radius: 18px; padding: 14px 14px 8px; box-shadow: var(--shadow); }
-  .tree-release-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 2px; }
-  .tree-release-title { font-family: 'Fredoka', sans-serif; font-size: 1.12rem; margin: 0; color: #1e3152; }
-  .tree-release-count { font-size: .74rem; color: var(--slate); white-space: nowrap; }
-  .coin-family-wrap { border-top: 1px dashed var(--border); padding: 10px 0 6px; }
-  .coin-family-wrap:first-of-type { border-top: 0; padding-top: 4px; }
-  .coin-family { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: center; }
-  .coin-stage { position: relative; width: 104px; height: 108px; }
-  .coin-stack { position: relative; width: 94px; height: 94px; margin: 7px 0 0 3px; border: 0; padding: 0; background: none; cursor: pointer; perspective: 700px; }
-  .coin-layer { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #fff; box-shadow: 0 1px 4px rgba(20, 30, 50, .16); transition: transform .3s ease; pointer-events: none; }
-  .coin-layer img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .coin-layer[data-depth="1"] { transform: translate(6px, -6px) scale(.95) rotate(4deg); }
-  .coin-layer[data-depth="2"] { transform: translate(11px, -11px) scale(.90) rotate(8deg); }
-  .coin-layer[data-depth="3"] { transform: translate(16px, -16px) scale(.85) rotate(12deg); }
-  .coin-layer[data-depth="4"] { transform: translate(21px, -21px) scale(.80) rotate(16deg); }
-  .coin-layer[data-depth="5"] { transform: translate(26px, -26px) scale(.75) rotate(20deg); }
+  .coin-tree { display: grid; gap: 18px; }
+  .tree-release { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 16px; box-shadow: var(--shadow); }
+  .tree-release-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; }
+  .tree-release-title { font-family: 'Fredoka', sans-serif; font-size: 1.2rem; margin: 0; color: #1e3152; }
+  .tree-release-count { font-size: .74rem; color: var(--slate); }
+  .tree-release-desc { font-size: .8rem; line-height: 1.45; color: var(--slate); margin: 5px 0 13px; max-width: 74ch; }
+  .coin-family-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr)); gap: 10px; align-items: start; }
+  .coin-family-wrap { background: var(--white); border: 1px solid #f2ebde; border-radius: 15px; padding: 10px 12px 11px; align-self: start; transition: border-color .18s ease, box-shadow .18s ease; }
+  .coin-family-wrap:hover, .coin-family-wrap:focus-within { border-color: #e2d5bd; box-shadow: 0 5px 16px rgba(30, 49, 82, .07); }
+  .coin-family { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; align-items: center; }
+  .coin-stage { width: 104px; height: 104px; display: flex; align-items: center; justify-content: center; }
   .coin-disc { position: relative; width: 100%; height: 100%; border: 0; padding: 0; background: none; cursor: pointer; perspective: 700px; -webkit-tap-highlight-color: transparent; }
-  .coin-base { position: absolute; inset: 0; z-index: 6; }
   .coin-flip { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.35, .1, .25, 1); }
   .coin-disc.flipped .coin-flip { transform: rotateY(180deg); }
-  .coin-face { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #fff; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 2px 8px rgba(20, 30, 50, .18); }
-  .coin-face img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .coin-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .coin-face img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .18s ease; }
+  .coin-disc:hover .coin-face img, .coin-disc:focus-visible .coin-face img { transform: scale(1.035); }
   .coin-face.back { transform: rotateY(180deg); }
   .coin-meta { min-width: 0; }
-  .coin-family-title { font-size: .98rem; margin: 0 0 2px; color: #1e3152; }
+  .coin-family-title { font-family: 'Fredoka', sans-serif; font-size: 1rem; line-height: 1.2; margin: 0 0 2px; color: #1e3152; }
+  .coin-family-title a { color: inherit; text-decoration: none; }
+  .coin-family-title a:hover, .coin-family-title a:focus-visible { text-decoration: underline; }
   .coin-family-sub { font-size: .75rem; color: var(--slate); margin: 0; }
-  .coin-family-mintage { font-size: .75rem; color: #2b7b74; font-weight: 700; margin: 2px 0 7px; }
-  .variant-toggle { border: 1px solid var(--border); background: var(--card); color: var(--navy); font-weight: 700; font-size: .75rem; padding: 5px 11px; border-radius: 999px; cursor: pointer; min-height: 32px; }
-  .variant-toggle[aria-expanded="true"] { background: var(--navy); color: #fff; }
-  .coin-family-link { font-size: .76rem; font-weight: 700; color: var(--navy); }
-  .coin-fan { display: flex; gap: 12px; overflow-x: auto; padding: 12px 2px 8px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
-  .coin-fan[hidden] { display: none; }
-  .fan-coin { flex: 0 0 94px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 2px; animation: fan-in .32s ease both; }
-  .fan-disc { width: 74px; height: 74px; flex: 0 0 74px; }
-  .fan-label { font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; color: var(--navy); text-align: center; line-height: 1.2; }
-  .fan-mintage { font-size: .66rem; color: var(--slate); text-align: center; line-height: 1.25; }
-  .fan-link { font-size: .64rem; color: var(--slate); }
-  @keyframes fan-in { from { opacity: 0; transform: translateY(6px) scale(.86); } to { opacity: 1; transform: none; } }
+  .coin-family-mintage { font-size: .75rem; color: #2b7b74; font-weight: 700; margin: 3px 0 0; }
+  .coin-variants { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+  .variant-chip { width: 78px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+  .variant-disc { width: 54px; height: 54px; flex: none; }
+  .variant-label { font-size: .66rem; font-weight: 700; color: var(--navy); line-height: 1.15; text-decoration: none; min-height: 2.3em; display: flex; align-items: center; justify-content: center; }
+  .variant-label:hover, .variant-label:focus-visible { text-decoration: underline; }
+  .variant-mintage { font-size: .63rem; color: var(--slate); line-height: 1.2; min-height: 2.4em; display: flex; align-items: flex-start; justify-content: center; }
   .more-links { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
   .more-links a { display: block; padding: 12px 14px; border-radius: 12px; background: var(--white); border: 1px solid var(--border); color: var(--navy); font-weight: 700; text-decoration: none; }
   .mobile-dock-btn[aria-current="page"] { color: var(--orange); }
@@ -1755,7 +1747,7 @@
     .hero { padding: 26px 18px 30px; }
     .nav-toggle { display: none; }
   }
-  @media (min-width: 720px) { .coin-family { grid-template-columns: 140px 1fr; } .coin-stage { width: 132px; height: 136px; } .coin-stack { width: 118px; height: 118px; margin: 8px 0 0 4px; } .coin-tree { gap: 18px; } }
+  @media (min-width: 720px) { .coin-family { grid-template-columns: 118px minmax(0, 1fr); } .coin-stage { width: 118px; height: 118px; } .coin-variants { gap: 8px 12px; } }
 </style>
     <!-- Agentic Discovery & Catalogs -->
     <link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog">
@@ -1970,7 +1962,7 @@
 <div class="view-panel" id="view-prices" role="tabpanel" aria-labelledby="tab-prices">
 <section id="coin-tree" class="section coin-tree-section" aria-labelledby="coin-tree-heading">
   <h2 id="coin-tree-heading" class="section-title">The Bluey coin tree</h2>
-  <p class="page-sub">Every Bluey coin in release order, face first. Tap a coin to flip it to the obverse; where a design has variants &mdash; coloured, privy, chase, AlBr proof or silver proof &mdash; they sit behind the base coin and fan out with the variants button. Each coin shows its mintage. Tap through for value, recent sales and where to buy. Prefer a list? See <a href="/coins">every Bluey coin and collectable in one index</a>.</p>
+  <p class="page-sub">Every Bluey coin in release order, face first. Tap a coin to flip it to the obverse. Each design shows its finish and mintage, with every coloured, privy, chase, AlBr proof and silver proof variant on the rail underneath it. The 2024 Dollarbucks are split into the June coloured trio and the September release, because their artwork is different. Tap through for value, recent sales and where to buy. Prefer a list? See <a href="/coins">every Bluey coin and collectable in one index</a>.</p>
   <div id="coin-tree-body" class="coin-tree"></div>
 </section>
 <!-- Answer Engine Optimization (AEO) Collector Summary Capsule -->
@@ -4100,35 +4092,39 @@ const COIN_FACE_OBVERSE = {
 };
 
 const COIN_TREE_GROUPS = [
-  { key: '2024', title: '2024 Dollarbucks', note: 'June to September 2024' },
-  { key: '2025', title: '2025 Christmas', note: 'November 2025' },
-  { key: '2026', title: '2026 Bluey collection', note: 'May 2026' },
-  { key: 'cricket', title: '2027 Cricket', note: 'Released September 2026' },
+  { key: '2024june', title: '2024 Dollarbucks · June', note: 'June 2024', desc: 'The first three Dollarbucks, in full colour: Bluey, The Heelers and The Grannies. These three carry their own artwork, different from the September coins below.' },
+  { key: '2024sep', title: '2024 Dollarbucks · September', note: 'September to November 2024', desc: 'The circulating $1 Dollarbucks, the ten privy-mark designs, both proofs and the 1-in-10 chase coin. The Bluey, Heelers and Grannies coins here use the September artwork, not the June coloured designs.' },
+  { key: '2025', title: '2025 Christmas', note: 'November 2025', desc: 'One Christmas design, in coloured uncirculated and silver proof.' },
+  { key: '2026', title: '2026 Bluey collection', note: 'May 2026', desc: 'The For Real Life till coins, the privy-mark designs and the Heeler Family proofs.' },
+  { key: 'cricket', title: '2027 Cricket', note: 'Released September 2026', desc: 'The Bluey Cricket dollar in coloured uncirculated and coloured silver proof.' },
 ];
 
 // One family per coin design, in release order. coins[0] is the base coin
-// shown on top; the rest are its variants, fanned out behind it.
+// shown on the tile; the rest are its variants, shown on the rail underneath.
 const COIN_TREE_FAMILIES = [
-  { key: 'bluey-1d', group: '2024', title: 'Bluey $1', note: 'Dollarbucks | June-September 2024', coins: ['s1_bluey', 's1_coloured_bluey', 's1_card_bluey', 's1_coloured_insert_variant', 's1_proof_coloured', 's1_proof_silver'] },
-  { key: 'bingo-1d', group: '2024', title: 'Bingo $1', note: 'Dollarbucks | September 2024', coins: ['s1_bingo', 's1_card_bingo'] },
-  { key: 'heelers-1d', group: '2024', title: 'The Heelers $1', note: 'Dollarbucks | June-September 2024', coins: ['s1_coloured_heelers', 's1_card_heelers'] },
-  { key: 'grannies-1d', group: '2024', title: 'The Grannies $1', note: 'Dollarbucks | June-September 2024', coins: ['s1_coloured_grannies', 's1_card_grannies'] },
-  { key: 'muffinsocks-1d', group: '2024', title: 'Muffin & Socks $1', note: 'Dollarbucks | September 2024', coins: ['s1_card_muffinsocks'] },
-  { key: 'stripes-1d', group: '2024', title: 'Stripe, Trixie & Nana $1', note: 'Dollarbucks | September 2024', coins: ['s1_card_stripes'] },
-  { key: 'radfrisky-1d', group: '2024', title: 'Rad & Frisky $1', note: 'Dollarbucks | September 2024', coins: ['s1_card_radfrisky'] },
-  { key: 'blueyfriends-1d', group: '2024', title: 'Bluey & Friends $1', note: 'Dollarbucks | September 2024', coins: ['s1_card_blueyfriends'] },
-  { key: 'blueybingofriends-1d', group: '2024', title: 'Bluey, Bingo & Friends $1', note: 'Dollarbucks | September 2024', coins: ['s1_card_blueybingofriends'] },
-  { key: 'mumdad-1d', group: '2024', title: 'Chilli & Bandit $1', note: 'Dollarbucks | September 2024', coins: ['s1_card_mumdad'] },
-  { key: 'xmas-1d', group: '2025', title: 'Bluey Christmas $1', note: 'Christmas | November 2025', coins: ['s2_xmas_unc', 's2_xmas_silv'] },
-  { key: 'bluey-2d', group: '2026', title: 'Bluey $2', note: 'For Real Life | May 2026', coins: ['s3_till_bluey'] },
-  { key: 'bingo-2d', group: '2026', title: 'Bingo $2', note: 'Hooray | May 2026', coins: ['s3_till_bingo'] },
-  { key: 'rain-2d', group: '2026', title: 'Rain $2', note: 'Privy mark | May 2026', coins: ['s3_rain_privy'] },
-  { key: 'sleepytime-2d', group: '2026', title: 'Sleepytime $2', note: 'Privy mark | May 2026', coins: ['s3_sleepytime_privy', 's3_sleepytime_insert'] },
-  { key: 'camping-2d', group: '2026', title: 'Camping $2', note: 'Privy mark | May 2026', coins: ['s3_camping_privy'] },
-  { key: 'babyrace-2d', group: '2026', title: 'Baby Race $2', note: 'Privy mark | May 2026', coins: ['s3_babyrace_privy'] },
-  { key: 'granny-2d', group: '2026', title: 'Granny Mobile $2', note: 'Privy mark | May 2026', coins: ['s3_granny_privy'] },
-  { key: 'heelerfamily-2d', group: '2026', title: 'The Heeler Family $2', note: 'Proofs | May 2026', coins: ['s3_proof_ab', 's3_proof_silv'] },
-  { key: 'cricket-1d', group: 'cricket', title: 'Bluey Cricket $1', note: 'Cricket | September 2026', coins: ['s4_cricket_unc', 's4_cricket_proof'] },
+  { key: 'bluey-1d-june', group: '2024june', title: 'Bluey $1', note: 'Coloured uncirculated · June artwork', coins: ['s1_coloured_bluey'] },
+  { key: 'heelers-1d-june', group: '2024june', title: 'The Heelers $1', note: 'Coloured uncirculated · June artwork', coins: ['s1_coloured_heelers'] },
+  { key: 'grannies-1d-june', group: '2024june', title: 'The Grannies $1', note: 'Coloured uncirculated · June artwork', coins: ['s1_coloured_grannies'] },
+  { key: 'bluey-1d-sep', group: '2024sep', title: 'Bluey $1', note: 'Circulating till coin', coins: ['s1_bluey', 's1_card_bluey', 's1_coloured_insert_variant', 's1_proof_coloured', 's1_proof_silver'] },
+  { key: 'bingo-1d', group: '2024sep', title: 'Bingo $1', note: 'Circulating till coin', coins: ['s1_bingo', 's1_card_bingo'] },
+  { key: 'heelers-1d', group: '2024sep', title: 'The Heelers $1', note: 'Privy mark card', coins: ['s1_card_heelers'] },
+  { key: 'grannies-1d', group: '2024sep', title: 'The Grannies $1', note: 'Privy mark card', coins: ['s1_card_grannies'] },
+  { key: 'muffinsocks-1d', group: '2024sep', title: 'Muffin & Socks $1', note: 'Privy mark card', coins: ['s1_card_muffinsocks'] },
+  { key: 'stripes-1d', group: '2024sep', title: 'Stripe, Trixie & Nana $1', note: 'Privy mark card', coins: ['s1_card_stripes'] },
+  { key: 'radfrisky-1d', group: '2024sep', title: 'Rad & Frisky $1', note: 'Privy mark card', coins: ['s1_card_radfrisky'] },
+  { key: 'blueyfriends-1d', group: '2024sep', title: 'Bluey & Friends $1', note: 'Privy mark card', coins: ['s1_card_blueyfriends'] },
+  { key: 'blueybingofriends-1d', group: '2024sep', title: 'Bluey, Bingo & Friends $1', note: 'Privy mark card', coins: ['s1_card_blueybingofriends'] },
+  { key: 'mumdad-1d', group: '2024sep', title: 'Chilli & Bandit $1', note: 'Privy mark card', coins: ['s1_card_mumdad'] },
+  { key: 'xmas-1d', group: '2025', title: 'Bluey Christmas $1', note: 'Coloured uncirculated', coins: ['s2_xmas_unc', 's2_xmas_silv'] },
+  { key: 'bluey-2d', group: '2026', title: 'Bluey $2', note: 'For Real Life · coloured till coin', coins: ['s3_till_bluey'] },
+  { key: 'bingo-2d', group: '2026', title: 'Bingo $2', note: 'Hooray · coloured till coin', coins: ['s3_till_bingo'] },
+  { key: 'rain-2d', group: '2026', title: 'Rain $2', note: 'Privy mark', coins: ['s3_rain_privy'] },
+  { key: 'sleepytime-2d', group: '2026', title: 'Sleepytime $2', note: 'Privy mark', coins: ['s3_sleepytime_privy', 's3_sleepytime_insert'] },
+  { key: 'camping-2d', group: '2026', title: 'Camping $2', note: 'Privy mark', coins: ['s3_camping_privy'] },
+  { key: 'babyrace-2d', group: '2026', title: 'Baby Race $2', note: 'Privy mark', coins: ['s3_babyrace_privy'] },
+  { key: 'granny-2d', group: '2026', title: 'Granny Mobile $2', note: 'Privy mark', coins: ['s3_granny_privy'] },
+  { key: 'heelerfamily-2d', group: '2026', title: 'The Heeler Family $2', note: 'AlBr proof', coins: ['s3_proof_ab', 's3_proof_silv'] },
+  { key: 'cricket-1d', group: 'cricket', title: 'Bluey Cricket $1', note: 'Coloured uncirculated', coins: ['s4_cricket_unc', 's4_cricket_proof'] },
 ];
 
 function getCoinCategory(coin) {
@@ -5688,7 +5684,7 @@ function coinTreeVariantLabel(coin) {
   if (/chase|insert_variant|sleepytime_insert/.test(hay)) return 'Chase · 1 in 10';
   if (/proof_silver|_silv|\bsilver\b/.test(hay)) return 'Silver proof';
   if (/proof/.test(hay)) return 'AlBr proof';
-  if (/privy|^s1_card_/.test(hay)) return 'Privy';
+  if (/privy|^s1_card_/.test(hay)) return 'Privy mark';
   if (/\btill\b/.test(hay)) return 'Till';
   if (coin.color) return 'Coloured';
   return 'Uncirculated';
@@ -5697,7 +5693,7 @@ function coinTreeVariantLabel(coin) {
 function coinTreeMintageText(coin) {
   const label = String(coin.mintageLabel || '');
   if (/circulating/i.test(label)) {
-    return coin.denomination === 2 ? 'Circulating · $2' : 'Circulating · $1';
+    return 'Unlimited mintage';
   }
   const minted = Number(coin.mintage);
   if (coin.mintage != null && Number.isFinite(minted) && minted > 0) {
@@ -5763,66 +5759,37 @@ function _coinFamily(family, byId) {
   if (!coins.length) return null;
   const base = coins[0];
   const variants = coins.slice(1);
-  const wrap = el('div', 'coin-family-wrap');
+  const wrap = el('article', 'coin-family-wrap');
   const row = el('div', 'coin-family');
   const stage = el('div', 'coin-stage');
-  const stack = el('div', 'coin-stack');
-
-  // Variants sit behind the base coin, peeking out to the upper right.
-  variants.slice().reverse().slice(0, 5).forEach((coin, index) => {
-    const layer = el('span', 'coin-layer');
-    layer.dataset.depth = String(Math.min(index + 1, 5));
-    layer.append(_coinImage(coinFaceSrc(coin), coin.name));
-    stack.append(layer);
-  });
-
-  const baseDisc = _coinDisc(base);
-  baseDisc.classList.add('coin-base');
-  stack.append(baseDisc);
-  stage.append(stack);
+  stage.append(_coinDisc(base));
   row.append(stage);
 
   const meta = el('div', 'coin-meta');
-  meta.append(el('h4', 'coin-family-title', family.title));
-  meta.append(el('p', 'coin-family-sub', family.note + ' · ' + coinTreeVariantLabel(base)));
+  const title = el('h4', 'coin-family-title');
+  const titleLink = el('a', null, family.title);
+  titleLink.href = coinPageUrl(base);
+  title.append(titleLink);
+  meta.append(title);
+  meta.append(el('p', 'coin-family-sub', family.note));
   meta.append(el('p', 'coin-family-mintage', coinTreeMintageText(base)));
-
-  if (!variants.length) {
-    const link = el('a', 'coin-family-link', 'View coin');
-    link.href = coinPageUrl(base);
-    meta.append(link);
-    row.append(meta);
-    wrap.append(row);
-    return wrap;
-  }
-
-  const label = variants.length + (variants.length === 1 ? ' variant' : ' variants');
-  const toggle = el('button', 'variant-toggle', label);
-  toggle.type = 'button';
-  toggle.setAttribute('aria-expanded', 'false');
-  meta.append(toggle);
-
-  const fan = el('div', 'coin-fan');
-  fan.hidden = true;
-  coins.forEach(coin => {
-    const card = el('div', 'fan-coin');
-    card.append(_coinDisc(coin, 'fan-disc'));
-    card.append(el('span', 'fan-label', coinTreeVariantLabel(coin)));
-    card.append(el('span', 'fan-mintage', coinTreeMintageText(coin)));
-    const link = el('a', 'fan-link', 'Details');
-    link.href = coinPageUrl(coin);
-    card.append(link);
-    fan.append(card);
-  });
-  toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') !== 'true';
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.textContent = open ? 'Hide variants' : label;
-    fan.hidden = !open;
-  });
-
   row.append(meta);
-  wrap.append(row, fan);
+  wrap.append(row);
+
+  if (variants.length) {
+    const rail = el('div', 'coin-variants');
+    rail.setAttribute('aria-label', 'Variants of ' + family.title);
+    variants.forEach(coin => {
+      const chip = el('div', 'variant-chip');
+      chip.append(_coinDisc(coin, 'variant-disc'));
+      const label = el('a', 'variant-label', coinTreeVariantLabel(coin));
+      label.href = coinPageUrl(coin);
+      chip.append(label);
+      chip.append(el('span', 'variant-mintage', coinTreeMintageText(coin)));
+      rail.append(chip);
+    });
+    wrap.append(rail);
+  }
   return wrap;
 }
 
@@ -5846,10 +5813,13 @@ function renderCoinTree() {
         coinCount + (coinCount === 1 ? ' coin' : ' coins') + ' · ' + group.note)
     );
     release.append(head);
+    if (group.desc) release.append(el('p', 'tree-release-desc', group.desc));
+    const grid = el('div', 'coin-family-grid');
     families.forEach(family => {
       const node = _coinFamily(family, byId);
-      if (node) release.append(node);
+      if (node) grid.append(node);
     });
+    release.append(grid);
     host.append(release);
   });
 }
