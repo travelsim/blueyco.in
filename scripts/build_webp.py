@@ -30,6 +30,11 @@ def referenced_images():
     with open(os.path.join(ROOT, 'index.html'), 'r', encoding='utf-8') as f:
         for match in LOCAL_IMAGE.finditer(f.read()):
             found.add(match.group(1).replace('\\', '/'))
+    # Shop frame photos are referenced through FRAME_PHOTOS entries, not literal paths.
+    with open(os.path.join(ROOT, 'index.html'), 'r', encoding='utf-8') as f:
+        page = f.read()
+    for name in re.findall(r"file:\s*'([^']+\.(?:png|jpe?g))'", page, re.I):
+        found.add('frames/' + name)
     manifest_path = os.path.join(ROOT, 'coin-pages.json')
     if os.path.isfile(manifest_path):
         with open(manifest_path, 'r', encoding='utf-8') as f:
