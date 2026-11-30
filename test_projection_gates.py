@@ -109,15 +109,19 @@ class TestUncertainRowExclusion(unittest.TestCase):
                     self.assertEqual(p.get("coin_id"), cid)
 
     def test_uncertain_till_rows_absent_from_file_and_live(self):
+        # Identify the uncertain rows by listing id, not by price: a later,
+        # separately verified sale can legitimately land on the same $5.43.
+        uncertain = {
+            "batch3-77101ea0bf57cd1a25201588",
+            "batch3-5bbf29c68989f35a5a347a23",
+        }
         _, _, manual_ebay_sales = load_inputs()
         for cid in ("s3_till_bluey", "s3_till_bingo"):
             for p in manual_ebay_sales.get(cid, {}).get("products", []):
-                self.assertNotEqual(
-                    p.get("sale_price"), 5.43,
-                    f"uncertain $5.43 row published under {cid}",
+                self.assertNotIn(
+                    p.get("listing_id"), uncertain,
+                    f"uncertain row published under {cid}",
                 )
-                self.assertNotEqual(p.get("listing_id"), "batch3-77101ea0bf57cd1a25201588")
-                self.assertNotEqual(p.get("listing_id"), "batch3-5bbf29c68989f35a5a347a23")
 
 
 class TestRefreshToPublication(unittest.TestCase):
@@ -141,6 +145,24 @@ class TestRefreshToPublication(unittest.TestCase):
 
         _, complete = prices._build_payload(coins, fetch, deadline=0.5)
         self.assertFalse(complete)
+
+
+class TestHolderSizeIsNotAQuantity(unittest.TestCase):
+    def test_single_coin_in_2x2_holder_counts_as_one(self):
+        for title in (
+            "2026 $2 Bingo Hooray Coin circulated - comes in a 2x2",
+            "Bluey $1 coin in 2x2 flip",
+            "2026 $2 BLUEY Coin - Camping - Uncirculated - comes in 2X2",
+        ):
+            self.assertEqual(prices._product_quantity(title), 1, title)
+
+    def test_real_lots_still_count(self):
+        self.assertEqual(
+            prices._product_quantity("10 x $2 Bluey till coins"), 10)
+        self.assertEqual(
+            prices._product_quantity("Pair of Bluey till coins"), 2)
+        self.assertEqual(
+            prices._product_quantity("2026 $2 Bluey 5 coin set"), 5)
 
 
 if __name__ == "__main__":

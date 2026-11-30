@@ -610,6 +610,10 @@ def _expected_quantity(keywords):
 
 def _product_quantity(title):
     text = str(title or '').lower()
+    # "2x2" is the standard coin-flip holder size, not a quantity: a single
+    # coin sold "in a 2x2" is one coin. Strip the holder notation before
+    # reading quantities, or single coins never reach a product's estimate.
+    text = re.sub(r'\b2\s*[x×]\s*2\b', ' ', text)
     if re.search(r'\bpair\b|\bpairs\b|\bboth\s+(?:bluey|bingo)\b', text):
         return 2
     match = re.search(r'\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|twenty|fifty)\s*(?:-|\s)?\s*(?:coin|coins|piece|pieces|pcs)\b', text)
