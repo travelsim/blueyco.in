@@ -165,5 +165,29 @@ class TestHolderSizeIsNotAQuantity(unittest.TestCase):
             prices._product_quantity("2026 $2 Bluey 5 coin set"), 5)
 
 
+class TestMultiCoinLots(unittest.TestCase):
+    def test_lot_prefixes_count(self):
+        cases = {
+            "2x 2026 Bluey $2 Coloured Coins - Bluey and Bingo Till Coins": 2,
+            "4xUNC 2026 $2 BLUEY COIN COLOURED TILL COIN(BINGO & BLUEY)": 4,
+            "2 x 2025 $1 Bluey Christmas Coloured Uncirculated Coins": 2,
+            "Both 'Bingo' & 'Bluey' Coins. 2024 $1 Bluey Dollarbuck. 2x One Dollar Coins": 2,
+        }
+        for title, quantity in cases.items():
+            self.assertEqual(prices._product_quantity(title), quantity, title)
+
+    def test_decimal_price_is_not_a_quantity(self):
+        self.assertEqual(
+            prices._product_quantity(
+                "Australia 2024 Bluey Stamps $1.50 x 12 Postage Collector Pack"),
+            1)
+
+    def test_qualifier_set_is_not_a_quantity(self):
+        self.assertEqual(
+            prices._product_quantity(
+                "2026 Bluey Stamp and Pin Cover - Sleepytime (from Full Set of 5)"),
+            1)
+
+
 if __name__ == "__main__":
     unittest.main()

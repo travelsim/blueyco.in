@@ -614,7 +614,9 @@ def _product_quantity(title):
     # coin sold "in a 2x2" is one coin. Strip the holder notation before
     # reading quantities, or single coins never reach a product's estimate.
     text = re.sub(r'\b2\s*[x×]\s*2\b', ' ', text)
-    if re.search(r'\bpair\b|\bpairs\b|\bboth\s+(?:bluey|bingo)\b', text):
+    if re.search(r'\bpairs?\b', text):
+        return 2
+    if re.search(r'\bboth\b', text) and 'bluey' in text and 'bingo' in text:
         return 2
     match = re.search(r'\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|twenty|fifty)\s*(?:-|\s)?\s*(?:coin|coins|piece|pieces|pcs)\b', text)
     if match:
@@ -623,7 +625,13 @@ def _product_quantity(title):
     match = re.search(r'\b(?:bag|roll|pack)\s+of\s+(\d+)\b', text)
     if match:
         return int(match.group(1))
-    match = re.search(r'\b(\d+)\s*[x×]\s*(?:\$?\d|one|two|three)\b', text)
+    # "2x 2026" and "4x $2" are lots. The decimal guard keeps a stamp price
+    # like "$1.50 x 12" from being read as fifty of something.
+    match = re.search(r'(?<![\d.])(\d+)\s*[x×]\s*(?=\$?\s*\d|one|two|three)', text)
+    if match:
+        return int(match.group(1))
+    # "4xUNC" has no space before the word.
+    match = re.search(r'(?<![\d.])(\d+)\s*[x×](?=[a-z])', text)
     if match:
         return int(match.group(1))
     return 1
