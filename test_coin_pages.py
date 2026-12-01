@@ -64,6 +64,18 @@ class CoinPagesManifest(unittest.TestCase):
         self.assertEqual(expected, [[p['id'], p['slug'], p['description']] for p in PAGES],
                          'coin-pages.json is stale: run node scripts/build_coin_pages.js')
 
+    def test_card_pages_carry_summed_production_total(self):
+        # Coins are the unit. The card page keeps its own 7,250 issue quantity
+        # and adds the coin's summed production across every product.
+        by_id = {p['id']: p for p in PAGES}
+        self.assertEqual(by_id['s1_card_bluey']['productionTotal'], 21250)
+        self.assertEqual(by_id['s1_card_bluey']['issueQuantity'], 7250)
+        self.assertEqual(by_id['s1_card_blueyfriends']['productionTotal'], 20252)
+        self.assertEqual(by_id['s1_card_blueyfriends']['productCode'], '11435')
+        self.assertEqual(by_id['s1_card_blueybingofriends']['productCode'], '11434')
+        self.assertEqual(by_id['s1_card_grannies']['productionTotal'], 20250)
+        self.assertNotIn('productionTotal', by_id['s1_bluey'])
+
 
 class CoinPageRendering(unittest.TestCase):
     def test_each_page_has_its_own_head_and_summary(self):
@@ -91,6 +103,12 @@ class CoinPageRendering(unittest.TestCase):
         doc = coin_api.render_page(page, len(PAGES), INDEX)
         self.assertIn('<h1>&lt;b&gt;&amp;&quot;x&quot;</h1>', doc)
         self.assertNotIn('<title><b></title>', doc)
+
+    def test_product_page_shows_production_total(self):
+        page = {p['id']: p for p in PAGES}['s1_card_bluey']
+        doc = coin_api.render_page(page, len(PAGES), INDEX)
+        self.assertIn('Coin production total', doc)
+        self.assertIn('21,250 coins', doc)
 
 
 class CoinPageRouting(unittest.TestCase):

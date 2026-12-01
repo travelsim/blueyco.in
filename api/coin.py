@@ -101,6 +101,9 @@ def structured_data(page):
         extra.append({'@type': 'PropertyValue', 'name': 'Year', 'value': page['year']})
     if page.get('mintage'):
         extra.append({'@type': 'PropertyValue', 'name': 'Mintage', 'value': page['mintage']})
+    if page.get('productionTotal'):
+        extra.append({'@type': 'PropertyValue', 'name': 'Coin production total',
+                      'value': '{:,} coins'.format(page['productionTotal'])})
     if page.get('denomination') is not None:
         extra.append({'@type': 'PropertyValue', 'name': 'Denomination', 'value': 'A$%s' % page['denomination']})
     if extra:
@@ -130,6 +133,8 @@ def static_summary(page, total):
         rows.append(('Mintage', page['mintage']))
     if page.get('issueQuantity'):
         rows.append(('Issue quantity', '{:,}'.format(page['issueQuantity'])))
+    if page.get('productionTotal'):
+        rows.append(('Coin production total', '{:,} coins across products'.format(page['productionTotal'])))
     if page.get('mintPrice'):
         rows.append(('Original price', 'A$%s' % page['mintPrice']))
     if page.get('productCode'):
@@ -150,6 +155,8 @@ def static_summary(page, total):
         parts.append('<dl>' + ''.join('<dt>%s</dt><dd>%s</dd>' % (_e(k), _e(v)) for k, v in rows) + '</dl>')
     if page.get('note'):
         parts.append('<p>%s</p>' % _e(page['note']))
+    if page.get('productionTotalNote'):
+        parts.append('<p>%s</p>' % _e(page['productionTotalNote']))
     prev, nxt = page['prev'], page['next']
     parts.append(
         '<nav class="coin-page-nav" aria-label="Previous and next product">'

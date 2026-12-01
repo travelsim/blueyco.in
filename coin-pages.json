@@ -230,13 +230,15 @@
    "url": "/coin/2024-bluey-1-dollar-privy-mark-card",
    "name": "2024 Bluey $1 Privy Mark Card",
    "title": "2024 Bluey $1 Privy Mark Card Value & Sold Prices | Blueycoin",
-   "description": "2024 Bluey $1 Privy Mark Card (Dollarbucks · September 2024). Unlimited mintage. Sold prices, live asking prices and where to buy, updated daily.",
+   "description": "2024 Bluey $1 Privy Mark Card. 21,250 coins produced across products. Sold prices, live asking prices and where to buy, updated daily.",
    "series": "series1_september",
    "seriesLabel": "Dollarbucks · September 2024",
    "year": 2024,
    "denomination": 1,
    "mintage": "Unlimited mintage",
    "issueQuantity": 7250,
+   "productionTotal": 21250,
+   "productionTotalNote": "7,250 in the 2023–24 privy card (11428) + 6,500 in the 2024–25 envelope-privy PNC (11428) + 7,500 in the 2023–24 PNC (11635).",
    "mintPrice": 10,
    "productCode": "11428",
    "attributes": [
@@ -267,13 +269,15 @@
    "url": "/coin/2024-bluey-heeler-family-1-dollar-privy-mark-card",
    "name": "2024 Bluey Heeler Family $1 Privy Mark Card",
    "title": "2024 Bluey Heeler Family $1 Privy Mark Card Value | Blueycoin",
-   "description": "2024 Bluey Heeler Family $1 Privy Mark Card (Dollarbucks · September 2024). Unlimited mintage. Sold prices, live asking prices and where to buy, updated daily.",
+   "description": "2024 Bluey Heeler Family $1 Privy Mark Card. 20,250 coins produced across products. Sold prices, live asking prices and where to buy, updated daily.",
    "series": "series1_september",
    "seriesLabel": "Dollarbucks · September 2024",
    "year": 2024,
    "denomination": 1,
    "mintage": "Unlimited mintage",
    "issueQuantity": 7250,
+   "productionTotal": 20250,
+   "productionTotalNote": "7,250 in the 2023–24 privy card (11429) + 6,500 in the 2024–25 envelope-privy PNC (11429) + 6,500 in the 2023–24 PNC (11636).",
    "mintPrice": 10,
    "productCode": "11429",
    "attributes": [
@@ -304,13 +308,15 @@
    "url": "/coin/2024-bluey-bingo-1-dollar-privy-mark-card",
    "name": "2024 Bluey Bingo $1 Privy Mark Card",
    "title": "2024 Bluey Bingo $1 Privy Mark Card Value | Blueycoin",
-   "description": "2024 Bluey Bingo $1 Privy Mark Card (Dollarbucks · September 2024). Unlimited mintage. Sold prices, live asking prices and where to buy, updated daily.",
+   "description": "2024 Bluey Bingo $1 Privy Mark Card. 20,250 coins produced across products. Sold prices, live asking prices and where to buy, updated daily.",
    "series": "series1_september",
    "seriesLabel": "Dollarbucks · September 2024",
    "year": 2024,
    "denomination": 1,
    "mintage": "Unlimited mintage",
    "issueQuantity": 7250,
+   "productionTotal": 20250,
+   "productionTotalNote": "7,250 in the 2023–24 privy card (11430) + 6,500 in the 2024–25 envelope-privy PNC (11430) + 6,500 in the 2023–24 PNC (11637).",
    "mintPrice": 10,
    "productCode": "11430",
    "attributes": [
@@ -341,13 +347,15 @@
    "url": "/coin/2024-bluey-muffin-and-socks-1-dollar-privy-mark-card",
    "name": "2024 Bluey Muffin & Socks $1 Privy Mark Card",
    "title": "2024 Bluey Muffin & Socks $1 Privy Mark Card Value | Blueycoin",
-   "description": "2024 Bluey Muffin & Socks $1 Privy Mark Card (Dollarbucks · September 2024). Unlimited mintage. Sold prices, live asking prices and where to buy, updated daily.",
+   "description": "2024 Bluey Muffin & Socks $1 Privy Mark Card. 20,250 coins produced across products. Sold prices, live asking prices and where to buy, updated daily.",
    "series": "series1_september",
    "seriesLabel": "Dollarbucks · September 2024",
    "year": 2024,
    "denomination": 1,
    "mintage": "Unlimited mintage",
    "issueQuantity": 7250,
+   "productionTotal": 20250,
+   "productionTotalNote": "7,250 in the 2023–24 privy card (11431) + 6,500 in the 2024–25 envelope-privy PNC (11431) + 6,500 in the 2023–24 PNC (11638).",
    "mintPrice": 10,
    "productCode": "11431",
    "attributes": [
@@ -378,13 +386,15 @@
    "url": "/coin/2024-bluey-stripe-trixie-and-nana-1-dollar-privy-mark-card",
    "name": "2024 Bluey Stripe, Trixie & Nana $1 Privy Mark Card",
    "title": "2024 Bluey Stripe, Trixie & Nana $1 Privy Mark Card | Blueycoin",
-   "description": "2024 Bluey Stripe, Trixie & Nana $1 Privy Mark Card. Unlimited mintage. Sold prices, live asking prices and where to buy, updated daily.",
+   "description": "2024 Bluey Stripe, Trixie & Nana $1 Privy Mark Card. 20,250 coins produced across products. Sold prices, live asking prices and where to buy, updated daily.",
    "series": "series1_september",
    "seriesLabel": "Dollarbucks · September 2024",
    "year": 2024,
    "denomination": 1,
    "mintage": "Unlimited mintage",
    "issueQuantity": 7250,
+   "productionTotal": 20250,
+   "productionTotalNote": "7,250 in the 2023–24 privy card (11432) + 6,500 in the 2024–25 envelope-privy PNC (11432) + 6,500 in the 2023–24 PNC (11640).",
    "mintPrice": 10,
    "productCode": "11432",
    "attributes": [
@@ -415,13 +425,15 @@
    "url": "/coin/2024-bluey-uncle-rad-and-frisky-1-dollar-privy-mark-card",
    "name": "2024 Bluey Uncle Rad & Frisky $1 Privy Mark Card",
    "title": "2024 Bluey Uncle Rad & Frisky $1 Privy Mark Card | Blueycoin",
-   "description": "2024 Bluey Uncle Rad & Frisky $1 Privy Mark Card. Unlimited mintage. Sold prices, live asking prices and where to buy, updated daily.",
+   "description": "2024 Bluey Uncle Rad & Frisky $1 Privy Mark Card. 20,250 coins produced across products. Sold prices, live asking prices and where to buy, updated daily.",
    "series": "series1_september",
    "seriesLabel": "Dollarbucks · September 2024",
    "year": 2024,
    "denomination": 1,
    "mintage": "Unlimited mintage",
    "issueQuantity": 7250,
+   "productionTotal": 20250,
+   "productionTotalNote": "7,250 in the 2023–24 privy card (11433) + 6,500 in the 2024–25 envelope-privy PNC (11433) + 6,500 in the 2023–24 PNC (11639).",
    "mintPrice": 10,
    "productCode": "11433",
    "attributes": [
@@ -452,15 +464,17 @@
    "url": "/coin/2024-bluey-and-friends-1-dollar-privy-mark-card",
    "name": "2024 Bluey & Friends $1 Privy Mark Card",
    "title": "2024 Bluey & Friends $1 Privy Mark Card Value | Blueycoin",
-   "description": "2024 Bluey & Friends $1 Privy Mark Card (Dollarbucks · September 2024). Unlimited mintage. Sold prices, live asking prices and where to buy, updated daily.",
+   "description": "2024 Bluey & Friends $1 Privy Mark Card. 20,252 coins produced across products. Sold prices, live asking prices and where to buy, updated daily.",
    "series": "series1_september",
    "seriesLabel": "Dollarbucks · September 2024",
    "year": 2024,
    "denomination": 1,
    "mintage": "Unlimited mintage",
-   "issueQuantity": 7250,
+   "issueQuantity": 7252,
+   "productionTotal": 20252,
+   "productionTotalNote": "7,252 in the 2023–24 privy card (11435) + 6,500 in the 2024–25 envelope-privy PNC (11435) + 6,500 in the 2023–24 PNC (11642).",
    "mintPrice": 10,
-   "productCode": "11434",
+   "productCode": "11435",
    "attributes": [
     "UNC",
     "PRIVY",
@@ -489,15 +503,17 @@
    "url": "/coin/2024-bluey-bingo-and-friends-1-dollar-privy-mark-card",
    "name": "2024 Bluey, Bingo & Friends $1 Privy Mark Card",
    "title": "2024 Bluey, Bingo & Friends $1 Privy Mark Card Value | Blueycoin",
-   "description": "2024 Bluey, Bingo & Friends $1 Privy Mark Card. Unlimited mintage. Sold prices, live asking prices and where to buy, updated daily.",
+   "description": "2024 Bluey, Bingo & Friends $1 Privy Mark Card. 20,250 coins produced across products. Sold prices, live asking prices and where to buy, updated daily.",
    "series": "series1_september",
    "seriesLabel": "Dollarbucks · September 2024",
    "year": 2024,
    "denomination": 1,
    "mintage": "Unlimited mintage",
-   "issueQuantity": 7252,
+   "issueQuantity": 7250,
+   "productionTotal": 20250,
+   "productionTotalNote": "7,250 in the 2023–24 privy card (11434) + 6,500 in the 2024–25 envelope-privy PNC (11434) + 6,500 in the 2023–24 PNC (11641).",
    "mintPrice": 10,
-   "productCode": "11435",
+   "productCode": "11434",
    "attributes": [
     "UNC",
     "PRIVY",
@@ -526,13 +542,15 @@
    "url": "/coin/2024-bluey-chilli-and-bandit-1-dollar-privy-mark-card",
    "name": "2024 Bluey Chilli & Bandit $1 Privy Mark Card",
    "title": "2024 Bluey Chilli & Bandit $1 Privy Mark Card Value | Blueycoin",
-   "description": "2024 Bluey Chilli & Bandit $1 Privy Mark Card. Unlimited mintage. Sold prices, live asking prices and where to buy, updated daily.",
+   "description": "2024 Bluey Chilli & Bandit $1 Privy Mark Card. 20,250 coins produced across products. Sold prices, live asking prices and where to buy, updated daily.",
    "series": "series1_september",
    "seriesLabel": "Dollarbucks · September 2024",
    "year": 2024,
    "denomination": 1,
    "mintage": "Unlimited mintage",
    "issueQuantity": 7250,
+   "productionTotal": 20250,
+   "productionTotalNote": "7,250 in the 2023–24 privy card (11436) + 6,500 in the 2024–25 envelope-privy PNC (11436) + 6,500 in the 2023–24 PNC (11643).",
    "mintPrice": 10,
    "productCode": "11436",
    "attributes": [
@@ -563,13 +581,15 @@
    "url": "/coin/2024-bluey-grannies-1-dollar-privy-mark-card",
    "name": "2024 Bluey Grannies $1 Privy Mark Card",
    "title": "2024 Bluey Grannies $1 Privy Mark Card Value | Blueycoin",
-   "description": "2024 Bluey Grannies $1 Privy Mark Card (Dollarbucks · September 2024). Unlimited mintage. Sold prices, live asking prices and where to buy, updated daily.",
+   "description": "2024 Bluey Grannies $1 Privy Mark Card. 20,250 coins produced across products. Sold prices, live asking prices and where to buy, updated daily.",
    "series": "series1_september",
    "seriesLabel": "Dollarbucks · September 2024",
    "year": 2024,
    "denomination": 1,
    "mintage": "Unlimited mintage",
    "issueQuantity": 7250,
+   "productionTotal": 20250,
+   "productionTotalNote": "7,250 in the 2023–24 privy card (11437) + 6,500 in the 2024–25 envelope-privy PNC (11437) + 6,500 in the 2023–24 PNC (11644).",
    "mintPrice": 10,
    "productCode": "11437",
    "attributes": [
@@ -2312,7 +2332,7 @@
     "src": "coin-images/2026-folder-and-tube.png",
     "alt": "Bluey 2026 $2 Uncirculated Coin Collection folder and coin tube (the coloured Sleepytime chase coin is not pictured)"
    },
-   "note": "State 3 of 3 (Chase): The full 2026 set (five uncirculated coins plus the two coloured till coins that come with every tube) including the 1-in-10 special-coloured Sleepytime $2 coin (RAM product 11956). How many exist depends on the full tube production, which RAM has not yet published.",
+   "note": "State 3 of 3 (Chase): The five-coin 2026 set including the 1-in-10 special-coloured Sleepytime $2 coin (RAM product 11956). Bluey and Bingo till coins are distributed separately and are often supplied with the folder. How many exist depends on the full tube production, which RAM has not yet published.",
    "position": 61,
    "prev": {
     "id": "s3_sleepytime_insert",
@@ -2424,7 +2444,7 @@
     "src": "coin-images/2026-folder-and-tube.png",
     "alt": "Bluey 2026 $2 Uncirculated Coin Collection folder standing beside its coin tube; includes five coins, seven coins to collect"
    },
-   "note": "Every 2026 tube & folder set includes the two coloured $2 till coins (Bluey and Bingo) as well as the five uncirculated coins: seven coins in total. The third coloured coin, Sleepytime, is the 1-in-10 chase.",
+   "note": "The folder and tube contain five episode coins, with a 1-in-10 chance of a coloured Sleepytime coin. The folder also has spaces for Bluey and Bingo coloured till coins, distributed separately and often supplied with the folder.",
    "position": 64,
    "prev": {
     "id": "s3_proof_silv",
@@ -2462,7 +2482,7 @@
     "src": "coin-images/2026-folder-opened-official.png",
     "alt": "Official Royal Australian Mint 2026 Bluey $2 Uncirculated Coin Collection folder opened, showing Camping, Baby Race, Granny Mobile, Rain and Sleepytime coin slots"
    },
-   "note": "State 2 of 3 (Opened): The same RAM product 11956 with the tube opened: five uncirculated coins plus the two coloured $2 till coins (Bluey and Bingo) that come with every set, and no Sleepytime chase coin.",
+   "note": "State 2 of 3 (Opened): RAM product 11956 with the five-coin tube opened and no coloured Sleepytime chase coin. The Bluey and Bingo till coins are distributed separately and are often supplied with the folder.",
    "position": 65,
    "prev": {
     "id": "s3_folder",
@@ -2821,7 +2841,9 @@
    "mintPrice": 300,
    "productCode": null,
    "attributes": [
-    "SET"
+    "STAMP",
+    "SET",
+    "AUSPOST"
    ],
    "image": {
     "src": "coin-images/2026-minisheet-boxed-set-5-front.png",
@@ -2855,7 +2877,10 @@
    "issueQuantity": 1000,
    "mintPrice": 100,
    "productCode": null,
-   "attributes": [],
+   "attributes": [
+    "PNC",
+    "AUSPOST"
+   ],
    "image": {
     "src": "coin-images/2026-three-coin-sleepytime-pnc-pack-front.png",
     "alt": "2026 Bluey Limited-Edition Three-Coin PNC (Sleepytime): pack front, numbered 0001/1000, with the Bluey, Bingo and Sleepytime $2 coins, postmarked 23 Nov 2026 Brisbane QLD 4000"
@@ -2888,7 +2913,10 @@
    "issueQuantity": 150,
    "mintPrice": 90,
    "productCode": null,
-   "attributes": [],
+   "attributes": [
+    "PNC",
+    "AUSPOST"
+   ],
    "image": {
     "src": "coin-images/2026-bluey-two-coin-pnc-pack-front.png",
     "alt": "2026 Bluey $1 and $2 Limited-Edition Two-Coin PNC: pack front, numbered 001/150"
@@ -2921,7 +2949,10 @@
    "issueQuantity": 150,
    "mintPrice": 90,
    "productCode": null,
-   "attributes": [],
+   "attributes": [
+    "PNC",
+    "AUSPOST"
+   ],
    "image": {
     "src": "coin-images/2026-bingo-pnc-pack-front.png",
     "alt": "2026 Bingo $1 and $2 Limited-Edition Two-Coin PNC: pack front, numbered 001/150"
@@ -2955,13 +2986,14 @@
    "mintPrice": 315,
    "productCode": null,
    "attributes": [
-    "PROOF"
+    "STAMP",
+    "AUSPOST"
    ],
    "image": {
     "src": "coin-images/2026-heelers-minisheet-front.png",
     "alt": "2026 Heelers Proof 2-Coin Limited-Edition Minisheet Collection: front with The Heelers artwork, two 2 Dollar Bucks coins and stamps, numbered 001/500 per pack (not RAM-verified)"
    },
-   "note": "Production run 500 per the Australia Post Impressions 2026 catalogue (limit 1 per household). Coin contents not yet confirmed against the Australia Post product page. Where to Buy: eBay search link, item URL pending.",
+   "note": "Production run 500 per the Australia Post Impressions 2026 catalogue (limit 1 per household). Contains a coloured proof coin and a coloured silver proof coin, as listed in the Australia Post Impressions 2026 catalogue. Where to Buy: eBay search link, item URL pending.",
    "position": 79,
    "prev": {
     "id": "76605600",
@@ -2990,7 +3022,8 @@
    "mintPrice": 190,
    "productCode": null,
    "attributes": [
-    "PROOF"
+    "PNC",
+    "AUSPOST"
    ],
    "image": {
     "src": "coin-images/2026-heelers-silver-700-pack-front.png",
@@ -3025,7 +3058,8 @@
    "mintPrice": 120,
    "productCode": null,
    "attributes": [
-    "PROOF"
+    "PNC",
+    "AUSPOST"
    ],
    "image": {
     "src": "coin-images/2026-heelers-proof-pnc-pack-front.png",
@@ -3059,7 +3093,10 @@
    "issueQuantity": 3500,
    "mintPrice": 65,
    "productCode": null,
-   "attributes": [],
+   "attributes": [
+    "PNC",
+    "AUSPOST"
+   ],
    "image": {
     "src": "coin-images/2026-sleepytime-pnc-pack-front.png",
     "alt": "2026 Bluey Sleepytime Limited-Edition PNC: pack front, numbered 0001/3500, postmarked 23 Nov 2026 Brisbane QLD 4000"

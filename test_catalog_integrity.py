@@ -58,9 +58,11 @@ class TestCatalogIntegrity(unittest.TestCase):
         # Till coins: 1,250,000 produced
         self.assertRegex(raw, r"id:\s*'s1_bluey'[\s\S]*?issueQuantity:\s*1250000")
         self.assertRegex(raw, r"id:\s*'s1_bingo'[\s\S]*?issueQuantity:\s*1250000")
-        # Cards: 7,250 produced (7,252 for 11435)
+        # Cards: 7,250 produced (7,252 for 11435). RAM 2023-24 assigns 11434
+        # to Bluey, Bingo & Friends and 11435 to Bluey & Friends.
         self.assertRegex(raw, r"id:\s*'s1_card_bluey'[\s\S]*?issueQuantity:\s*7250")
-        self.assertRegex(raw, r"id:\s*'s1_card_blueybingofriends'[\s\S]*?issueQuantity:\s*7252")
+        self.assertRegex(raw, r"id:\s*'s1_card_blueyfriends'[\s\S]*?productCode:\s*'11435'[\s\S]*?issueQuantity:\s*7252")
+        self.assertRegex(raw, r"id:\s*'s1_card_blueybingofriends'[\s\S]*?productCode:\s*'11434'[\s\S]*?issueQuantity:\s*7250")
         # Proofs & PNCs from Page 5:
         # 11624: Coloured proof (5,000 produced, 5,000 mintage)
         self.assertRegex(raw, r"id:\s*'s1_proof_coloured'[\s\S]*?productCode:\s*'11624'[\s\S]*?issueQuantity:\s*5000")

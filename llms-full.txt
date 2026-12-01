@@ -28,8 +28,8 @@
 | `s1_card_muffinsocks` | **Muffin & Socks $1 Privy Mark Coin in Card** | $1 | 2024 | 7,250 | Unlimited/Open | $15 – $30 | 11431 |
 | `s1_card_stripes` | **Stripe, Trixie & Nana $1 Privy Mark Coin in Card** | $1 | 2024 | 7,250 | Unlimited/Open | $15 – $30 | 11432 |
 | `s1_card_radfrisky` | **Uncle Rad & Frisky $1 Privy Mark Coin in Card** | $1 | 2024 | 7,250 | Unlimited/Open | $15 – $30 | 11433 |
-| `s1_card_blueyfriends` | **Bluey & Friends $1 Privy Mark Coin in Card** | $1 | 2024 | 7,250 | Unlimited/Open | $15 – $30 | 11434 |
-| `s1_card_blueybingofriends` | **Bluey, Bingo & Friends $1 Privy Mark Coin in Card** | $1 | 2024 | 7,252 | Unlimited/Open | $15 – $30 | 11435 |
+| `s1_card_blueyfriends` | **Bluey & Friends $1 Privy Mark Coin in Card** | $1 | 2024 | 7,252 | Unlimited/Open | $15 – $30 | 11435 |
+| `s1_card_blueybingofriends` | **Bluey, Bingo & Friends $1 Privy Mark Coin in Card** | $1 | 2024 | 7,250 | Unlimited/Open | $15 – $30 | 11434 |
 | `s1_card_mumdad` | **Chilli & Bandit $1 Privy Mark Coin in Card** | $1 | 2024 | 7,250 | Unlimited/Open | $15 – $30 | 11436 |
 | `s1_card_grannies` | **The Grannies $1 Privy Mark Coin in Card** | $1 | 2024 | 7,250 | Unlimited/Open | $15 – $30 | 11437 |
 | `s1_pnc_bluey` | **2024 Bluey $1 PNC** | $1 | 2024 | 7,500 | Unlimited/Open | $35 – $65 | 11635 |
@@ -68,3 +68,24 @@
 | `s3_pin_sleepytime` | **2026 Bluey Stamp and Pin Cover - Sleepytime** | - | 2026 | 3,000 | 3,000 | $25 – $50 | 2336515 |
 | `s4_cricket_unc` | **Bluey Cricket $1 Coloured Uncirculated Coin** | $1 | 2027 | TBD | 200,000 | $30 – $60 | 12077 |
 | `s4_cricket_proof` | **Bluey Cricket $1 Coloured Silver Proof Coin** | $1 | 2027 | TBD | 20,000 | $150 – $280 | 12078 |
+
+## Coin production totals (summed across products)
+
+Coins are the unit; products are packaging. A coin's production total is the sum of annual production across every product that contains that coin. The 2023-24 and 2024-25 runs are separate annual runs and are added, not treated as conflicting figures. Product issue quantities above are not coin production totals.
+
+The 2024 privy-mark coins were produced in three runs: the 2023-24 privy-mark card (RAM codes 11428-11437), the 2024-25 envelope-privy PNC (same codes 11428-11437, 6,500 each) and the 2023-24 PNC (RAM codes 11635-11644). Totals:
+
+| Coin (card code) | 2023-24 card | 2024-25 PNC | 2023-24 PNC | Coin production total |
+| :--- | ---: | ---: | ---: | ---: |
+| Bluey (11428) | 7,250 | 6,500 | 7,500 (11635) | 21,250 |
+| The Heelers (11429) | 7,250 | 6,500 | 6,500 (11636) | 20,250 |
+| Bingo (11430) | 7,250 | 6,500 | 6,500 (11637) | 20,250 |
+| Muffin & Socks (11431) | 7,250 | 6,500 | 6,500 (11638) | 20,250 |
+| Stripe, Trixie & Nana (11432) | 7,250 | 6,500 | 6,500 (11640) | 20,250 |
+| Uncle Rad & Frisky (11433) | 7,250 | 6,500 | 6,500 (11639) | 20,250 |
+| Bluey, Bingo & Friends (11434) | 7,250 | 6,500 | 6,500 (11641) | 20,250 |
+| Bluey & Friends (11435) | 7,252 | 6,500 | 6,500 (11642) | 20,252 |
+| Chilli & Bandit (11436) | 7,250 | 6,500 | 6,500 (11643) | 20,250 |
+| The Grannies (11437) | 7,250 | 6,500 | 6,500 (11644) | 20,250 |
+
+Source: Royal Australian Mint 2023-24 annual report appendix (card codes and 2023-24 PNC quantities) and RAM 2024-25 annual report appendix (envelope-privy PNC quantities). Mintage (coins struck) and production (annual issue quantity) are different fields.

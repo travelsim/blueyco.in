@@ -66,7 +66,14 @@ function load() {
       'coinMintageText', '_firstThatFits', 'coinPageTitle', 'coinPageDescription'].map(name => grabFunction(html, name)),
     'module.exports = { COINS, SERIES_LABELS, COIN_PRODUCT_IMAGES, coinAttributes, coinSlug, coinPageUrl, coinPageOrder, coinMintageText, coinPageTitle, coinPageDescription };',
   ].join('\n');
-  const sandbox = { module: { exports: {} } };
+  // coinAttributes() reads verified product tags from the catalogue. The
+  // browser loads the same map from bluey-coins.draft.json, so the server-side
+  // manifest must seed it too instead of leaving the identifier undefined.
+  const catalogue = JSON.parse(fs.readFileSync(path.join(ROOT, 'bluey-coins.draft.json'), 'utf8'));
+  const catalogueProductTags = new Map(catalogue.products
+    .filter(product => product.product_tags)
+    .map(product => [product.id, product.product_tags]));
+  const sandbox = { module: { exports: {} }, catalogueProductTags };
   vm.runInNewContext(code, sandbox, { filename: 'index.html#coin-pages' });
   return sandbox.module.exports;
 }
@@ -97,6 +104,10 @@ function build() {
       denomination: coin.denomination == null ? null : coin.denomination,
       mintage: js.coinMintageText(coin) || null,
       issueQuantity: coin.issueQuantity == null ? null : coin.issueQuantity,
+      ...(coin.productionTotal == null ? {} : {
+        productionTotal: coin.productionTotal,
+        productionTotalNote: coin.productionTotalNote || null,
+      }),
       mintPrice: coin.mintPrice == null ? null : coin.mintPrice,
       productCode: coin.productCode || null,
       attributes: [...new Set(js.coinAttributes(coin))],

@@ -1,7 +1,8 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "1.2.0",
   "created_at": "2026-12-01",
-  "status": "working catalogue; requires source verification before use for public counts",
+  "updated_at": "2026-12-02",
+  "status": "published catalogue; coin production totals published 2 Dec 2026 from RAM annual report appendices; per-coin attribute evidence remains provisional where marked",
   "purpose": "Coin identities and product relationships, separate from sales and price history.",
   "source_snapshot": {
     "repository": "https://github.com/travelsim/blueyco.in",
@@ -10,7 +11,8 @@
     "audit": "coin-tree-classification-audit.md",
     "annual_report_reconciliation": "repo/evidence/ram-2025-26-annual-report.md"
   },
-  "counting_policy": "Count distinct verified coin identities, not products or packaging. Matching folder and circulating coins with the same design and markings count once. Provisional identities may overlap; do not sum them into a definitive total. Product quantities are not automatically coin mintages and should not be summed across releases or reports.",
+  "counting_policy": "Coins are the unit. Products (card, PNC, sets, collections, tube sets) contain coins. Total coin production is the sum of annual production across every product that contains that coin, including the same coin sold in a card and in a PNC, and across financial years (2023-24 and 2024-25 are separate annual runs, not conflicts). Count each distinct coin identity once in a coin count; its production total is the sum. Matching folder and circulating coins with the same design and markings count once. Provisional identities may overlap; do not sum them into a definitive total. Production figures must come from the RAM annual report appendices or the product's own catalogue (2026 Impressions products: the Impressions 2026 catalogue). Mintage (struck) and production (annual issue quantity) are different fields; do not treat production as mintage.",
+  "product_attribute_rule": "Every product must carry its correct attributes (coloured, privy_mark, finish, metal, PNC/card/set type, UNC, PROOF, SILVER, STAMP, SET, PRIVY, PIN, TILL COIN, AUSPOST, RAM). Most attributes are derived from the coin(s) the product contains; product-only attributes (packaging, product type, AUSPOST or RAM issuer) come from the product's own listing. Check each product against its coin(s) before an attribute is accepted.",
   "releases": [
     {
       "id": "2024june",
@@ -164,10 +166,38 @@
       "identity_status": "catalogue-derived",
       "coin_mintage": null,
       "mintage_label": "Unlimited mintage",
+      "production_total": 21250,
+      "production_total_unit": "coins",
+      "production_total_basis": "Sum of annual coin production across every product containing this coin; the 2023-24 and 2024-25 runs are added.",
+      "production_total_note": "7,250 in the 2023–24 privy card (11428) + 6,500 in the 2024–25 envelope-privy PNC (11428) + 7,500 in the 2023–24 PNC (11635).",
+      "production_components": [
+        {
+          "product_id": "s1_card_bluey",
+          "reporting_year": "2023-24",
+          "ram_code": "11428",
+          "product_type": "privy mark card",
+          "quantity": 7250
+        },
+        {
+          "product_id": null,
+          "reporting_year": "2024-25",
+          "ram_code": "11428",
+          "product_type": "envelope-privy PNC",
+          "quantity": 6500
+        },
+        {
+          "product_id": "s1_pnc_bluey",
+          "reporting_year": "2023-24",
+          "ram_code": "11635",
+          "product_type": "PNC",
+          "quantity": 7500
+        }
+      ],
       "production_notes": null,
       "source_product_ids": [
         "s1_card_bluey",
-        "s1_pnc_set_ten"
+        "s1_pnc_set_ten",
+        "s1_pnc_bluey"
       ],
       "attributes": {
         "coloured": false,
@@ -323,10 +353,38 @@
       "identity_status": "catalogue-derived",
       "coin_mintage": null,
       "mintage_label": "Unlimited mintage",
+      "production_total": 20250,
+      "production_total_unit": "coins",
+      "production_total_basis": "Sum of annual coin production across every product containing this coin; the 2023-24 and 2024-25 runs are added.",
+      "production_total_note": "7,250 in the 2023–24 privy card (11430) + 6,500 in the 2024–25 envelope-privy PNC (11430) + 6,500 in the 2023–24 PNC (11637).",
+      "production_components": [
+        {
+          "product_id": "s1_card_bingo",
+          "reporting_year": "2023-24",
+          "ram_code": "11430",
+          "product_type": "privy mark card",
+          "quantity": 7250
+        },
+        {
+          "product_id": null,
+          "reporting_year": "2024-25",
+          "ram_code": "11430",
+          "product_type": "envelope-privy PNC",
+          "quantity": 6500
+        },
+        {
+          "product_id": "s1_pnc_bingo",
+          "reporting_year": "2023-24",
+          "ram_code": "11637",
+          "product_type": "PNC",
+          "quantity": 6500
+        }
+      ],
       "production_notes": null,
       "source_product_ids": [
         "s1_card_bingo",
-        "s1_pnc_set_ten"
+        "s1_pnc_set_ten",
+        "s1_pnc_bingo"
       ],
       "attributes": {
         "coloured": false,
@@ -363,10 +421,38 @@
       "identity_status": "catalogue-derived",
       "coin_mintage": null,
       "mintage_label": "Unlimited mintage",
+      "production_total": 20250,
+      "production_total_unit": "coins",
+      "production_total_basis": "Sum of annual coin production across every product containing this coin; the 2023-24 and 2024-25 runs are added.",
+      "production_total_note": "7,250 in the 2023–24 privy card (11429) + 6,500 in the 2024–25 envelope-privy PNC (11429) + 6,500 in the 2023–24 PNC (11636).",
+      "production_components": [
+        {
+          "product_id": "s1_card_heelers",
+          "reporting_year": "2023-24",
+          "ram_code": "11429",
+          "product_type": "privy mark card",
+          "quantity": 7250
+        },
+        {
+          "product_id": null,
+          "reporting_year": "2024-25",
+          "ram_code": "11429",
+          "product_type": "envelope-privy PNC",
+          "quantity": 6500
+        },
+        {
+          "product_id": "s1_pnc_family",
+          "reporting_year": "2023-24",
+          "ram_code": "11636",
+          "product_type": "PNC",
+          "quantity": 6500
+        }
+      ],
       "production_notes": null,
       "source_product_ids": [
         "s1_card_heelers",
-        "s1_pnc_set_ten"
+        "s1_pnc_set_ten",
+        "s1_pnc_family"
       ],
       "attributes": {
         "coloured": false,
@@ -403,10 +489,38 @@
       "identity_status": "catalogue-derived",
       "coin_mintage": null,
       "mintage_label": "Unlimited mintage",
+      "production_total": 20250,
+      "production_total_unit": "coins",
+      "production_total_basis": "Sum of annual coin production across every product containing this coin; the 2023-24 and 2024-25 runs are added.",
+      "production_total_note": "7,250 in the 2023–24 privy card (11437) + 6,500 in the 2024–25 envelope-privy PNC (11437) + 6,500 in the 2023–24 PNC (11644).",
+      "production_components": [
+        {
+          "product_id": "s1_card_grannies",
+          "reporting_year": "2023-24",
+          "ram_code": "11437",
+          "product_type": "privy mark card",
+          "quantity": 7250
+        },
+        {
+          "product_id": null,
+          "reporting_year": "2024-25",
+          "ram_code": "11437",
+          "product_type": "envelope-privy PNC",
+          "quantity": 6500
+        },
+        {
+          "product_id": "s1_pnc_grannies",
+          "reporting_year": "2023-24",
+          "ram_code": "11644",
+          "product_type": "PNC",
+          "quantity": 6500
+        }
+      ],
       "production_notes": null,
       "source_product_ids": [
         "s1_card_grannies",
-        "s1_pnc_set_ten"
+        "s1_pnc_set_ten",
+        "s1_pnc_grannies"
       ],
       "attributes": {
         "coloured": false,
@@ -443,10 +557,38 @@
       "identity_status": "catalogue-derived",
       "coin_mintage": null,
       "mintage_label": "Unlimited mintage",
+      "production_total": 20250,
+      "production_total_unit": "coins",
+      "production_total_basis": "Sum of annual coin production across every product containing this coin; the 2023-24 and 2024-25 runs are added.",
+      "production_total_note": "7,250 in the 2023–24 privy card (11431) + 6,500 in the 2024–25 envelope-privy PNC (11431) + 6,500 in the 2023–24 PNC (11638).",
+      "production_components": [
+        {
+          "product_id": "s1_card_muffinsocks",
+          "reporting_year": "2023-24",
+          "ram_code": "11431",
+          "product_type": "privy mark card",
+          "quantity": 7250
+        },
+        {
+          "product_id": null,
+          "reporting_year": "2024-25",
+          "ram_code": "11431",
+          "product_type": "envelope-privy PNC",
+          "quantity": 6500
+        },
+        {
+          "product_id": "s1_pnc_muffinsocks",
+          "reporting_year": "2023-24",
+          "ram_code": "11638",
+          "product_type": "PNC",
+          "quantity": 6500
+        }
+      ],
       "production_notes": null,
       "source_product_ids": [
         "s1_card_muffinsocks",
-        "s1_pnc_set_ten"
+        "s1_pnc_set_ten",
+        "s1_pnc_muffinsocks"
       ],
       "attributes": {
         "coloured": false,
@@ -483,10 +625,38 @@
       "identity_status": "catalogue-derived",
       "coin_mintage": null,
       "mintage_label": "Unlimited mintage",
+      "production_total": 20250,
+      "production_total_unit": "coins",
+      "production_total_basis": "Sum of annual coin production across every product containing this coin; the 2023-24 and 2024-25 runs are added.",
+      "production_total_note": "7,250 in the 2023–24 privy card (11432) + 6,500 in the 2024–25 envelope-privy PNC (11432) + 6,500 in the 2023–24 PNC (11640).",
+      "production_components": [
+        {
+          "product_id": "s1_card_stripes",
+          "reporting_year": "2023-24",
+          "ram_code": "11432",
+          "product_type": "privy mark card",
+          "quantity": 7250
+        },
+        {
+          "product_id": null,
+          "reporting_year": "2024-25",
+          "ram_code": "11432",
+          "product_type": "envelope-privy PNC",
+          "quantity": 6500
+        },
+        {
+          "product_id": "s1_pnc_stripes",
+          "reporting_year": "2023-24",
+          "ram_code": "11640",
+          "product_type": "PNC",
+          "quantity": 6500
+        }
+      ],
       "production_notes": null,
       "source_product_ids": [
         "s1_card_stripes",
-        "s1_pnc_set_ten"
+        "s1_pnc_set_ten",
+        "s1_pnc_stripes"
       ],
       "attributes": {
         "coloured": false,
@@ -523,10 +693,38 @@
       "identity_status": "catalogue-derived",
       "coin_mintage": null,
       "mintage_label": "Unlimited mintage",
+      "production_total": 20250,
+      "production_total_unit": "coins",
+      "production_total_basis": "Sum of annual coin production across every product containing this coin; the 2023-24 and 2024-25 runs are added.",
+      "production_total_note": "7,250 in the 2023–24 privy card (11433) + 6,500 in the 2024–25 envelope-privy PNC (11433) + 6,500 in the 2023–24 PNC (11639).",
+      "production_components": [
+        {
+          "product_id": "s1_card_radfrisky",
+          "reporting_year": "2023-24",
+          "ram_code": "11433",
+          "product_type": "privy mark card",
+          "quantity": 7250
+        },
+        {
+          "product_id": null,
+          "reporting_year": "2024-25",
+          "ram_code": "11433",
+          "product_type": "envelope-privy PNC",
+          "quantity": 6500
+        },
+        {
+          "product_id": "s1_pnc_radfrisky",
+          "reporting_year": "2023-24",
+          "ram_code": "11639",
+          "product_type": "PNC",
+          "quantity": 6500
+        }
+      ],
       "production_notes": null,
       "source_product_ids": [
         "s1_card_radfrisky",
-        "s1_pnc_set_ten"
+        "s1_pnc_set_ten",
+        "s1_pnc_radfrisky"
       ],
       "attributes": {
         "coloured": false,
@@ -563,10 +761,38 @@
       "identity_status": "catalogue-derived",
       "coin_mintage": null,
       "mintage_label": "Unlimited mintage",
+      "production_total": 20252,
+      "production_total_unit": "coins",
+      "production_total_basis": "Sum of annual coin production across every product containing this coin; the 2023-24 and 2024-25 runs are added.",
+      "production_total_note": "7,252 in the 2023–24 privy card (11435) + 6,500 in the 2024–25 envelope-privy PNC (11435) + 6,500 in the 2023–24 PNC (11642).",
+      "production_components": [
+        {
+          "product_id": "s1_card_blueyfriends",
+          "reporting_year": "2023-24",
+          "ram_code": "11435",
+          "product_type": "privy mark card",
+          "quantity": 7252
+        },
+        {
+          "product_id": null,
+          "reporting_year": "2024-25",
+          "ram_code": "11435",
+          "product_type": "envelope-privy PNC",
+          "quantity": 6500
+        },
+        {
+          "product_id": "s1_pnc_blueyfriends",
+          "reporting_year": "2023-24",
+          "ram_code": "11642",
+          "product_type": "PNC",
+          "quantity": 6500
+        }
+      ],
       "production_notes": null,
       "source_product_ids": [
         "s1_card_blueyfriends",
-        "s1_pnc_set_ten"
+        "s1_pnc_set_ten",
+        "s1_pnc_blueyfriends"
       ],
       "attributes": {
         "coloured": false,
@@ -603,10 +829,38 @@
       "identity_status": "catalogue-derived",
       "coin_mintage": null,
       "mintage_label": "Unlimited mintage",
+      "production_total": 20250,
+      "production_total_unit": "coins",
+      "production_total_basis": "Sum of annual coin production across every product containing this coin; the 2023-24 and 2024-25 runs are added.",
+      "production_total_note": "7,250 in the 2023–24 privy card (11434) + 6,500 in the 2024–25 envelope-privy PNC (11434) + 6,500 in the 2023–24 PNC (11641).",
+      "production_components": [
+        {
+          "product_id": "s1_card_blueybingofriends",
+          "reporting_year": "2023-24",
+          "ram_code": "11434",
+          "product_type": "privy mark card",
+          "quantity": 7250
+        },
+        {
+          "product_id": null,
+          "reporting_year": "2024-25",
+          "ram_code": "11434",
+          "product_type": "envelope-privy PNC",
+          "quantity": 6500
+        },
+        {
+          "product_id": "s1_pnc_blueybingofriends",
+          "reporting_year": "2023-24",
+          "ram_code": "11641",
+          "product_type": "PNC",
+          "quantity": 6500
+        }
+      ],
       "production_notes": null,
       "source_product_ids": [
         "s1_card_blueybingofriends",
-        "s1_pnc_set_ten"
+        "s1_pnc_set_ten",
+        "s1_pnc_blueybingofriends"
       ],
       "attributes": {
         "coloured": false,
@@ -643,10 +897,38 @@
       "identity_status": "catalogue-derived",
       "coin_mintage": null,
       "mintage_label": "Unlimited mintage",
+      "production_total": 20250,
+      "production_total_unit": "coins",
+      "production_total_basis": "Sum of annual coin production across every product containing this coin; the 2023-24 and 2024-25 runs are added.",
+      "production_total_note": "7,250 in the 2023–24 privy card (11436) + 6,500 in the 2024–25 envelope-privy PNC (11436) + 6,500 in the 2023–24 PNC (11643).",
+      "production_components": [
+        {
+          "product_id": "s1_card_mumdad",
+          "reporting_year": "2023-24",
+          "ram_code": "11436",
+          "product_type": "privy mark card",
+          "quantity": 7250
+        },
+        {
+          "product_id": null,
+          "reporting_year": "2024-25",
+          "ram_code": "11436",
+          "product_type": "envelope-privy PNC",
+          "quantity": 6500
+        },
+        {
+          "product_id": "s1_pnc_mumdad",
+          "reporting_year": "2023-24",
+          "ram_code": "11643",
+          "product_type": "PNC",
+          "quantity": 6500
+        }
+      ],
       "production_notes": null,
       "source_product_ids": [
         "s1_card_mumdad",
-        "s1_pnc_set_ten"
+        "s1_pnc_set_ten",
+        "s1_pnc_mumdad"
       ],
       "attributes": {
         "coloured": false,
@@ -691,7 +973,7 @@
         "coloured": true,
         "privy_mark": null,
         "finish": "uncirculated",
-        "metal": null,
+        "metal": "aluminium bronze",
         "circulating": null
       },
       "attribute_evidence": {
@@ -1129,7 +1411,7 @@
         "coloured": true,
         "privy_mark": null,
         "finish": "uncirculated",
-        "metal": null,
+        "metal": "aluminium bronze",
         "circulating": null
       },
       "attribute_evidence": {
@@ -2741,8 +3023,8 @@
       "denomination": 1,
       "mintage": null,
       "mintageLabel": "Unlimited mintage",
-      "issueQuantity": 7250,
-      "productCode": "11434",
+      "issueQuantity": 7252,
+      "productCode": "11435",
       "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
       "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
       "coin_relationships": [
@@ -2768,8 +3050,8 @@
       "denomination": 1,
       "mintage": null,
       "mintageLabel": "Unlimited mintage",
-      "issueQuantity": 7252,
-      "productCode": "11435",
+      "issueQuantity": 7250,
+      "productCode": "11434",
       "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
       "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
       "coin_relationships": [
