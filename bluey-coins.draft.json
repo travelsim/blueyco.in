@@ -3969,25 +3969,13 @@
       "sourceLabel": "Australia Post Limited Editions & Collectables 2026, p.5",
       "coin_relationships": [
         {
-          "variant_id": "s3_till_bluey",
-          "relationship": "contains",
-          "certainty": "catalogue describes coin; equivalence to variant provisional",
-          "source_label": "Australia Post Impressions 2026 catalogue, pages 4?5 (user-supplied PDF)"
-        },
-        {
-          "variant_id": "s3_till_bingo",
-          "relationship": "contains",
-          "certainty": "catalogue describes coin; equivalence to variant provisional",
-          "source_label": "Australia Post Impressions 2026 catalogue, pages 4?5 (user-supplied PDF)"
-        },
-        {
           "variant_id": "s3_sleepytime_insert",
           "relationship": "contains",
           "certainty": "catalogue describes coin; equivalence to variant provisional",
           "source_label": "Australia Post Impressions 2026 catalogue, pages 4?5 (user-supplied PDF)"
         }
       ],
-      "relationship_status": "Catalogue identifies coloured Bluey, Bingo and Sleepytime $2 coins; variant equivalence provisional",
+      "relationship_status": "Catalogue identifies coloured Bluey, Bingo and Sleepytime $2 coins; Bluey and Bingo till-coin associations removed following collector correction; exact variants require review",
       "existing_product_flags": {
         "coloured": {
           "value": true,
