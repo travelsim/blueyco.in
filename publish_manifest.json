@@ -1,6 +1,6 @@
 {
-  "batch_id": "ledger-publish-20261201-000338",
-  "generated_at": "2026-12-01T00:03:38",
+  "batch_id": "ledger-publish-20261202-025118",
+  "generated_at": "2026-12-02T02:51:18",
   "total_input": 1194,
   "rows": [
     {
@@ -8411,15 +8411,6 @@
       "reason": "excluded-evidence"
     },
     {
-      "listing_id": "batch6-9c218ea3600590bab8bdc38d",
-      "product_id": "s3_till_bluey",
-      "review_decision": "also-in-value",
-      "price": 5.43,
-      "date": "29 Nov 2026",
-      "disposition": "published",
-      "reason": "reviewer also-in-value"
-    },
-    {
       "listing_id": "batch6-09dc84a184b0a927b3f9be8b",
       "product_id": "s3_till_bingo",
       "review_decision": "also-in-value",
@@ -8859,6 +8850,15 @@
       "review_decision": "also-in-value",
       "price": 159.69,
       "date": "06 Oct 2026",
+      "disposition": "published",
+      "reason": "reviewer also-in-value"
+    },
+    {
+      "listing_id": "batch6-9c218ea3600590bab8bdc38d",
+      "product_id": "s3_till_bingo",
+      "review_decision": "also-in-value",
+      "price": 5.43,
+      "date": "29 Nov 2026",
       "disposition": "published",
       "reason": "reviewer also-in-value"
     },
