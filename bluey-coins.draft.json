@@ -129,12 +129,14 @@
       "display_name": "2024 Bluey $1 Dollarbuck Till Coin",
       "denomination_aud": 1,
       "year": 2024,
-      "identity_status": "catalogue-derived",
+      "identity_status": "matched folder and till coin by official 2024 Australia Post FAQ",
       "coin_mintage": null,
       "mintage_label": "Unlimited mintage (circulating)",
       "production_notes": null,
       "source_product_ids": [
-        "s1_bluey"
+        "s1_bluey",
+        "s1_10_coin_folder_set",
+        "s1_10_coin_folder_opened"
       ],
       "attributes": {
         "coloured": false,
@@ -149,7 +151,8 @@
           "product_id": "s1_bluey",
           "source_url": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
-      }
+      },
+      "identity_source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/bluey-collectable-coins-faqs.pdf"
     },
     {
       "id": "s1_card_bluey",
@@ -163,7 +166,8 @@
       "mintage_label": "Unlimited mintage",
       "production_notes": null,
       "source_product_ids": [
-        "s1_card_bluey"
+        "s1_card_bluey",
+        "s1_pnc_set_ten"
       ],
       "attributes": {
         "coloured": false,
@@ -284,12 +288,14 @@
       "display_name": "2024 Bluey Bingo $1 Dollarbuck Till Coin",
       "denomination_aud": 1,
       "year": 2024,
-      "identity_status": "catalogue-derived",
+      "identity_status": "matched folder and till coin by official 2024 Australia Post FAQ",
       "coin_mintage": null,
       "mintage_label": "Unlimited mintage (circulating)",
       "production_notes": null,
       "source_product_ids": [
-        "s1_bingo"
+        "s1_bingo",
+        "s1_10_coin_folder_set",
+        "s1_10_coin_folder_opened"
       ],
       "attributes": {
         "coloured": false,
@@ -304,7 +310,8 @@
           "product_id": "s1_bingo",
           "source_url": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
-      }
+      },
+      "identity_source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/bluey-collectable-coins-faqs.pdf"
     },
     {
       "id": "s1_card_bingo",
@@ -318,7 +325,8 @@
       "mintage_label": "Unlimited mintage",
       "production_notes": null,
       "source_product_ids": [
-        "s1_card_bingo"
+        "s1_card_bingo",
+        "s1_pnc_set_ten"
       ],
       "attributes": {
         "coloured": false,
@@ -357,7 +365,8 @@
       "mintage_label": "Unlimited mintage",
       "production_notes": null,
       "source_product_ids": [
-        "s1_card_heelers"
+        "s1_card_heelers",
+        "s1_pnc_set_ten"
       ],
       "attributes": {
         "coloured": false,
@@ -396,7 +405,8 @@
       "mintage_label": "Unlimited mintage",
       "production_notes": null,
       "source_product_ids": [
-        "s1_card_grannies"
+        "s1_card_grannies",
+        "s1_pnc_set_ten"
       ],
       "attributes": {
         "coloured": false,
@@ -435,7 +445,8 @@
       "mintage_label": "Unlimited mintage",
       "production_notes": null,
       "source_product_ids": [
-        "s1_card_muffinsocks"
+        "s1_card_muffinsocks",
+        "s1_pnc_set_ten"
       ],
       "attributes": {
         "coloured": false,
@@ -474,7 +485,8 @@
       "mintage_label": "Unlimited mintage",
       "production_notes": null,
       "source_product_ids": [
-        "s1_card_stripes"
+        "s1_card_stripes",
+        "s1_pnc_set_ten"
       ],
       "attributes": {
         "coloured": false,
@@ -513,7 +525,8 @@
       "mintage_label": "Unlimited mintage",
       "production_notes": null,
       "source_product_ids": [
-        "s1_card_radfrisky"
+        "s1_card_radfrisky",
+        "s1_pnc_set_ten"
       ],
       "attributes": {
         "coloured": false,
@@ -552,7 +565,8 @@
       "mintage_label": "Unlimited mintage",
       "production_notes": null,
       "source_product_ids": [
-        "s1_card_blueyfriends"
+        "s1_card_blueyfriends",
+        "s1_pnc_set_ten"
       ],
       "attributes": {
         "coloured": false,
@@ -591,7 +605,8 @@
       "mintage_label": "Unlimited mintage",
       "production_notes": null,
       "source_product_ids": [
-        "s1_card_blueybingofriends"
+        "s1_card_blueybingofriends",
+        "s1_pnc_set_ten"
       ],
       "attributes": {
         "coloured": false,
@@ -630,7 +645,8 @@
       "mintage_label": "Unlimited mintage",
       "production_notes": null,
       "source_product_ids": [
-        "s1_card_mumdad"
+        "s1_card_mumdad",
+        "s1_pnc_set_ten"
       ],
       "attributes": {
         "coloured": false,
@@ -1169,52 +1185,6 @@
       }
     },
     {
-      "id": "2024-september-folder-bluey",
-      "release": "2024sep",
-      "design": "Bluey $1",
-      "display_name": "2024 Bluey $1 unmarked uncirculated folder coin",
-      "denomination_aud": 1,
-      "year": 2024,
-      "identity_status": "provisional: compare against other unmarked and circulating coins",
-      "coin_mintage": null,
-      "mintage_label": null,
-      "source_product_ids": [
-        "s1_10_coin_folder_set",
-        "s1_10_coin_folder_opened"
-      ],
-      "attributes": {
-        "coloured": null,
-        "privy_mark": null,
-        "finish": null,
-        "metal": null,
-        "circulating": null
-      },
-      "attribute_evidence": {}
-    },
-    {
-      "id": "2024-september-folder-bingo",
-      "release": "2024sep",
-      "design": "Bingo $1",
-      "display_name": "2024 Bingo $1 unmarked uncirculated folder coin",
-      "denomination_aud": 1,
-      "year": 2024,
-      "identity_status": "provisional: compare against other unmarked and circulating coins",
-      "coin_mintage": null,
-      "mintage_label": null,
-      "source_product_ids": [
-        "s1_10_coin_folder_set",
-        "s1_10_coin_folder_opened"
-      ],
-      "attributes": {
-        "coloured": null,
-        "privy_mark": null,
-        "finish": null,
-        "metal": null,
-        "circulating": null
-      },
-      "attribute_evidence": {}
-    },
-    {
       "id": "2024-september-folder-heelers",
       "release": "2024sep",
       "design": "The Heelers $1",
@@ -1668,14 +1638,16 @@
       "collectionNote": "State 1 of 3 (Sealed Mystery): Unopened tube and folder. Contains 10 uncirculated coins in a sealed tube, with an unopened 1-in-10 mystery chance of discovering the rare coloured variant.",
       "coin_relationships": [
         {
-          "variant_id": "2024-september-folder-bluey",
+          "variant_id": "s1_bluey",
           "relationship": "contains",
-          "certainty": "provisional"
+          "certainty": "matched by design and distribution; Australia Post 2024 FAQ",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/bluey-collectable-coins-faqs.pdf"
         },
         {
-          "variant_id": "2024-september-folder-bingo",
+          "variant_id": "s1_bingo",
           "relationship": "contains",
-          "certainty": "provisional"
+          "certainty": "matched by design and distribution; Australia Post 2024 FAQ",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/bluey-collectable-coins-faqs.pdf"
         },
         {
           "variant_id": "2024-september-folder-heelers",
@@ -1737,14 +1709,16 @@
       "collectionNote": "State 2 of 3 (Opened Base Set): The same RAM product 11448 with the tube opened and 10 standard uncirculated coins loose from the folder (without the 1-in-10 lucky coin). Greatest volume produced; most accessible entry.",
       "coin_relationships": [
         {
-          "variant_id": "2024-september-folder-bluey",
+          "variant_id": "s1_bluey",
           "relationship": "contains",
-          "certainty": "provisional"
+          "certainty": "matched by design and distribution; Australia Post 2024 FAQ",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/bluey-collectable-coins-faqs.pdf"
         },
         {
-          "variant_id": "2024-september-folder-bingo",
+          "variant_id": "s1_bingo",
           "relationship": "contains",
-          "certainty": "provisional"
+          "certainty": "matched by design and distribution; Australia Post 2024 FAQ",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/bluey-collectable-coins-faqs.pdf"
         },
         {
           "variant_id": "2024-september-folder-heelers",
@@ -1957,9 +1931,10 @@
       "collectionNote": "Each 2-Coin and Minisheet Collection includes the design’s 2024 $1 uncirculated coin and $1 privy mark uncirculated coin (original September releases, unlimited mintage), a metallic gold MyStamps minisheet and a metallic gold MyStamp affixed to the cover (190 × 110 mm), as listed in Impressions 2024.",
       "coin_relationships": [
         {
-          "variant_id": "2024-september-folder-bluey",
+          "variant_id": "s1_bluey",
           "relationship": "contains",
-          "certainty": "catalogue-derived; identity match provisional"
+          "certainty": "matched by design and distribution; Australia Post 2024 FAQ",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/bluey-collectable-coins-faqs.pdf"
         },
         {
           "variant_id": "s1_card_bluey",
@@ -2085,9 +2060,10 @@
       "collectionNote": "Each 2-Coin and Minisheet Collection includes the design’s 2024 $1 uncirculated coin and $1 privy mark uncirculated coin (original September releases, unlimited mintage), a metallic gold MyStamps minisheet and a metallic gold MyStamp affixed to the cover (190 × 110 mm), as listed in Impressions 2024.",
       "coin_relationships": [
         {
-          "variant_id": "2024-september-folder-bingo",
+          "variant_id": "s1_bingo",
           "relationship": "contains",
-          "certainty": "catalogue-derived; identity match provisional"
+          "certainty": "matched by design and distribution; Australia Post 2024 FAQ",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/bluey-collectable-coins-faqs.pdf"
         },
         {
           "variant_id": "s1_card_bingo",
@@ -2687,8 +2663,8 @@
       "coin_relationships": [
         {
           "variant_id": "s1_card_bluey",
-          "relationship": "possibly contains",
-          "certainty": "unverified: Mint lists both unmarked and envelope-privy PNCs; check specific product",
+          "relationship": "contains",
+          "certainty": "matched: user confirmation and RAM envelope-privy product code",
           "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
       ],
@@ -2715,8 +2691,8 @@
       "coin_relationships": [
         {
           "variant_id": "s1_card_heelers",
-          "relationship": "possibly contains",
-          "certainty": "unverified: Mint lists both unmarked and envelope-privy PNCs; check specific product",
+          "relationship": "contains",
+          "certainty": "matched: user confirmation and RAM envelope-privy product code",
           "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
       ],
@@ -2743,8 +2719,8 @@
       "coin_relationships": [
         {
           "variant_id": "s1_card_bingo",
-          "relationship": "possibly contains",
-          "certainty": "unverified: Mint lists both unmarked and envelope-privy PNCs; check specific product",
+          "relationship": "contains",
+          "certainty": "matched: user confirmation and RAM envelope-privy product code",
           "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
       ],
@@ -2771,8 +2747,8 @@
       "coin_relationships": [
         {
           "variant_id": "s1_card_muffinsocks",
-          "relationship": "possibly contains",
-          "certainty": "unverified: Mint lists both unmarked and envelope-privy PNCs; check specific product",
+          "relationship": "contains",
+          "certainty": "matched: user confirmation and RAM envelope-privy product code",
           "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
       ],
@@ -2799,8 +2775,8 @@
       "coin_relationships": [
         {
           "variant_id": "s1_card_radfrisky",
-          "relationship": "possibly contains",
-          "certainty": "unverified: Mint lists both unmarked and envelope-privy PNCs; check specific product",
+          "relationship": "contains",
+          "certainty": "matched: user confirmation and RAM envelope-privy product code",
           "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
       ],
@@ -2827,8 +2803,8 @@
       "coin_relationships": [
         {
           "variant_id": "s1_card_stripes",
-          "relationship": "possibly contains",
-          "certainty": "unverified: Mint lists both unmarked and envelope-privy PNCs; check specific product",
+          "relationship": "contains",
+          "certainty": "matched: user confirmation and RAM envelope-privy product code",
           "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
       ],
@@ -2855,8 +2831,8 @@
       "coin_relationships": [
         {
           "variant_id": "s1_card_blueybingofriends",
-          "relationship": "possibly contains",
-          "certainty": "unverified: Mint lists both unmarked and envelope-privy PNCs; check specific product",
+          "relationship": "contains",
+          "certainty": "matched: user confirmation and RAM envelope-privy product code",
           "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
       ],
@@ -2883,8 +2859,8 @@
       "coin_relationships": [
         {
           "variant_id": "s1_card_blueyfriends",
-          "relationship": "possibly contains",
-          "certainty": "unverified: Mint lists both unmarked and envelope-privy PNCs; check specific product",
+          "relationship": "contains",
+          "certainty": "matched: user confirmation and RAM envelope-privy product code",
           "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
       ],
@@ -2911,8 +2887,8 @@
       "coin_relationships": [
         {
           "variant_id": "s1_card_mumdad",
-          "relationship": "possibly contains",
-          "certainty": "unverified: Mint lists both unmarked and envelope-privy PNCs; check specific product",
+          "relationship": "contains",
+          "certainty": "matched: user confirmation and RAM envelope-privy product code",
           "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
       ],
@@ -2939,8 +2915,8 @@
       "coin_relationships": [
         {
           "variant_id": "s1_card_grannies",
-          "relationship": "possibly contains",
-          "certainty": "unverified: Mint lists both unmarked and envelope-privy PNCs; check specific product",
+          "relationship": "contains",
+          "certainty": "matched: user confirmation and RAM envelope-privy product code",
           "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
       ],
@@ -2964,8 +2940,69 @@
       "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2024/stamp-bulletin-391/stamp-bulletin-391.pdf",
       "sourceLabel": "Australia Post Stamp Bulletin 391 ↗",
       "collectionNote": "Exclusive collection of all ten Bluey PNCs, limited to 1,000 sets, as listed in Australia Post Stamp Bulletin 391.",
-      "coin_relationships": [],
-      "relationship_status": "not yet classified",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_card_bluey",
+          "relationship": "contains",
+          "certainty": "ten-cover set of the ten envelope-privy PNCs",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2024/stamp-bulletin-391/stamp-bulletin-391.pdf"
+        },
+        {
+          "variant_id": "s1_card_heelers",
+          "relationship": "contains",
+          "certainty": "ten-cover set of the ten envelope-privy PNCs",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2024/stamp-bulletin-391/stamp-bulletin-391.pdf"
+        },
+        {
+          "variant_id": "s1_card_bingo",
+          "relationship": "contains",
+          "certainty": "ten-cover set of the ten envelope-privy PNCs",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2024/stamp-bulletin-391/stamp-bulletin-391.pdf"
+        },
+        {
+          "variant_id": "s1_card_muffinsocks",
+          "relationship": "contains",
+          "certainty": "ten-cover set of the ten envelope-privy PNCs",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2024/stamp-bulletin-391/stamp-bulletin-391.pdf"
+        },
+        {
+          "variant_id": "s1_card_radfrisky",
+          "relationship": "contains",
+          "certainty": "ten-cover set of the ten envelope-privy PNCs",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2024/stamp-bulletin-391/stamp-bulletin-391.pdf"
+        },
+        {
+          "variant_id": "s1_card_stripes",
+          "relationship": "contains",
+          "certainty": "ten-cover set of the ten envelope-privy PNCs",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2024/stamp-bulletin-391/stamp-bulletin-391.pdf"
+        },
+        {
+          "variant_id": "s1_card_blueybingofriends",
+          "relationship": "contains",
+          "certainty": "ten-cover set of the ten envelope-privy PNCs",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2024/stamp-bulletin-391/stamp-bulletin-391.pdf"
+        },
+        {
+          "variant_id": "s1_card_blueyfriends",
+          "relationship": "contains",
+          "certainty": "ten-cover set of the ten envelope-privy PNCs",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2024/stamp-bulletin-391/stamp-bulletin-391.pdf"
+        },
+        {
+          "variant_id": "s1_card_mumdad",
+          "relationship": "contains",
+          "certainty": "ten-cover set of the ten envelope-privy PNCs",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2024/stamp-bulletin-391/stamp-bulletin-391.pdf"
+        },
+        {
+          "variant_id": "s1_card_grannies",
+          "relationship": "contains",
+          "certainty": "ten-cover set of the ten envelope-privy PNCs",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2024/stamp-bulletin-391/stamp-bulletin-391.pdf"
+        }
+      ],
+      "relationship_status": "matched: ten existing PNC coins",
       "existing_product_flags": {
         "coloured": {
           "value": false,

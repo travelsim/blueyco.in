@@ -5681,6 +5681,7 @@ function initCoinPage() {
 // to the obverse. Packaging products stay in the price grid, not in the tree.
 // ────────────────────────────────────────────────
 function coinTreeVariantLabel(coin) {
+  if (coin.treeFolderCoin) return 'Folder coin';
   const hay = (coin.id + ' ' + (coin.name || '')).toLowerCase();
   if (/chase|insert_variant|sleepytime_insert/.test(hay)) return 'Chase · 1 in 10';
   if (/proof_silver|_silv|\bsilver\b/.test(hay)) return 'Silver proof';
@@ -5692,6 +5693,7 @@ function coinTreeVariantLabel(coin) {
 }
 
 function coinTreeMintageText(coin) {
+  if (coin.treeFolderCoin) return 'Sold in folder';
   const label = String(coin.mintageLabel || '');
   if (/circulating/i.test(label)) {
     return 'Unlimited mintage';
@@ -5711,6 +5713,7 @@ function coinTreeMintageText(coin) {
 }
 
 function coinFaceSrc(coin) {
+  if (coin.treeFolderCoin) return coin.treeFolderCoin === '2026' ? '/coin-images/2026-folder-and-tube.png' : '/coin-images/2024-folder-set.jpg';
   return 'coin-images/coin-faces/' + coin.id + '.png';
 }
 
@@ -5729,6 +5732,14 @@ function _coinImage(src, alt) {
 }
 
 function _coinDisc(coin, extraClass) {
+  if (coin.treeFolderCoin) {
+    const link = el('a', 'coin-disc' + (extraClass ? ' ' + extraClass : ''));
+    link.href = coinPageUrl(coin.treeProduct);
+    link.setAttribute('aria-label', 'View folder containing ' + coin.name);
+    link.append(_coinImage(coinFaceSrc(coin), 'Folder containing ' + coin.name));
+    link.firstChild.style.cssText = 'width:100%;height:100%;object-fit:contain';
+    return link;
+  }
   const btn = el('button', 'coin-disc' + (extraClass ? ' ' + extraClass : ''));
   btn.type = 'button';
   const obverse = coinObverseSrc(coin);
@@ -5784,7 +5795,7 @@ function _coinFamily(family, byId) {
       const chip = el('div', 'variant-chip');
       chip.append(_coinDisc(coin, 'variant-disc'));
       const label = el('a', 'variant-label', coinTreeVariantLabel(coin));
-      label.href = coinPageUrl(coin);
+      label.href = coinPageUrl(coin.treeProduct || coin);
       chip.append(label);
       chip.append(el('span', 'variant-mintage', coinTreeMintageText(coin)));
       rail.append(chip);
@@ -5794,13 +5805,29 @@ function _coinFamily(family, byId) {
   return wrap;
 }
 
+let coinTreeCatalogue = null;
+let coinTreeCatalogueFailed = false;
 function renderCoinTree() {
   const host = document.getElementById('coin-tree-body');
   if (!host || coinPageId) return;
   while (host.firstChild) host.removeChild(host.firstChild);
+  if (!coinTreeCatalogue) {
+    host.append(el('p', null, coinTreeCatalogueFailed ? 'Coin details are temporarily unavailable. Please refresh the page.' : 'Loading coin details…'));
+    return;
+  }
   const byId = new Map(COINS.map(coin => [coin.id, coin]));
+  const validIds = new Set(coinTreeCatalogue.variants.map(coin => coin.id));
   COIN_TREE_GROUPS.forEach(group => {
-    const families = COIN_TREE_FAMILIES.filter(family => family.group === group.key);
+    const families = COIN_TREE_FAMILIES.filter(family => family.group === group.key).map(family => {
+      const ids = family.coins.filter(id => validIds.has(id));
+      coinTreeCatalogue.variants.filter(coin => coin.release === group.key && coin.design === family.title && !byId.has(coin.id)).forEach(coin => {
+        const product = coin.source_product_ids.map(id => byId.get(id)).find(Boolean);
+        if (!product) return;
+        byId.set(coin.id, {id: coin.id, name: coin.display_name, treeFolderCoin: group.key === '2026' ? '2026' : '2024', treeProduct: product});
+        ids.push(coin.id);
+      });
+      return {...family, coins: ids};
+    });
     if (!families.length) return;
     const release = el('article', 'tree-release');
     const head = el('div', 'tree-release-head');
@@ -5811,7 +5838,7 @@ function renderCoinTree() {
       el('h3', 'tree-release-title', group.title),
       el('span', 'tree-release-count',
         familyCount + (familyCount === 1 ? ' design' : ' designs') + ' · ' +
-        coinCount + (coinCount === 1 ? ' coin' : ' coins') + ' · ' + group.note)
+        coinCount + (coinCount === 1 ? ' coin' : ' coins') + ' · catalogue under review · ' + group.note)
     );
     release.append(head);
     if (group.desc) release.append(el('p', 'tree-release-desc', group.desc));
@@ -5831,7 +5858,15 @@ function renderCoinTree() {
 // ────────────────────────────────────────────────
 buildAttrFilters();                        // attribute pills before first paint
 initCoinPage();                            // /coin/<slug>: single product page
-renderCoinTree();                          // the coin tree, filled with values once prices load
+renderCoinTree();
+fetch('/bluey-coins.draft.json').then(response => {
+  if (!response.ok) throw new Error('Coin catalogue unavailable');
+  return response.json();
+}).then(data => {
+  if (!Array.isArray(data.variants)) throw new Error('Invalid coin catalogue');
+  coinTreeCatalogue = data;
+  renderCoinTree();
+}).catch(() => { coinTreeCatalogueFailed = true; renderCoinTree(); });
 renderGrid();                              // show skeleton immediately
 loadPrices();                              // populate from backend cache
 setInterval(loadPrices, 5 * 60 * 1000);   // re-poll every 5 min
