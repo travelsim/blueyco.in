@@ -95,11 +95,22 @@ class TestSupplyCardText(unittest.TestCase):
     def test_production_figure_stands_in_as_single_mintage_block(self):
         # Products without a RAM mintage show the production figure under
         # Mintage with its unit, and no separate Produced block.
-        self.assertEqual(self.cards['s1_card_bluey'], ['Issued', '7,250', 'units'])
+        self.assertEqual(self.cards['s1_card_bluey'][:3], ['Issued', '7,250', 'units'])
         self.assertEqual(self.cards['s1_bluey'], ['Issued', '1,250,000', 'units'])
         # The 2026 folder's 15,000 is a part-year figure (to 30 June 2026), so it is not an issue quantity.
         self.assertEqual(self.cards['s3_folder'][:2], ['Produced', 'Not published'])
         self.assertIn('15,000 sets made by 30 June 2026', self.cards['s3_folder'][2])
+
+    def test_card_coins_show_summed_production_total(self):
+        # Coins are the unit: the card's production total is the 2023-24 card
+        # run plus the 2024-25 envelope-privy PNC run plus the 2023-24 PNC row.
+        # The product's own issue quantity stays next to it.
+        bluey = self.cards['s1_card_bluey']
+        self.assertEqual(bluey[3:6], ['Coin production', '21,250', 'coins across products'])
+        self.assertIn('11635', bluey[6])
+        self.assertEqual(self.cards['s1_card_blueyfriends'][3:5], ['Coin production', '20,252'])
+        self.assertEqual(self.cards['s1_card_grannies'][3:5], ['Coin production', '20,250'])
+        self.assertEqual(self.cards['s1_card_blueybingofriends'][3:5], ['Coin production', '20,250'])
 
     def test_pin_covers_show_limited_edition_production_mintage(self):
         for coin_id in ('s3_pin_babyrace', 's3_pin_camping', 's3_pin_granny', 's3_pin_rain', 's3_pin_sleepytime'):
