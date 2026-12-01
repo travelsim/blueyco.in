@@ -3729,22 +3729,12 @@ const charts     = {};
 // Selected pills combine with AND: a coin must carry every chosen attribute.
 const ATTRIBUTES = ['UNC','PROOF','COLOURED','PNC','STAMP','SET','PRIVY','PIN','TILL COIN','AUSPOST','RAM'];
 
-// Australia Post's numeric IDs cannot encode the contents of multi-coin products.
-// These attributes follow the Impressions 2026 catalogue, pages 4-5.
+// Verified product-level tags come from the coin catalogue. While it loads,
+// do not infer tags for Impressions products from their numeric IDs.
+let catalogueProductTags = new Map();
 function coinAttributes(coin) {
-  const IMPRESSIONS_2026_ATTRIBUTES = {
-  '76604957': ['UNC','STAMP','SET','PRIVY','AUSPOST','RAM'],
-  '76604959': ['UNC','COLOURED','PNC','SET','AUSPOST','RAM'],
-  '76604956': ['UNC','COLOURED','PNC','SET','PRIVY','AUSPOST','RAM'],
-  '76605600': ['UNC','COLOURED','PNC','SET','AUSPOST','RAM'],
-  '76604958': ['PROOF','COLOURED','STAMP','SET','AUSPOST','RAM'],
-  '76604951': ['PROOF','COLOURED','PNC','AUSPOST','RAM'],
-  '76604950': ['PROOF','COLOURED','PNC','AUSPOST','RAM'],
-  '76604949': ['UNC','COLOURED','PNC','AUSPOST','RAM']
-};
-
-  if (Object.prototype.hasOwnProperty.call(IMPRESSIONS_2026_ATTRIBUTES, coin.id)) {
-    return [...IMPRESSIONS_2026_ATTRIBUTES[coin.id]];
+  if (coin.series === 'impressions2026' || catalogueProductTags.has(coin.id)) {
+    return [...(catalogueProductTags.get(coin.id) || [])];
   }
   const attrs = [];
   const id = coin.id || '';
@@ -3806,6 +3796,17 @@ function buildAttrFilters() {
 // ────────────────────────────────────────────────
 // LOAD PRICES FROM BACKEND
 // ────────────────────────────────────────────────
+function updateAttrFilterCounts() {
+  const wrap = document.getElementById('attr-filters');
+  if (!wrap) return;
+  wrap.querySelectorAll('[data-attr]').forEach(btn => {
+    const n = COINS.filter(c => coinAttributes(c).includes(btn.dataset.attr)).length;
+    const count = btn.querySelector('.attr-count');
+    if (count) count.textContent = `(${n})`;
+    btn.title = n === 1 ? `Show the 1 ${btn.dataset.attr} product` : `Show the ${n} ${btn.dataset.attr} products`;
+  });
+}
+
 async function loadPrices() {
   try {
     const res = await fetch('/api/prices');
@@ -5728,6 +5729,24 @@ function coinTreeMintageText(coin) {
   return 'Mintage not published';
 }
 
+// Original issuer images; crop coordinates are image width, height, centre x/y and diameter.
+// The 2024 minisheet images show the envelope-privy coin above the unmarked coin.
+const FOLDER_COIN_CROPS = {
+  '2024-september-folder-heelers': ['2024-impressions-minisheet-heelers.jpg', 1000, 580, 230, 450, 140],
+  '2024-september-folder-grannies': ['2024-impressions-minisheet-grannies.jpg', 1000, 580, 230, 450, 140],
+  '2024-september-folder-muffinsocks': ['2024-impressions-minisheet-muffin-socks.jpg', 1000, 580, 230, 450, 140],
+  '2024-september-folder-stripes': ['2024-impressions-minisheet-stripes.jpg', 1000, 580, 230, 450, 140],
+  '2024-september-folder-radfrisky': ['2024-impressions-minisheet-rad-frisky.jpg', 1000, 582, 230, 450, 140],
+  '2024-september-folder-blueyfriends': ['2024-impressions-minisheet-bluey-friends.jpg', 1000, 580, 230, 450, 140],
+  '2024-september-folder-blueybingofriends': ['2024-impressions-minisheet-bluey-bingo-friends.jpg', 1000, 580, 230, 450, 140],
+  '2024-september-folder-mumdad': ['2024-impressions-minisheet-mum-dad.jpg', 1000, 580, 230, 450, 140],
+  '2026-folder-camping': ['2026-folder-official.jpg', 856, 600, 744, 140, 116],
+  '2026-folder-rain': ['2026-folder-official.jpg', 856, 600, 737, 270, 116],
+  '2026-folder-granny': ['2026-folder-official.jpg', 856, 600, 700, 400, 116],
+  '2026-folder-babyrace': ['2026-folder-official.jpg', 856, 600, 593, 480, 116],
+  '2026-folder-sleepytime': ['2026-folder-official.jpg', 856, 600, 474, 527, 116]
+};
+
 function coinFaceSrc(coin) {
   if (coin.treeFolderCoin) return coin.treeFolderCoin === '2026' ? '/coin-images/2026-folder-and-tube.png' : '/coin-images/2024-folder-set.jpg';
   return 'coin-images/coin-faces/' + coin.id + '.png';
@@ -5752,8 +5771,17 @@ function _coinDisc(coin, extraClass) {
     const link = el('a', 'coin-disc' + (extraClass ? ' ' + extraClass : ''));
     link.href = coinPageUrl(coin.treeProduct);
     link.setAttribute('aria-label', 'View folder containing ' + coin.name);
-    link.append(_coinImage(coinFaceSrc(coin), 'Folder containing ' + coin.name));
-    link.firstChild.style.cssText = 'width:100%;height:100%;object-fit:contain';
+    const crop = FOLDER_COIN_CROPS[coin.id];
+    if (crop) {
+      const [file, width, height, x, y, size] = crop;
+      const face = _coinImage('/coin-images/' + file, 'Unmarked folder coin: ' + coin.name);
+      link.style.cssText = 'display:block;overflow:hidden;border-radius:50%';
+      face.style.cssText = `position:absolute;max-width:none;width:${width / size * 100}%;height:${height / size * 100}%;left:${-(x - size / 2) / size * 100}%;top:${-(y - size / 2) / size * 100}%`;
+      link.append(face);
+    } else {
+      link.append(_coinImage(coinFaceSrc(coin), 'Folder containing ' + coin.name));
+      link.firstChild.style.cssText = 'width:100%;height:100%;object-fit:contain';
+    }
     return link;
   }
   const btn = el('button', 'coin-disc' + (extraClass ? ' ' + extraClass : ''));
@@ -5841,7 +5869,7 @@ function _coinFamily(family, byId) {
       item.append(link);
       const labels = match.links.map(rel => {
         const variant = variantById.get(rel.variant_id);
-        return (variant ? variant.display_name : rel.variant_id) + (rel.relationship === 'commonly_sold_with' ? ' (commonly sold together)' : rel.relationship === 'possibly_contains' ? ' (inclusion unconfirmed)' : '');
+        return (variant ? variant.display_name : rel.variant_id) + (rel.relationship === 'commonly_sold_with' ? ' (commonly sold together)' : rel.relationship === 'possibly_contains' ? (rel.variant_id === 's3_sleepytime_insert' && match.product.id === 's3_folder' ? ' (about 1 in 10 sealed tubes)' : ' (inclusion unconfirmed)') : '');
       });
       item.append(document.createTextNode(' - ' + labels.join(', ')));
       list.append(item);
@@ -5912,7 +5940,10 @@ fetch('/bluey-coins.draft.json').then(response => {
 }).then(data => {
   if (!Array.isArray(data.variants) || !Array.isArray(data.products)) throw new Error('Invalid coin catalogue');
   coinTreeCatalogue = data;
+  catalogueProductTags = new Map(data.products.filter(p => Array.isArray(p.product_tags)).map(p => [p.id, p.product_tags]));
   renderCoinTree();
+  updateAttrFilterCounts();
+  if (coinPageId) renderCoinPage(); else renderGrid();
 }).catch(() => { coinTreeCatalogueFailed = true; renderCoinTree(); });
 renderGrid();                              // show skeleton immediately
 loadPrices();                              // populate from backend cache

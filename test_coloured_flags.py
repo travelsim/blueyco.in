@@ -16,8 +16,9 @@ const html = fs.readFileSync(process.env.INDEX_PATH, 'utf8');
 const start = html.indexOf('window.COINS = [');
 const end = html.indexOf('\n];', start) + 3;
 const COINS = new Function(html.slice(start, end).replace('window.COINS = ', 'return '))();
-const attrsSrc = html.slice(html.indexOf('function coinAttributes'), html.indexOf('function toggleAttr'));
-const coinAttributes = new Function(attrsSrc + '\nreturn coinAttributes;')();
+const attrsSrc = html.slice(html.indexOf('let catalogueProductTags'), html.indexOf('function toggleAttr'));
+const catalogue = JSON.parse(fs.readFileSync('bluey-coins.draft.json', 'utf8'));
+const coinAttributes = new Function('catalogue', attrsSrc + '\ncatalogueProductTags = new Map(catalogue.products.filter(p => p.product_tags).map(p => [p.id, p.product_tags])); return coinAttributes;')(catalogue);
 const out = COINS.map(c => ({
   id: c.id,
   name: c.name,
