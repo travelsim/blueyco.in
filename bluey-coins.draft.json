@@ -1,0 +1,3931 @@
+{
+  "schema_version": "1.1.0",
+  "created_at": "2026-12-01",
+  "status": "working catalogue; requires source verification before use for public counts",
+  "purpose": "Coin identities and product relationships, separate from sales and price history.",
+  "source_snapshot": {
+    "repository": "https://github.com/travelsim/blueyco.in",
+    "commit": "d12c94a",
+    "file": "index.html",
+    "audit": "coin-tree-classification-audit.md",
+    "annual_report_reconciliation": "repo/evidence/ram-2025-26-annual-report.md"
+  },
+  "counting_policy": "Count distinct verified coin identities, not products or packaging. Matching folder and circulating coins with the same design and markings count once. Provisional identities may overlap; do not sum them into a definitive total. Product quantities are not automatically coin mintages and should not be summed across releases or reports.",
+  "releases": [
+    {
+      "id": "2024june",
+      "label": "2024 Dollarbucks · June",
+      "note": "Bluey, Heelers and Grannies artwork differs from September."
+    },
+    {
+      "id": "2024sep",
+      "label": "2024 Dollarbucks · September"
+    },
+    {
+      "id": "2025",
+      "label": "2025 Christmas"
+    },
+    {
+      "id": "2026",
+      "label": "2026 Bluey $2"
+    },
+    {
+      "id": "cricket",
+      "label": "Bluey Cricket"
+    }
+  ],
+  "variants": [
+    {
+      "id": "s1_coloured_bluey",
+      "release": "2024june",
+      "design": "Bluey $1",
+      "display_name": "2024 Bluey $1 AlBr Coloured Uncirculated",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": 30000,
+      "mintage_label": "30,000 mintage ceiling (5,000 carded / 25,000 in sets)",
+      "production_notes": null,
+      "source_product_ids": [
+        "s1_coloured_bluey"
+      ],
+      "attributes": {
+        "coloured": true,
+        "privy_mark": null,
+        "finish": null,
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "unverified existing product flag",
+          "product_id": "s1_coloured_bluey",
+          "source_url": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
+        }
+      }
+    },
+    {
+      "id": "s1_coloured_heelers",
+      "release": "2024june",
+      "design": "The Heelers $1",
+      "display_name": "2024 Bluey Heeler Family $1 AlBr Coloured Uncirculated",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": 30000,
+      "mintage_label": "30,000 mintage ceiling (5,000 carded / 25,000 in sets)",
+      "production_notes": null,
+      "source_product_ids": [
+        "s1_coloured_heelers"
+      ],
+      "attributes": {
+        "coloured": true,
+        "privy_mark": null,
+        "finish": null,
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "unverified existing product flag",
+          "product_id": "s1_coloured_heelers",
+          "source_url": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
+        }
+      }
+    },
+    {
+      "id": "s1_coloured_grannies",
+      "release": "2024june",
+      "design": "The Grannies $1",
+      "display_name": "2024 Bluey Grannies $1 AlBr Coloured Uncirculated",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": 30000,
+      "mintage_label": "30,000 mintage ceiling (5,000 carded / 25,000 in sets)",
+      "production_notes": null,
+      "source_product_ids": [
+        "s1_coloured_grannies"
+      ],
+      "attributes": {
+        "coloured": true,
+        "privy_mark": null,
+        "finish": null,
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "unverified existing product flag",
+          "product_id": "s1_coloured_grannies",
+          "source_url": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
+        }
+      }
+    },
+    {
+      "id": "s1_bluey",
+      "release": "2024sep",
+      "design": "Bluey $1",
+      "display_name": "2024 Bluey $1 Dollarbuck Till Coin",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": null,
+      "mintage_label": "Unlimited mintage (circulating)",
+      "production_notes": null,
+      "source_product_ids": [
+        "s1_bluey"
+      ],
+      "attributes": {
+        "coloured": false,
+        "privy_mark": null,
+        "finish": null,
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "unverified existing product flag",
+          "product_id": "s1_bluey",
+          "source_url": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
+        }
+      }
+    },
+    {
+      "id": "s1_card_bluey",
+      "release": "2024sep",
+      "design": "Bluey $1",
+      "display_name": "2024 Bluey $1 Privy Mark Card",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": null,
+      "mintage_label": "Unlimited mintage",
+      "production_notes": null,
+      "source_product_ids": [
+        "s1_card_bluey"
+      ],
+      "attributes": {
+        "coloured": false,
+        "privy_mark": "envelope",
+        "finish": "uncirculated",
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        },
+        "privy_mark": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        },
+        "finish": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        }
+      }
+    },
+    {
+      "id": "s1_coloured_insert_variant",
+      "release": "2024sep",
+      "design": "Bluey $1",
+      "display_name": "2024 Bluey $1 10-Coin Tube & Folder Set · with Chase Coin",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": null,
+      "mintage_label": "Derived scarcity: ~15,750 coins (1-in-10 hit from 157,500 tube sets)",
+      "production_notes": "~15,750 coins (1-in-10 hit from 157,500 tube sets)",
+      "source_product_ids": [
+        "s1_coloured_insert_variant"
+      ],
+      "attributes": {
+        "coloured": true,
+        "privy_mark": null,
+        "finish": null,
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "unverified existing product flag",
+          "product_id": "s1_coloured_insert_variant",
+          "source_url": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
+        }
+      }
+    },
+    {
+      "id": "s1_proof_coloured",
+      "release": "2024sep",
+      "design": "Bluey $1",
+      "display_name": "2024 Bluey $1 Dollarbuck AlBr Coloured Proof",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": 5000,
+      "mintage_label": null,
+      "production_notes": null,
+      "source_product_ids": [
+        "s1_proof_coloured"
+      ],
+      "attributes": {
+        "coloured": true,
+        "privy_mark": null,
+        "finish": null,
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "unverified existing product flag",
+          "product_id": "s1_proof_coloured",
+          "source_url": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
+        }
+      }
+    },
+    {
+      "id": "s1_proof_silver",
+      "release": "2024sep",
+      "design": "Bluey $1",
+      "display_name": "2024 Bluey $1 Dollarbuck Silver Coloured Proof",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": 2650,
+      "mintage_label": null,
+      "production_notes": null,
+      "source_product_ids": [
+        "s1_proof_silver"
+      ],
+      "attributes": {
+        "coloured": true,
+        "privy_mark": null,
+        "finish": null,
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "unverified existing product flag",
+          "product_id": "s1_proof_silver",
+          "source_url": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
+        }
+      }
+    },
+    {
+      "id": "s1_bingo",
+      "release": "2024sep",
+      "design": "Bingo $1",
+      "display_name": "2024 Bluey Bingo $1 Dollarbuck Till Coin",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": null,
+      "mintage_label": "Unlimited mintage (circulating)",
+      "production_notes": null,
+      "source_product_ids": [
+        "s1_bingo"
+      ],
+      "attributes": {
+        "coloured": false,
+        "privy_mark": null,
+        "finish": null,
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "unverified existing product flag",
+          "product_id": "s1_bingo",
+          "source_url": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
+        }
+      }
+    },
+    {
+      "id": "s1_card_bingo",
+      "release": "2024sep",
+      "design": "Bingo $1",
+      "display_name": "2024 Bluey Bingo $1 Privy Mark Card",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": null,
+      "mintage_label": "Unlimited mintage",
+      "production_notes": null,
+      "source_product_ids": [
+        "s1_card_bingo"
+      ],
+      "attributes": {
+        "coloured": false,
+        "privy_mark": "envelope",
+        "finish": "uncirculated",
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        },
+        "privy_mark": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        },
+        "finish": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        }
+      }
+    },
+    {
+      "id": "s1_card_heelers",
+      "release": "2024sep",
+      "design": "The Heelers $1",
+      "display_name": "2024 Bluey Heeler Family $1 Privy Mark Card",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": null,
+      "mintage_label": "Unlimited mintage",
+      "production_notes": null,
+      "source_product_ids": [
+        "s1_card_heelers"
+      ],
+      "attributes": {
+        "coloured": false,
+        "privy_mark": "envelope",
+        "finish": "uncirculated",
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        },
+        "privy_mark": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        },
+        "finish": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        }
+      }
+    },
+    {
+      "id": "s1_card_grannies",
+      "release": "2024sep",
+      "design": "The Grannies $1",
+      "display_name": "2024 Bluey Grannies $1 Privy Mark Card",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": null,
+      "mintage_label": "Unlimited mintage",
+      "production_notes": null,
+      "source_product_ids": [
+        "s1_card_grannies"
+      ],
+      "attributes": {
+        "coloured": false,
+        "privy_mark": "envelope",
+        "finish": "uncirculated",
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        },
+        "privy_mark": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        },
+        "finish": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        }
+      }
+    },
+    {
+      "id": "s1_card_muffinsocks",
+      "release": "2024sep",
+      "design": "Muffin & Socks $1",
+      "display_name": "2024 Bluey Muffin & Socks $1 Privy Mark Card",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": null,
+      "mintage_label": "Unlimited mintage",
+      "production_notes": null,
+      "source_product_ids": [
+        "s1_card_muffinsocks"
+      ],
+      "attributes": {
+        "coloured": false,
+        "privy_mark": "envelope",
+        "finish": "uncirculated",
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        },
+        "privy_mark": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        },
+        "finish": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        }
+      }
+    },
+    {
+      "id": "s1_card_stripes",
+      "release": "2024sep",
+      "design": "Stripe, Trixie & Nana $1",
+      "display_name": "2024 Bluey Stripe, Trixie & Nana $1 Privy Mark Card",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": null,
+      "mintage_label": "Unlimited mintage",
+      "production_notes": null,
+      "source_product_ids": [
+        "s1_card_stripes"
+      ],
+      "attributes": {
+        "coloured": false,
+        "privy_mark": "envelope",
+        "finish": "uncirculated",
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        },
+        "privy_mark": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        },
+        "finish": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        }
+      }
+    },
+    {
+      "id": "s1_card_radfrisky",
+      "release": "2024sep",
+      "design": "Rad & Frisky $1",
+      "display_name": "2024 Bluey Uncle Rad & Frisky $1 Privy Mark Card",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": null,
+      "mintage_label": "Unlimited mintage",
+      "production_notes": null,
+      "source_product_ids": [
+        "s1_card_radfrisky"
+      ],
+      "attributes": {
+        "coloured": false,
+        "privy_mark": "envelope",
+        "finish": "uncirculated",
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        },
+        "privy_mark": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        },
+        "finish": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        }
+      }
+    },
+    {
+      "id": "s1_card_blueyfriends",
+      "release": "2024sep",
+      "design": "Bluey & Friends $1",
+      "display_name": "2024 Bluey & Friends $1 Privy Mark Card",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": null,
+      "mintage_label": "Unlimited mintage",
+      "production_notes": null,
+      "source_product_ids": [
+        "s1_card_blueyfriends"
+      ],
+      "attributes": {
+        "coloured": false,
+        "privy_mark": "envelope",
+        "finish": "uncirculated",
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        },
+        "privy_mark": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        },
+        "finish": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        }
+      }
+    },
+    {
+      "id": "s1_card_blueybingofriends",
+      "release": "2024sep",
+      "design": "Bluey, Bingo & Friends $1",
+      "display_name": "2024 Bluey, Bingo & Friends $1 Privy Mark Card",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": null,
+      "mintage_label": "Unlimited mintage",
+      "production_notes": null,
+      "source_product_ids": [
+        "s1_card_blueybingofriends"
+      ],
+      "attributes": {
+        "coloured": false,
+        "privy_mark": "envelope",
+        "finish": "uncirculated",
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        },
+        "privy_mark": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        },
+        "finish": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        }
+      }
+    },
+    {
+      "id": "s1_card_mumdad",
+      "release": "2024sep",
+      "design": "Chilli & Bandit $1",
+      "display_name": "2024 Bluey Chilli & Bandit $1 Privy Mark Card",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": null,
+      "mintage_label": "Unlimited mintage",
+      "production_notes": null,
+      "source_product_ids": [
+        "s1_card_mumdad"
+      ],
+      "attributes": {
+        "coloured": false,
+        "privy_mark": "envelope",
+        "finish": "uncirculated",
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        },
+        "privy_mark": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        },
+        "finish": {
+          "status": "provisional",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+          "basis": "Mint report lists envelope-privy uncirculated designs; verify catalogue card matches and colour against current original evidence"
+        }
+      }
+    },
+    {
+      "id": "s2_xmas_unc",
+      "release": "2025",
+      "design": "Bluey Christmas $1",
+      "display_name": "2025 Bluey Christmas $1 AlBr Coloured Uncirculated",
+      "denomination_aud": 1,
+      "year": 2025,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": 125000,
+      "mintage_label": null,
+      "production_notes": null,
+      "source_product_ids": [
+        "s2_xmas_unc"
+      ],
+      "attributes": {
+        "coloured": true,
+        "privy_mark": null,
+        "finish": "uncirculated",
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "verified",
+          "source_url": "https://www.ramint.gov.au/about-us/whats-new/get-christmas-spirit-bluey",
+          "basis": "Royal Australian Mint release description"
+        },
+        "finish": {
+          "status": "verified",
+          "source_url": "https://www.ramint.gov.au/about-us/whats-new/get-christmas-spirit-bluey",
+          "basis": "Royal Australian Mint release description"
+        }
+      }
+    },
+    {
+      "id": "s2_xmas_silv",
+      "release": "2025",
+      "design": "Bluey Christmas $1",
+      "display_name": "2025 Bluey Christmas $1 Silver Coloured Proof",
+      "denomination_aud": 1,
+      "year": 2025,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": 10000,
+      "mintage_label": null,
+      "production_notes": null,
+      "source_product_ids": [
+        "s2_xmas_silv"
+      ],
+      "attributes": {
+        "coloured": true,
+        "privy_mark": null,
+        "finish": "proof",
+        "metal": "fine silver",
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "verified",
+          "source_url": "https://www.ramint.gov.au/about-us/whats-new/get-christmas-spirit-bluey",
+          "basis": "Royal Australian Mint release description"
+        },
+        "finish": {
+          "status": "verified",
+          "source_url": "https://www.ramint.gov.au/about-us/whats-new/get-christmas-spirit-bluey",
+          "basis": "Royal Australian Mint release description"
+        },
+        "metal": {
+          "status": "verified",
+          "source_url": "https://www.ramint.gov.au/about-us/whats-new/get-christmas-spirit-bluey",
+          "basis": "Royal Australian Mint release description"
+        }
+      }
+    },
+    {
+      "id": "s3_till_bluey",
+      "release": "2026",
+      "design": "Bluey $2",
+      "display_name": "2026 Bluey $2 Coloured Till Coin",
+      "denomination_aud": 2,
+      "year": 2026,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": null,
+      "mintage_label": "Circulating till coin (Face value $2)",
+      "production_notes": null,
+      "source_product_ids": [
+        "s3_till_bluey"
+      ],
+      "attributes": {
+        "coloured": true,
+        "privy_mark": null,
+        "finish": null,
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "unverified existing product flag",
+          "product_id": "s3_till_bluey",
+          "source_url": null
+        }
+      }
+    },
+    {
+      "id": "s3_till_bingo",
+      "release": "2026",
+      "design": "Bingo $2",
+      "display_name": "2026 Bluey Bingo $2 Coloured Till Coin",
+      "denomination_aud": 2,
+      "year": 2026,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": null,
+      "mintage_label": "Circulating till coin (Face value $2)",
+      "production_notes": null,
+      "source_product_ids": [
+        "s3_till_bingo"
+      ],
+      "attributes": {
+        "coloured": true,
+        "privy_mark": null,
+        "finish": null,
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "unverified existing product flag",
+          "product_id": "s3_till_bingo",
+          "source_url": null
+        }
+      }
+    },
+    {
+      "id": "s3_rain_privy",
+      "release": "2026",
+      "design": "Rain $2",
+      "display_name": "2026 Bluey Rain $2 Privy Mark",
+      "denomination_aud": 2,
+      "year": 2026,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": 20500,
+      "mintage_label": null,
+      "production_notes": null,
+      "source_product_ids": [
+        "s3_rain_privy"
+      ],
+      "attributes": {
+        "coloured": false,
+        "privy_mark": "Bluey star",
+        "finish": "uncirculated",
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "unverified existing product flag",
+          "product_id": "s3_rain_privy",
+          "source_url": "https://ramint.runfair.com/en-US/au/2026-2-dollar-privy-mark-uncirculated-coin-in-card-bluey-rain"
+        },
+        "finish": {
+          "status": "verified",
+          "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+          "basis": "Royal Australian Mint release description"
+        },
+        "privy_mark": {
+          "status": "verified from product release and bulletin; annual report names envelope",
+          "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+          "corroborating_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2026/stamp-bulletin-401/stamp-bulletin-401.pdf",
+          "conflicting_source_url": "https://www.ramint.gov.au/sites/default/files/2026-11/2025-26%20Annual%20Report%20-%20Coin%20production.pdf"
+        }
+      }
+    },
+    {
+      "id": "s3_sleepytime_privy",
+      "release": "2026",
+      "design": "Sleepytime $2",
+      "display_name": "2026 Bluey Sleepytime $2 Privy Mark",
+      "denomination_aud": 2,
+      "year": 2026,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": 20500,
+      "mintage_label": null,
+      "production_notes": null,
+      "source_product_ids": [
+        "s3_sleepytime_privy"
+      ],
+      "attributes": {
+        "coloured": false,
+        "privy_mark": "Bluey star",
+        "finish": "uncirculated",
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "unverified existing product flag",
+          "product_id": "s3_sleepytime_privy",
+          "source_url": "https://ramint.runfair.com/en-US/au/2026-2-dollar-privy-mark-uncirculated-coin-in-card-bluey-sleepytime"
+        },
+        "finish": {
+          "status": "verified",
+          "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+          "basis": "Royal Australian Mint release description"
+        },
+        "privy_mark": {
+          "status": "verified from product release and bulletin; annual report names envelope",
+          "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+          "corroborating_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2026/stamp-bulletin-401/stamp-bulletin-401.pdf",
+          "conflicting_source_url": "https://www.ramint.gov.au/sites/default/files/2026-11/2025-26%20Annual%20Report%20-%20Coin%20production.pdf"
+        }
+      }
+    },
+    {
+      "id": "s3_sleepytime_insert",
+      "release": "2026",
+      "design": "Sleepytime $2",
+      "display_name": "2026 Bluey Sleepytime $2 Special Coloured Coin · Tube Insert",
+      "denomination_aud": 2,
+      "year": 2026,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": null,
+      "mintage_label": "About 1 in 10 tubes; total not yet known. RAM’s 2025–26 report counts 15,000 sets made by 30 June 2026 (about 1,500 chase coins by then), and production continued after that date",
+      "production_notes": null,
+      "source_product_ids": [
+        "s3_sleepytime_insert"
+      ],
+      "attributes": {
+        "coloured": true,
+        "privy_mark": null,
+        "finish": null,
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "unverified existing product flag",
+          "product_id": "s3_sleepytime_insert",
+          "source_url": "https://www.ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection"
+        }
+      }
+    },
+    {
+      "id": "s3_camping_privy",
+      "release": "2026",
+      "design": "Camping $2",
+      "display_name": "2026 Bluey Camping $2 Privy Mark",
+      "denomination_aud": 2,
+      "year": 2026,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": 20500,
+      "mintage_label": null,
+      "production_notes": null,
+      "source_product_ids": [
+        "s3_camping_privy"
+      ],
+      "attributes": {
+        "coloured": false,
+        "privy_mark": "Bluey star",
+        "finish": "uncirculated",
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "unverified existing product flag",
+          "product_id": "s3_camping_privy",
+          "source_url": "https://ramint.runfair.com/en-US/au/2026-2-dollar-privy-mark-uncirculated-coin-in-card-bluey-camping"
+        },
+        "finish": {
+          "status": "verified",
+          "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+          "basis": "Royal Australian Mint release description"
+        },
+        "privy_mark": {
+          "status": "verified from product release and bulletin; annual report names envelope",
+          "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+          "corroborating_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2026/stamp-bulletin-401/stamp-bulletin-401.pdf",
+          "conflicting_source_url": "https://www.ramint.gov.au/sites/default/files/2026-11/2025-26%20Annual%20Report%20-%20Coin%20production.pdf"
+        }
+      }
+    },
+    {
+      "id": "s3_babyrace_privy",
+      "release": "2026",
+      "design": "Baby Race $2",
+      "display_name": "2026 Bluey Baby Race $2 Privy Mark",
+      "denomination_aud": 2,
+      "year": 2026,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": 20500,
+      "mintage_label": null,
+      "production_notes": null,
+      "source_product_ids": [
+        "s3_babyrace_privy"
+      ],
+      "attributes": {
+        "coloured": false,
+        "privy_mark": "Bluey star",
+        "finish": "uncirculated",
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "unverified existing product flag",
+          "product_id": "s3_babyrace_privy",
+          "source_url": "https://ramint.runfair.com/en-US/au/2026-2-dollar-privy-mark-uncirculated-coin-in-card-bluey-baby-race"
+        },
+        "finish": {
+          "status": "verified",
+          "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+          "basis": "Royal Australian Mint release description"
+        },
+        "privy_mark": {
+          "status": "verified from product release and bulletin; annual report names envelope",
+          "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+          "corroborating_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2026/stamp-bulletin-401/stamp-bulletin-401.pdf",
+          "conflicting_source_url": "https://www.ramint.gov.au/sites/default/files/2026-11/2025-26%20Annual%20Report%20-%20Coin%20production.pdf"
+        }
+      }
+    },
+    {
+      "id": "s3_granny_privy",
+      "release": "2026",
+      "design": "Granny Mobile $2",
+      "display_name": "2026 Bluey Granny Mobile $2 Privy Mark",
+      "denomination_aud": 2,
+      "year": 2026,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": 20500,
+      "mintage_label": null,
+      "production_notes": null,
+      "source_product_ids": [
+        "s3_granny_privy"
+      ],
+      "attributes": {
+        "coloured": false,
+        "privy_mark": "Bluey star",
+        "finish": "uncirculated",
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "unverified existing product flag",
+          "product_id": "s3_granny_privy",
+          "source_url": "https://ramint.runfair.com/en-US/au/2026-2-dollar-privy-mark-uncirculated-coin-in-card-bluey-granny-mobile"
+        },
+        "finish": {
+          "status": "verified",
+          "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+          "basis": "Royal Australian Mint release description"
+        },
+        "privy_mark": {
+          "status": "verified from product release and bulletin; annual report names envelope",
+          "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+          "corroborating_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2026/stamp-bulletin-401/stamp-bulletin-401.pdf",
+          "conflicting_source_url": "https://www.ramint.gov.au/sites/default/files/2026-11/2025-26%20Annual%20Report%20-%20Coin%20production.pdf"
+        }
+      }
+    },
+    {
+      "id": "s3_proof_ab",
+      "release": "2026",
+      "design": "The Heeler Family $2",
+      "display_name": "2026 Bluey Heeler Family $2 AlBr Coloured Proof",
+      "denomination_aud": 2,
+      "year": 2026,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": 10500,
+      "mintage_label": null,
+      "production_notes": null,
+      "source_product_ids": [
+        "s3_proof_ab"
+      ],
+      "attributes": {
+        "coloured": true,
+        "privy_mark": null,
+        "finish": "proof",
+        "metal": "aluminium bronze",
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "verified",
+          "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+          "basis": "Royal Australian Mint release description"
+        },
+        "finish": {
+          "status": "verified",
+          "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+          "basis": "Royal Australian Mint release description"
+        },
+        "metal": {
+          "status": "verified",
+          "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+          "basis": "Royal Australian Mint release description"
+        }
+      }
+    },
+    {
+      "id": "s3_proof_silv",
+      "release": "2026",
+      "design": "The Heeler Family $2",
+      "display_name": "2026 Bluey Heeler Family $2 Silver Coloured Proof",
+      "denomination_aud": 2,
+      "year": 2026,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": 12000,
+      "mintage_label": null,
+      "production_notes": null,
+      "source_product_ids": [
+        "s3_proof_silv"
+      ],
+      "attributes": {
+        "coloured": true,
+        "privy_mark": null,
+        "finish": "proof",
+        "metal": "silver",
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "verified",
+          "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+          "basis": "Royal Australian Mint release description"
+        },
+        "finish": {
+          "status": "verified",
+          "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+          "basis": "Royal Australian Mint release description"
+        },
+        "metal": {
+          "status": "verified",
+          "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+          "basis": "Royal Australian Mint release description"
+        }
+      }
+    },
+    {
+      "id": "s4_cricket_unc",
+      "release": "cricket",
+      "design": "Bluey Cricket $1",
+      "display_name": "2027 Bluey Cricket $1 AlBr Coloured Uncirculated",
+      "denomination_aud": 1,
+      "year": 2027,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": 200000,
+      "mintage_label": null,
+      "production_notes": null,
+      "source_product_ids": [
+        "s4_cricket_unc"
+      ],
+      "attributes": {
+        "coloured": true,
+        "privy_mark": null,
+        "finish": "uncirculated",
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "verified",
+          "source_url": "https://www.ramint.gov.au/about-us/whats-new/bluey-cricket-collectible-coins-celebrating-aussie-tradition",
+          "basis": "Royal Australian Mint release description"
+        },
+        "finish": {
+          "status": "verified",
+          "source_url": "https://www.ramint.gov.au/about-us/whats-new/bluey-cricket-collectible-coins-celebrating-aussie-tradition",
+          "basis": "Royal Australian Mint release description"
+        }
+      }
+    },
+    {
+      "id": "s4_cricket_proof",
+      "release": "cricket",
+      "design": "Bluey Cricket $1",
+      "display_name": "2027 Bluey Cricket $1 Silver Coloured Proof",
+      "denomination_aud": 1,
+      "year": 2027,
+      "identity_status": "catalogue-derived",
+      "coin_mintage": 20000,
+      "mintage_label": null,
+      "production_notes": null,
+      "source_product_ids": [
+        "s4_cricket_proof"
+      ],
+      "attributes": {
+        "coloured": true,
+        "privy_mark": null,
+        "finish": "proof",
+        "metal": "silver",
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "verified",
+          "source_url": "https://www.ramint.gov.au/about-us/whats-new/bluey-cricket-collectible-coins-celebrating-aussie-tradition",
+          "basis": "Royal Australian Mint release description"
+        },
+        "finish": {
+          "status": "verified",
+          "source_url": "https://www.ramint.gov.au/about-us/whats-new/bluey-cricket-collectible-coins-celebrating-aussie-tradition",
+          "basis": "Royal Australian Mint release description"
+        },
+        "metal": {
+          "status": "verified",
+          "source_url": "https://www.ramint.gov.au/about-us/whats-new/bluey-cricket-collectible-coins-celebrating-aussie-tradition",
+          "basis": "Royal Australian Mint release description"
+        }
+      }
+    },
+    {
+      "id": "2024-september-folder-bluey",
+      "release": "2024sep",
+      "design": "Bluey $1",
+      "display_name": "2024 Bluey $1 unmarked uncirculated folder coin",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "provisional: compare against other unmarked and circulating coins",
+      "coin_mintage": null,
+      "mintage_label": null,
+      "source_product_ids": [
+        "s1_10_coin_folder_set",
+        "s1_10_coin_folder_opened"
+      ],
+      "attributes": {
+        "coloured": null,
+        "privy_mark": null,
+        "finish": null,
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {}
+    },
+    {
+      "id": "2024-september-folder-bingo",
+      "release": "2024sep",
+      "design": "Bingo $1",
+      "display_name": "2024 Bingo $1 unmarked uncirculated folder coin",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "provisional: compare against other unmarked and circulating coins",
+      "coin_mintage": null,
+      "mintage_label": null,
+      "source_product_ids": [
+        "s1_10_coin_folder_set",
+        "s1_10_coin_folder_opened"
+      ],
+      "attributes": {
+        "coloured": null,
+        "privy_mark": null,
+        "finish": null,
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {}
+    },
+    {
+      "id": "2024-september-folder-heelers",
+      "release": "2024sep",
+      "design": "The Heelers $1",
+      "display_name": "2024 The Heelers $1 unmarked uncirculated folder coin",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "provisional: compare against other unmarked and circulating coins",
+      "coin_mintage": null,
+      "mintage_label": null,
+      "source_product_ids": [
+        "s1_10_coin_folder_set",
+        "s1_10_coin_folder_opened"
+      ],
+      "attributes": {
+        "coloured": null,
+        "privy_mark": null,
+        "finish": null,
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {}
+    },
+    {
+      "id": "2024-september-folder-grannies",
+      "release": "2024sep",
+      "design": "The Grannies $1",
+      "display_name": "2024 The Grannies $1 unmarked uncirculated folder coin",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "provisional: compare against other unmarked and circulating coins",
+      "coin_mintage": null,
+      "mintage_label": null,
+      "source_product_ids": [
+        "s1_10_coin_folder_set",
+        "s1_10_coin_folder_opened"
+      ],
+      "attributes": {
+        "coloured": null,
+        "privy_mark": null,
+        "finish": null,
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {}
+    },
+    {
+      "id": "2024-september-folder-muffinsocks",
+      "release": "2024sep",
+      "design": "Muffin & Socks $1",
+      "display_name": "2024 Muffin & Socks $1 unmarked uncirculated folder coin",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "provisional: compare against other unmarked and circulating coins",
+      "coin_mintage": null,
+      "mintage_label": null,
+      "source_product_ids": [
+        "s1_10_coin_folder_set",
+        "s1_10_coin_folder_opened"
+      ],
+      "attributes": {
+        "coloured": null,
+        "privy_mark": null,
+        "finish": null,
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {}
+    },
+    {
+      "id": "2024-september-folder-stripes",
+      "release": "2024sep",
+      "design": "Stripe, Trixie & Nana $1",
+      "display_name": "2024 Stripe, Trixie & Nana $1 unmarked uncirculated folder coin",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "provisional: compare against other unmarked and circulating coins",
+      "coin_mintage": null,
+      "mintage_label": null,
+      "source_product_ids": [
+        "s1_10_coin_folder_set",
+        "s1_10_coin_folder_opened"
+      ],
+      "attributes": {
+        "coloured": null,
+        "privy_mark": null,
+        "finish": null,
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {}
+    },
+    {
+      "id": "2024-september-folder-radfrisky",
+      "release": "2024sep",
+      "design": "Rad & Frisky $1",
+      "display_name": "2024 Rad & Frisky $1 unmarked uncirculated folder coin",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "provisional: compare against other unmarked and circulating coins",
+      "coin_mintage": null,
+      "mintage_label": null,
+      "source_product_ids": [
+        "s1_10_coin_folder_set",
+        "s1_10_coin_folder_opened"
+      ],
+      "attributes": {
+        "coloured": null,
+        "privy_mark": null,
+        "finish": null,
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {}
+    },
+    {
+      "id": "2024-september-folder-blueyfriends",
+      "release": "2024sep",
+      "design": "Bluey & Friends $1",
+      "display_name": "2024 Bluey & Friends $1 unmarked uncirculated folder coin",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "provisional: compare against other unmarked and circulating coins",
+      "coin_mintage": null,
+      "mintage_label": null,
+      "source_product_ids": [
+        "s1_10_coin_folder_set",
+        "s1_10_coin_folder_opened"
+      ],
+      "attributes": {
+        "coloured": null,
+        "privy_mark": null,
+        "finish": null,
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {}
+    },
+    {
+      "id": "2024-september-folder-blueybingofriends",
+      "release": "2024sep",
+      "design": "Bluey, Bingo & Friends $1",
+      "display_name": "2024 Bluey, Bingo & Friends $1 unmarked uncirculated folder coin",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "provisional: compare against other unmarked and circulating coins",
+      "coin_mintage": null,
+      "mintage_label": null,
+      "source_product_ids": [
+        "s1_10_coin_folder_set",
+        "s1_10_coin_folder_opened"
+      ],
+      "attributes": {
+        "coloured": null,
+        "privy_mark": null,
+        "finish": null,
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {}
+    },
+    {
+      "id": "2024-september-folder-mumdad",
+      "release": "2024sep",
+      "design": "Chilli & Bandit $1",
+      "display_name": "2024 Chilli & Bandit $1 unmarked uncirculated folder coin",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "provisional: compare against other unmarked and circulating coins",
+      "coin_mintage": null,
+      "mintage_label": null,
+      "source_product_ids": [
+        "s1_10_coin_folder_set",
+        "s1_10_coin_folder_opened"
+      ],
+      "attributes": {
+        "coloured": null,
+        "privy_mark": null,
+        "finish": null,
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {}
+    },
+    {
+      "id": "2026-folder-rain",
+      "release": "2026",
+      "design": "Rain $2",
+      "display_name": "2026 Rain $2 unmarked uncirculated folder coin",
+      "denomination_aud": 2,
+      "year": 2026,
+      "identity_status": "provisional: compare with PNC coins",
+      "coin_mintage": null,
+      "mintage_label": null,
+      "source_product_ids": [
+        "s3_folder",
+        "s3_folder_opened"
+      ],
+      "attributes": {
+        "coloured": null,
+        "privy_mark": null,
+        "finish": "uncirculated",
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "finish": {
+          "status": "verified",
+          "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+          "basis": "Royal Australian Mint release description"
+        }
+      }
+    },
+    {
+      "id": "2026-folder-sleepytime",
+      "release": "2026",
+      "design": "Sleepytime $2",
+      "display_name": "2026 Sleepytime $2 unmarked uncirculated folder coin",
+      "denomination_aud": 2,
+      "year": 2026,
+      "identity_status": "provisional: compare with PNC coins",
+      "coin_mintage": null,
+      "mintage_label": null,
+      "source_product_ids": [
+        "s3_folder",
+        "s3_folder_opened"
+      ],
+      "attributes": {
+        "coloured": null,
+        "privy_mark": null,
+        "finish": "uncirculated",
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "finish": {
+          "status": "verified",
+          "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+          "basis": "Royal Australian Mint release description"
+        }
+      }
+    },
+    {
+      "id": "2026-folder-camping",
+      "release": "2026",
+      "design": "Camping $2",
+      "display_name": "2026 Camping $2 unmarked uncirculated folder coin",
+      "denomination_aud": 2,
+      "year": 2026,
+      "identity_status": "provisional: compare with PNC coins",
+      "coin_mintage": null,
+      "mintage_label": null,
+      "source_product_ids": [
+        "s3_folder",
+        "s3_folder_opened"
+      ],
+      "attributes": {
+        "coloured": null,
+        "privy_mark": null,
+        "finish": "uncirculated",
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "finish": {
+          "status": "verified",
+          "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+          "basis": "Royal Australian Mint release description"
+        }
+      }
+    },
+    {
+      "id": "2026-folder-babyrace",
+      "release": "2026",
+      "design": "Baby Race $2",
+      "display_name": "2026 Baby Race $2 unmarked uncirculated folder coin",
+      "denomination_aud": 2,
+      "year": 2026,
+      "identity_status": "provisional: compare with PNC coins",
+      "coin_mintage": null,
+      "mintage_label": null,
+      "source_product_ids": [
+        "s3_folder",
+        "s3_folder_opened"
+      ],
+      "attributes": {
+        "coloured": null,
+        "privy_mark": null,
+        "finish": "uncirculated",
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "finish": {
+          "status": "verified",
+          "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+          "basis": "Royal Australian Mint release description"
+        }
+      }
+    },
+    {
+      "id": "2026-folder-granny",
+      "release": "2026",
+      "design": "Granny Mobile $2",
+      "display_name": "2026 Granny Mobile $2 unmarked uncirculated folder coin",
+      "denomination_aud": 2,
+      "year": 2026,
+      "identity_status": "provisional: compare with PNC coins",
+      "coin_mintage": null,
+      "mintage_label": null,
+      "source_product_ids": [
+        "s3_folder",
+        "s3_folder_opened"
+      ],
+      "attributes": {
+        "coloured": null,
+        "privy_mark": null,
+        "finish": "uncirculated",
+        "metal": null,
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "finish": {
+          "status": "verified",
+          "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+          "basis": "Royal Australian Mint release description"
+        }
+      }
+    }
+  ],
+  "products": [
+    {
+      "id": "s1_bluey",
+      "name": "2024 Bluey $1 Dollarbuck Till Coin",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Unlimited mintage (circulating)",
+      "issueQuantity": 1250000,
+      "productCode": "11451",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_bluey",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_bingo",
+      "name": "2024 Bluey Bingo $1 Dollarbuck Till Coin",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Unlimited mintage (circulating)",
+      "issueQuantity": 1250000,
+      "productCode": "11453",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_bingo",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_proof_silver",
+      "name": "2024 Bluey $1 Dollarbuck Silver Coloured Proof",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": 2650,
+      "issueQuantity": 2500,
+      "productCode": "11367",
+      "ramProductName": "$1 Coloured Fine Silver Proof Coin - Bluey Dollarbucks",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_proof_silver",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_proof_coloured",
+      "name": "2024 Bluey $1 Dollarbuck AlBr Coloured Proof",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": 5000,
+      "issueQuantity": 5000,
+      "productCode": "11624",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_proof_coloured",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_10_coin_folder_set",
+      "name": "2024 Bluey $1 10-Coin Tube & Folder Set · Sealed",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Unlimited mintage",
+      "issueQuantity": 157500,
+      "productCode": "11448",
+      "ramProductName": "$1 Uncirculated Ten-Coin Collection - Bluey Dollarbucks",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "collectionNote": "State 1 of 3 (Sealed Mystery): Unopened tube and folder. Contains 10 uncirculated coins in a sealed tube, with an unopened 1-in-10 mystery chance of discovering the rare coloured variant.",
+      "coin_relationships": [
+        {
+          "variant_id": "2024-september-folder-bluey",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-bingo",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-heelers",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-grannies",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-muffinsocks",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-stripes",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-radfrisky",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-blueyfriends",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-blueybingofriends",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-mumdad",
+          "relationship": "contains",
+          "certainty": "provisional"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {}
+    },
+    {
+      "id": "s1_10_coin_folder_opened",
+      "name": "2024 Bluey $1 10-Coin Tube & Folder Set · Opened",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Unlimited mintage",
+      "issueQuantity": 157500,
+      "productCode": "11448",
+      "ramProductName": "$1 Uncirculated Ten-Coin Collection - Bluey Dollarbucks",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "collectionNote": "State 2 of 3 (Opened Base Set): The same RAM product 11448 with the tube opened and 10 standard uncirculated coins loose from the folder (without the 1-in-10 lucky coin). Greatest volume produced; most accessible entry.",
+      "coin_relationships": [
+        {
+          "variant_id": "2024-september-folder-bluey",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-bingo",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-heelers",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-grannies",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-muffinsocks",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-stripes",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-radfrisky",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-blueyfriends",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-blueybingofriends",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-mumdad",
+          "relationship": "contains",
+          "certainty": "provisional"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {}
+    },
+    {
+      "id": "s1_coloured_insert_variant",
+      "name": "2024 Bluey $1 10-Coin Tube & Folder Set · with Chase Coin",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Derived scarcity: ~15,750 coins (1-in-10 hit from 157,500 tube sets)",
+      "issueQuantity": 15750,
+      "productCode": "31961",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "collectionNote": "State 3 of 3 (Complete with Lucky Coin): Complete folder set including the rare 1-in-10 coloured coin (RAM product code 31961, 15,750 produced, almost twice as rare as the 30,000 carded coloured coins!). Highly sought after.",
+      "derivedScarcity": 15750,
+      "derivedBase": 157500,
+      "derivedScarcityLabel": "~15,750 coins (1-in-10 hit from 157,500 tube sets)",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_coloured_insert_variant",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s0_2020_stamp_pack",
+      "name": "2020 Bluey MyStamps Pack",
+      "series": "series1_september",
+      "year": 2020,
+      "denomination": null,
+      "mintage": null,
+      "mintageLabel": "Stamp print quantity unpublished",
+      "productCode": "1515510",
+      "sourceUrl": "https://www.bbcstudios.com.au/news/bluey-stamps-pre-schoolers-delight",
+      "sourceLabel": "BBC Studios stamp release details ↗",
+      "coin_relationships": [],
+      "relationship_status": "not yet classified",
+      "existing_product_flags": {}
+    },
+    {
+      "id": "s1_auspost_stamp_pack",
+      "name": "2024 Bluey MyStamps Pack",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": null,
+      "mintage": null,
+      "mintageLabel": "Stamp print quantity unpublished",
+      "sourceUrl": "https://www.bluey.tv/blog/the-bluey-dollarbuck-coin-collection-and-stamp-pack-have-arrived-at-australia-post/",
+      "sourceLabel": "Australia Post stamp issue details ↗",
+      "coin_relationships": [],
+      "relationship_status": "not yet classified",
+      "existing_product_flags": {}
+    },
+    {
+      "id": "s1_impressions_pnc_colour",
+      "name": "2024 Bluey Limited-Edition $1 AlBr Coloured Coin PNC",
+      "series": "series1_november",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "3,000 covers produced",
+      "issueQuantity": 3000,
+      "productCode": "11450",
+      "ramProductName": "$1 Coloured Uncirculated Coin – Bluey Dollarbucks – PNC",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "collectionNote": "Coin is the original RAM 2024 $1 AlBr coloured uncirculated coin; RAM records 5,000 struck for this PNC issue (product 11450). Covers produced 3,000 per Impressions 2024; cover 190 × 110 mm.",
+      "coin_relationships": [],
+      "relationship_status": "not yet classified",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_impressions_pnc_2coin",
+      "name": "2024 Bluey Limited-Edition $1 AlBr 2-Coin PNC",
+      "series": "series1_november",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "1,300 covers produced",
+      "issueQuantity": 1300,
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf",
+      "sourceLabel": "Australia Post Impressions 2024 catalogue ↗",
+      "collectionNote": "Coins: RAM 2024 $1 AlBr coloured uncirculated coin and RAM 2024 $1 AlBr uncirculated coin (original releases); cover 230 × 162 mm.",
+      "coin_relationships": [],
+      "relationship_status": "not yet classified",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_impressions_pnc_3coin",
+      "name": "2024 Bluey Limited-Edition $1 AlBr 3-Coin PNC",
+      "series": "series1_november",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "700 covers produced",
+      "issueQuantity": 700,
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf",
+      "sourceLabel": "Australia Post Impressions 2024 catalogue ↗",
+      "collectionNote": "Coins: RAM 2024 $1 AlBr coloured uncirculated coin, RAM 2024 $1 AlBr uncirculated coin and RAM 2024 $1 AlBr envelope privy mark uncirculated coin (original releases); cover 230 × 162 mm.",
+      "coin_relationships": [],
+      "relationship_status": "not yet classified",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_impressions_pnc_silver",
+      "name": "2024 Bluey Limited-Edition $1 Silver Coloured Proof Prestige PNC",
+      "series": "series1_november",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "150 covers produced",
+      "issueQuantity": 150,
+      "productCode": "11645",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "collectionNote": "Coin is the original RAM 2024 $1 fine silver coloured proof coin (total mintage 2,650 across the standalone proof and this prestige PNC); cover 190 × 110 mm.",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_proof_silver",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; verify against original product evidence"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_impressions_2coin_privy_minisheet_bluey",
+      "name": "2024 Bluey Limited-Edition $1 2-Coin and Minisheet Collection - Bluey",
+      "series": "series1_november",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "200 collections produced",
+      "issueQuantity": 200,
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf",
+      "sourceLabel": "Australia Post Impressions 2024 catalogue ↗",
+      "collectionNote": "Each 2-Coin and Minisheet Collection includes the design’s 2024 $1 uncirculated coin and $1 privy mark uncirculated coin (original September releases, unlimited mintage), a metallic gold MyStamps minisheet and a metallic gold MyStamp affixed to the cover (190 × 110 mm), as listed in Impressions 2024.",
+      "coin_relationships": [
+        {
+          "variant_id": "2024-september-folder-bluey",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; identity match provisional"
+        },
+        {
+          "variant_id": "s1_card_bluey",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; privy match provisional"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_impressions_2coin_privy_minisheet_heelers",
+      "name": "2024 Bluey Limited-Edition $1 2-Coin and Minisheet Collection - The Heelers",
+      "series": "series1_november",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "200 collections produced",
+      "issueQuantity": 200,
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf",
+      "sourceLabel": "Australia Post Impressions 2024 catalogue ↗",
+      "collectionNote": "Each 2-Coin and Minisheet Collection includes the design’s 2024 $1 uncirculated coin and $1 privy mark uncirculated coin (original September releases, unlimited mintage), a metallic gold MyStamps minisheet and a metallic gold MyStamp affixed to the cover (190 × 110 mm), as listed in Impressions 2024.",
+      "coin_relationships": [
+        {
+          "variant_id": "2024-september-folder-heelers",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; identity match provisional"
+        },
+        {
+          "variant_id": "s1_card_heelers",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; privy match provisional"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_impressions_2coin_privy_minisheet_blueybingofriends",
+      "name": "2024 Bluey Limited-Edition $1 2-Coin and Minisheet Collection - Bluey, Bingo & Friends",
+      "series": "series1_november",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "200 collections produced",
+      "issueQuantity": 200,
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf",
+      "sourceLabel": "Australia Post Impressions 2024 catalogue ↗",
+      "collectionNote": "Each 2-Coin and Minisheet Collection includes the design’s 2024 $1 uncirculated coin and $1 privy mark uncirculated coin (original September releases, unlimited mintage), a metallic gold MyStamps minisheet and a metallic gold MyStamp affixed to the cover (190 × 110 mm), as listed in Impressions 2024.",
+      "coin_relationships": [
+        {
+          "variant_id": "2024-september-folder-blueybingofriends",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; identity match provisional"
+        },
+        {
+          "variant_id": "s1_card_blueybingofriends",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; privy match provisional"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_impressions_2coin_privy_minisheet_stripes",
+      "name": "2024 Bluey Limited-Edition $1 2-Coin and Minisheet Collection - Uncle Stripe, Aunt Trixie & Nana",
+      "series": "series1_november",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "200 collections produced",
+      "issueQuantity": 200,
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf",
+      "sourceLabel": "Australia Post Impressions 2024 catalogue ↗",
+      "collectionNote": "Each 2-Coin and Minisheet Collection includes the design’s 2024 $1 uncirculated coin and $1 privy mark uncirculated coin (original September releases, unlimited mintage), a metallic gold MyStamps minisheet and a metallic gold MyStamp affixed to the cover (190 × 110 mm), as listed in Impressions 2024.",
+      "coin_relationships": [
+        {
+          "variant_id": "2024-september-folder-stripes",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; identity match provisional"
+        },
+        {
+          "variant_id": "s1_card_stripes",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; privy match provisional"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_impressions_2coin_privy_minisheet_bingo",
+      "name": "2024 Bluey Limited-Edition $1 2-Coin and Minisheet Collection - Bingo",
+      "series": "series1_november",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "200 collections produced",
+      "issueQuantity": 200,
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf",
+      "sourceLabel": "Australia Post Impressions 2024 catalogue ↗",
+      "collectionNote": "Each 2-Coin and Minisheet Collection includes the design’s 2024 $1 uncirculated coin and $1 privy mark uncirculated coin (original September releases, unlimited mintage), a metallic gold MyStamps minisheet and a metallic gold MyStamp affixed to the cover (190 × 110 mm), as listed in Impressions 2024.",
+      "coin_relationships": [
+        {
+          "variant_id": "2024-september-folder-bingo",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; identity match provisional"
+        },
+        {
+          "variant_id": "s1_card_bingo",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; privy match provisional"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_impressions_2coin_privy_minisheet_mumdad",
+      "name": "2024 Bluey Limited-Edition $1 2-Coin and Minisheet Collection - Mum & Dad",
+      "series": "series1_november",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "200 collections produced",
+      "issueQuantity": 200,
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf",
+      "sourceLabel": "Australia Post Impressions 2024 catalogue ↗",
+      "collectionNote": "Each 2-Coin and Minisheet Collection includes the design’s 2024 $1 uncirculated coin and $1 privy mark uncirculated coin (original September releases, unlimited mintage), a metallic gold MyStamps minisheet and a metallic gold MyStamp affixed to the cover (190 × 110 mm), as listed in Impressions 2024.",
+      "coin_relationships": [
+        {
+          "variant_id": "2024-september-folder-mumdad",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; identity match provisional"
+        },
+        {
+          "variant_id": "s1_card_mumdad",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; privy match provisional"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_impressions_2coin_privy_minisheet_grannies",
+      "name": "2024 Bluey Limited-Edition $1 2-Coin and Minisheet Collection - The Grannies",
+      "series": "series1_november",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "200 collections produced",
+      "issueQuantity": 200,
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf",
+      "sourceLabel": "Australia Post Impressions 2024 catalogue ↗",
+      "collectionNote": "Each 2-Coin and Minisheet Collection includes the design’s 2024 $1 uncirculated coin and $1 privy mark uncirculated coin (original September releases, unlimited mintage), a metallic gold MyStamps minisheet and a metallic gold MyStamp affixed to the cover (190 × 110 mm), as listed in Impressions 2024.",
+      "coin_relationships": [
+        {
+          "variant_id": "2024-september-folder-grannies",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; identity match provisional"
+        },
+        {
+          "variant_id": "s1_card_grannies",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; privy match provisional"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_impressions_2coin_privy_minisheet_radfrisky",
+      "name": "2024 Bluey Limited-Edition $1 2-Coin and Minisheet Collection - Uncle Rad & Frisky",
+      "series": "series1_november",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "200 collections produced",
+      "issueQuantity": 200,
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf",
+      "sourceLabel": "Australia Post Impressions 2024 catalogue ↗",
+      "collectionNote": "Each 2-Coin and Minisheet Collection includes the design’s 2024 $1 uncirculated coin and $1 privy mark uncirculated coin (original September releases, unlimited mintage), a metallic gold MyStamps minisheet and a metallic gold MyStamp affixed to the cover (190 × 110 mm), as listed in Impressions 2024.",
+      "coin_relationships": [
+        {
+          "variant_id": "2024-september-folder-radfrisky",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; identity match provisional"
+        },
+        {
+          "variant_id": "s1_card_radfrisky",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; privy match provisional"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_impressions_2coin_privy_minisheet_blueyfriends",
+      "name": "2024 Bluey Limited-Edition $1 2-Coin and Minisheet Collection - Bluey & Friends",
+      "series": "series1_november",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "200 collections produced",
+      "issueQuantity": 200,
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf",
+      "sourceLabel": "Australia Post Impressions 2024 catalogue ↗",
+      "collectionNote": "Each 2-Coin and Minisheet Collection includes the design’s 2024 $1 uncirculated coin and $1 privy mark uncirculated coin (original September releases, unlimited mintage), a metallic gold MyStamps minisheet and a metallic gold MyStamp affixed to the cover (190 × 110 mm), as listed in Impressions 2024.",
+      "coin_relationships": [
+        {
+          "variant_id": "2024-september-folder-blueyfriends",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; identity match provisional"
+        },
+        {
+          "variant_id": "s1_card_blueyfriends",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; privy match provisional"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_impressions_2coin_privy_minisheet_muffinsocks",
+      "name": "2024 Bluey Limited-Edition $1 2-Coin and Minisheet Collection - Muffin & Socks",
+      "series": "series1_november",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "200 collections produced",
+      "issueQuantity": 200,
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf",
+      "sourceLabel": "Australia Post Impressions 2024 catalogue ↗",
+      "collectionNote": "Each 2-Coin and Minisheet Collection includes the design’s 2024 $1 uncirculated coin and $1 privy mark uncirculated coin (original September releases, unlimited mintage), a metallic gold MyStamps minisheet and a metallic gold MyStamp affixed to the cover (190 × 110 mm), as listed in Impressions 2024.",
+      "coin_relationships": [
+        {
+          "variant_id": "2024-september-folder-muffinsocks",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; identity match provisional"
+        },
+        {
+          "variant_id": "s1_card_muffinsocks",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; privy match provisional"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_impressions_2coin_privy_minisheet_set",
+      "name": "2024 Bluey Limited-Edition $1 2-Coin and Minisheet Collection Set",
+      "series": "series1_november",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "100 sets produced",
+      "issueQuantity": 100,
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf",
+      "sourceLabel": "Australia Post Impressions 2024 catalogue ↗",
+      "collectionNote": "All ten 2-Coin and Minisheet Collections encased in a limited-edition slipcase with foiled numbering matching each individual collection (Impressions 2024).",
+      "coin_relationships": [],
+      "relationship_status": "not yet classified",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_coloured_bluey",
+      "name": "2024 Bluey $1 AlBr Coloured Uncirculated",
+      "series": "series1_june",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": 30000,
+      "mintageLabel": "30,000 mintage ceiling (5,000 carded / 25,000 in sets)",
+      "issueQuantity": 5000,
+      "productCode": "11369",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_coloured_bluey",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_coloured_heelers",
+      "name": "2024 Bluey Heeler Family $1 AlBr Coloured Uncirculated",
+      "series": "series1_june",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": 30000,
+      "mintageLabel": "30,000 mintage ceiling (5,000 carded / 25,000 in sets)",
+      "issueQuantity": 5000,
+      "productCode": "11370",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_coloured_heelers",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_coloured_grannies",
+      "name": "2024 Bluey Grannies $1 AlBr Coloured Uncirculated",
+      "series": "series1_june",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": 30000,
+      "mintageLabel": "30,000 mintage ceiling (5,000 carded / 25,000 in sets)",
+      "issueQuantity": 5000,
+      "productCode": "11371",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_coloured_grannies",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_three_coin_set",
+      "name": "2024 Bluey $1 Dollarbuck Three-Coin Set",
+      "series": "series1_june",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": 30000,
+      "issueQuantity": 25000,
+      "productCode": "11368",
+      "ramProductName": "$1 Coloured Uncirculated Three-Coin Set - Bluey Dollarbucks",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_coloured_bluey",
+          "relationship": "contains",
+          "certainty": "catalogue-derived"
+        },
+        {
+          "variant_id": "s1_coloured_heelers",
+          "relationship": "contains",
+          "certainty": "catalogue-derived"
+        },
+        {
+          "variant_id": "s1_coloured_grannies",
+          "relationship": "contains",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_card_bluey",
+      "name": "2024 Bluey $1 Privy Mark Card",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Unlimited mintage",
+      "issueQuantity": 7250,
+      "productCode": "11428",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_card_bluey",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_card_heelers",
+      "name": "2024 Bluey Heeler Family $1 Privy Mark Card",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Unlimited mintage",
+      "issueQuantity": 7250,
+      "productCode": "11429",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_card_heelers",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_card_bingo",
+      "name": "2024 Bluey Bingo $1 Privy Mark Card",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Unlimited mintage",
+      "issueQuantity": 7250,
+      "productCode": "11430",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_card_bingo",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_card_muffinsocks",
+      "name": "2024 Bluey Muffin & Socks $1 Privy Mark Card",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Unlimited mintage",
+      "issueQuantity": 7250,
+      "productCode": "11431",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_card_muffinsocks",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_card_stripes",
+      "name": "2024 Bluey Stripe, Trixie & Nana $1 Privy Mark Card",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Unlimited mintage",
+      "issueQuantity": 7250,
+      "productCode": "11432",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_card_stripes",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_card_radfrisky",
+      "name": "2024 Bluey Uncle Rad & Frisky $1 Privy Mark Card",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Unlimited mintage",
+      "issueQuantity": 7250,
+      "productCode": "11433",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_card_radfrisky",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_card_blueyfriends",
+      "name": "2024 Bluey & Friends $1 Privy Mark Card",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Unlimited mintage",
+      "issueQuantity": 7250,
+      "productCode": "11434",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_card_blueyfriends",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_card_blueybingofriends",
+      "name": "2024 Bluey, Bingo & Friends $1 Privy Mark Card",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Unlimited mintage",
+      "issueQuantity": 7252,
+      "productCode": "11435",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_card_blueybingofriends",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_card_mumdad",
+      "name": "2024 Bluey Chilli & Bandit $1 Privy Mark Card",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Unlimited mintage",
+      "issueQuantity": 7250,
+      "productCode": "11436",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_card_mumdad",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_card_grannies",
+      "name": "2024 Bluey Grannies $1 Privy Mark Card",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Unlimited mintage",
+      "issueQuantity": 7250,
+      "productCode": "11437",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_card_grannies",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_pnc_bluey",
+      "name": "2024 Bluey $1 PNC",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Coin mintage unlimited; 7,500 covers produced",
+      "issueQuantity": 7500,
+      "productCode": "11635",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_card_bluey",
+          "relationship": "possibly contains",
+          "certainty": "unverified: Mint lists both unmarked and envelope-privy PNCs; check specific product",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_pnc_family",
+      "name": "2024 Bluey Heeler Family $1 PNC",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Coin mintage unlimited; 6,500 covers produced",
+      "issueQuantity": 6500,
+      "productCode": "11636",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_card_heelers",
+          "relationship": "possibly contains",
+          "certainty": "unverified: Mint lists both unmarked and envelope-privy PNCs; check specific product",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_pnc_bingo",
+      "name": "2024 Bluey Bingo $1 PNC",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Coin mintage unlimited; 6,500 covers produced",
+      "issueQuantity": 6500,
+      "productCode": "11637",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_card_bingo",
+          "relationship": "possibly contains",
+          "certainty": "unverified: Mint lists both unmarked and envelope-privy PNCs; check specific product",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_pnc_muffinsocks",
+      "name": "2024 Bluey Muffin & Socks $1 PNC",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Coin mintage unlimited; 6,500 covers produced",
+      "issueQuantity": 6500,
+      "productCode": "11638",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_card_muffinsocks",
+          "relationship": "possibly contains",
+          "certainty": "unverified: Mint lists both unmarked and envelope-privy PNCs; check specific product",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_pnc_radfrisky",
+      "name": "2024 Bluey Uncle Rad & Frisky $1 PNC",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Coin mintage unlimited; 6,500 covers produced",
+      "issueQuantity": 6500,
+      "productCode": "11639",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_card_radfrisky",
+          "relationship": "possibly contains",
+          "certainty": "unverified: Mint lists both unmarked and envelope-privy PNCs; check specific product",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_pnc_stripes",
+      "name": "2024 Bluey Stripe, Trixie & Nana $1 PNC",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Coin mintage unlimited; 6,500 covers produced",
+      "issueQuantity": 6500,
+      "productCode": "11640",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_card_stripes",
+          "relationship": "possibly contains",
+          "certainty": "unverified: Mint lists both unmarked and envelope-privy PNCs; check specific product",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_pnc_blueybingofriends",
+      "name": "2024 Bluey, Bingo & Friends $1 PNC",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Coin mintage unlimited; 6,500 covers produced",
+      "issueQuantity": 6500,
+      "productCode": "11641",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_card_blueybingofriends",
+          "relationship": "possibly contains",
+          "certainty": "unverified: Mint lists both unmarked and envelope-privy PNCs; check specific product",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_pnc_blueyfriends",
+      "name": "2024 Bluey & Friends $1 PNC",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Coin mintage unlimited; 6,500 covers produced",
+      "issueQuantity": 6500,
+      "productCode": "11642",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_card_blueyfriends",
+          "relationship": "possibly contains",
+          "certainty": "unverified: Mint lists both unmarked and envelope-privy PNCs; check specific product",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_pnc_mumdad",
+      "name": "2024 Bluey Chilli & Bandit $1 PNC",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Coin mintage unlimited; 6,500 covers produced",
+      "issueQuantity": 6500,
+      "productCode": "11643",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_card_mumdad",
+          "relationship": "possibly contains",
+          "certainty": "unverified: Mint lists both unmarked and envelope-privy PNCs; check specific product",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_pnc_grannies",
+      "name": "2024 Bluey Grannies $1 PNC",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Coin mintage unlimited; 6,500 covers produced",
+      "issueQuantity": 6500,
+      "productCode": "11644",
+      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
+      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_card_grannies",
+          "relationship": "possibly contains",
+          "certainty": "unverified: Mint lists both unmarked and envelope-privy PNCs; check specific product",
+          "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_pnc_set_ten",
+      "name": "2024 Bluey $1 PNC 10-Cover Set",
+      "series": "series1_september",
+      "year": 2024,
+      "denomination": 1,
+      "mintage": null,
+      "mintageLabel": "Coin mintage unlimited; 1,000 sets produced",
+      "issueQuantity": 1000,
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2024/stamp-bulletin-391/stamp-bulletin-391.pdf",
+      "sourceLabel": "Australia Post Stamp Bulletin 391 ↗",
+      "collectionNote": "Exclusive collection of all ten Bluey PNCs, limited to 1,000 sets, as listed in Australia Post Stamp Bulletin 391.",
+      "coin_relationships": [],
+      "relationship_status": "not yet classified",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s2_xmas_unc",
+      "name": "2025 Bluey Christmas $1 AlBr Coloured Uncirculated",
+      "series": "series2",
+      "year": 2025,
+      "denomination": 1,
+      "mintage": 125000,
+      "issueQuantity": 125000,
+      "productCode": "11982",
+      "coin_relationships": [
+        {
+          "variant_id": "s2_xmas_unc",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s2_xmas_silv",
+      "name": "2025 Bluey Christmas $1 Silver Coloured Proof",
+      "series": "series2",
+      "year": 2025,
+      "denomination": 1,
+      "mintage": 10000,
+      "issueQuantity": 10000,
+      "productCode": "11981",
+      "coin_relationships": [
+        {
+          "variant_id": "s2_xmas_silv",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s1_xmas_stamp_pack_2024",
+      "name": "2024 Bluey Christmas Stamp Pack",
+      "series": "series1",
+      "year": 2024,
+      "denomination": null,
+      "mintage": null,
+      "mintageLabel": "Stamp print quantity unpublished",
+      "productCode": "76602869",
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2024/stamp-bulletin-393/stamp-bulletin-393.pdf",
+      "sourceLabel": "Australia Post Stamp Bulletin 393 ↗",
+      "coin_relationships": [],
+      "relationship_status": "not yet classified",
+      "existing_product_flags": {}
+    },
+    {
+      "id": "s3_folder",
+      "name": "2026 Bluey $2 5-Coin Tube & Folder Set · Sealed",
+      "series": "series3",
+      "year": 2026,
+      "denomination": 2,
+      "mintage": null,
+      "mintageLabel": "Full production not yet published: RAM’s 2025–26 report counts 15,000 sets made by 30 June 2026, and production continued after that date",
+      "issueQuantity": null,
+      "productCode": "11956",
+      "sourceUrl": "https://www.ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+      "collectionNote": "Every 2026 tube & folder set includes the two coloured $2 till coins (Bluey and Bingo) as well as the five uncirculated coins: seven coins in total. The third coloured coin, Sleepytime, is the 1-in-10 chase.",
+      "coin_relationships": [
+        {
+          "variant_id": "2026-folder-rain",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2026-folder-sleepytime",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2026-folder-camping",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2026-folder-babyrace",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2026-folder-granny",
+          "relationship": "contains",
+          "certainty": "provisional"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s3_folder_opened",
+      "name": "2026 Bluey $2 5-Coin Tube & Folder Set · Opened",
+      "series": "series3",
+      "year": 2026,
+      "denomination": 2,
+      "mintage": null,
+      "mintageLabel": "Full production not yet published: RAM’s 2025–26 report counts 15,000 sets made by 30 June 2026, and production continued after that date",
+      "issueQuantity": null,
+      "productCode": "11956",
+      "sourceUrl": "https://www.ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+      "collectionNote": "State 2 of 3 (Opened): The same RAM product 11956 with the tube opened: five uncirculated coins plus the two coloured $2 till coins (Bluey and Bingo) that come with every set, and no Sleepytime chase coin.",
+      "coin_relationships": [
+        {
+          "variant_id": "2026-folder-rain",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2026-folder-sleepytime",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2026-folder-camping",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2026-folder-babyrace",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2026-folder-granny",
+          "relationship": "contains",
+          "certainty": "provisional"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s3_folder_chase",
+      "name": "2026 Bluey $2 5-Coin Tube & Folder Set · with Chase Coin",
+      "series": "series3",
+      "year": 2026,
+      "denomination": 2,
+      "mintage": null,
+      "mintageLabel": "About 1 in 10 tubes; total not yet known. RAM’s 2025–26 report counts 15,000 sets made by 30 June 2026 (about 1,500 chase coins by then), and production continued after that date",
+      "issueQuantity": null,
+      "productCode": "11956",
+      "sourceUrl": "https://www.ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+      "collectionNote": "State 3 of 3 (Chase): The full 2026 set (five uncirculated coins plus the two coloured till coins that come with every tube) including the 1-in-10 special-coloured Sleepytime $2 coin (RAM product 11956). How many exist depends on the full tube production, which RAM has not yet published.",
+      "derivedScarcity": null,
+      "coin_relationships": [],
+      "relationship_status": "not yet classified",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s3_proof_ab",
+      "name": "2026 Bluey Heeler Family $2 AlBr Coloured Proof",
+      "series": "series3",
+      "year": 2026,
+      "denomination": 2,
+      "mintage": 10500,
+      "issueQuantity": 9800,
+      "productCode": "11997",
+      "coin_relationships": [
+        {
+          "variant_id": "s3_proof_ab",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s3_proof_silv",
+      "name": "2026 Bluey Heeler Family $2 Silver Coloured Proof",
+      "series": "series3",
+      "year": 2026,
+      "denomination": 2,
+      "mintage": 12000,
+      "issueQuantity": 10800,
+      "productCode": "11996",
+      "coin_relationships": [
+        {
+          "variant_id": "s3_proof_silv",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s3_maxicard_pack",
+      "name": "2026 Bluey Pre-Paid Concertina Maxicard Pack",
+      "series": "series3",
+      "year": 2026,
+      "denomination": null,
+      "mintage": null,
+      "mintageLabel": "Mintage unpublished",
+      "productCode": "2336510",
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2026/stamp-bulletin-401/stamp-bulletin-401.pdf",
+      "sourceLabel": "Australia Post Stamp Bulletin 401 ↗",
+      "collectionNote": "Five Bluey maxicard designs with worldwide postage and foiled postmarks, as listed in Australia Post Stamp Bulletin 401.",
+      "coin_relationships": [],
+      "relationship_status": "not yet classified",
+      "existing_product_flags": {}
+    },
+    {
+      "id": "s3_stamp_pack",
+      "name": "2026 Bluey MyStamps Pack",
+      "series": "series3",
+      "year": 2026,
+      "denomination": null,
+      "mintage": null,
+      "mintageLabel": "Stamp print quantity unpublished",
+      "productCode": "2336509",
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2026/stamp-bulletin-401/stamp-bulletin-401.pdf",
+      "sourceLabel": "Australia Post Stamp Bulletin 401 ↗",
+      "coin_relationships": [],
+      "relationship_status": "not yet classified",
+      "existing_product_flags": {}
+    },
+    {
+      "id": "s3_sleepytime_insert",
+      "name": "2026 Bluey Sleepytime $2 Special Coloured Coin · Tube Insert",
+      "series": "series3",
+      "year": 2026,
+      "denomination": 2,
+      "mintage": null,
+      "mintageLabel": "About 1 in 10 tubes; total not yet known. RAM’s 2025–26 report counts 15,000 sets made by 30 June 2026 (about 1,500 chase coins by then), and production continued after that date",
+      "sourceUrl": "https://www.ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
+      "collectionNote": "A special-coloured Sleepytime coin is randomly packed in about 1 in 10 tubes (RAM product 11956). RAM’s 2025–26 report counts 15,000 tube sets made by 30 June 2026, so about 1,500 chase coins existed by then; production continued, and the full total arrives with the next RAM annual report. The coloured Sleepytime coin is also in the 2026 Sleepytime Limited-Edition PNC (3,500 made).",
+      "derivedScarcity": null,
+      "coin_relationships": [
+        {
+          "variant_id": "s3_sleepytime_insert",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s3_till_bluey",
+      "name": "2026 Bluey $2 Coloured Till Coin",
+      "series": "series3",
+      "year": 2026,
+      "denomination": 2,
+      "mintage": null,
+      "mintageLabel": "Circulating till coin (Face value $2)",
+      "collectionNote": "One of two additional coloured $2 designs that fit the 2026 folder. Bluey and Bingo till coins are obtained separately in change at participating Australia Post stores.",
+      "coin_relationships": [
+        {
+          "variant_id": "s3_till_bluey",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s3_till_bingo",
+      "name": "2026 Bluey Bingo $2 Coloured Till Coin",
+      "series": "series3",
+      "year": 2026,
+      "denomination": 2,
+      "mintage": null,
+      "mintageLabel": "Circulating till coin (Face value $2)",
+      "collectionNote": "One of two additional coloured $2 designs that fit the 2026 folder. Bluey and Bingo till coins are obtained separately in change at participating Australia Post stores.",
+      "coin_relationships": [
+        {
+          "variant_id": "s3_till_bingo",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s3_rain_privy",
+      "name": "2026 Bluey Rain $2 Privy Mark",
+      "series": "series3",
+      "year": 2026,
+      "denomination": 2,
+      "mintage": 20500,
+      "issueQuantity": 20500,
+      "productCode": "12001",
+      "sourceUrl": "https://ramint.runfair.com/en-US/au/2026-2-dollar-privy-mark-uncirculated-coin-in-card-bluey-rain",
+      "sourceLabel": "Royal Australian Mint product page",
+      "coin_relationships": [
+        {
+          "variant_id": "s3_rain_privy",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s3_sleepytime_privy",
+      "name": "2026 Bluey Sleepytime $2 Privy Mark",
+      "series": "series3",
+      "year": 2026,
+      "denomination": 2,
+      "mintage": 20500,
+      "issueQuantity": 20500,
+      "productCode": "12003",
+      "sourceUrl": "https://ramint.runfair.com/en-US/au/2026-2-dollar-privy-mark-uncirculated-coin-in-card-bluey-sleepytime",
+      "sourceLabel": "Royal Australian Mint product page",
+      "coin_relationships": [
+        {
+          "variant_id": "s3_sleepytime_privy",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s3_camping_privy",
+      "name": "2026 Bluey Camping $2 Privy Mark",
+      "series": "series3",
+      "year": 2026,
+      "denomination": 2,
+      "mintage": 20500,
+      "issueQuantity": 20500,
+      "productCode": "12005",
+      "sourceUrl": "https://ramint.runfair.com/en-US/au/2026-2-dollar-privy-mark-uncirculated-coin-in-card-bluey-camping",
+      "sourceLabel": "Royal Australian Mint product page",
+      "coin_relationships": [
+        {
+          "variant_id": "s3_camping_privy",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s3_babyrace_privy",
+      "name": "2026 Bluey Baby Race $2 Privy Mark",
+      "series": "series3",
+      "year": 2026,
+      "denomination": 2,
+      "mintage": 20500,
+      "issueQuantity": 20500,
+      "productCode": "12007",
+      "sourceUrl": "https://ramint.runfair.com/en-US/au/2026-2-dollar-privy-mark-uncirculated-coin-in-card-bluey-baby-race",
+      "sourceLabel": "Royal Australian Mint product page",
+      "coin_relationships": [
+        {
+          "variant_id": "s3_babyrace_privy",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s3_granny_privy",
+      "name": "2026 Bluey Granny Mobile $2 Privy Mark",
+      "series": "series3",
+      "year": 2026,
+      "denomination": 2,
+      "mintage": 20500,
+      "issueQuantity": 20500,
+      "productCode": "12009",
+      "sourceUrl": "https://ramint.runfair.com/en-US/au/2026-2-dollar-privy-mark-uncirculated-coin-in-card-bluey-granny-mobile",
+      "sourceLabel": "Royal Australian Mint product page",
+      "coin_relationships": [
+        {
+          "variant_id": "s3_granny_privy",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s3_pnc_bluey",
+      "name": "2026 Bluey For Real Life $2 PNC",
+      "series": "series3",
+      "year": 2026,
+      "denomination": 2,
+      "mintage": 10000,
+      "mintageLabel": "10,000 covers produced",
+      "issueQuantity": 10000,
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2026/stamp-bulletin-401/stamp-bulletin-401.pdf",
+      "sourceLabel": "AusPost Stamp Bulletin 401 ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s3_till_bluey",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; verify against original product evidence"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s3_pnc_bingo",
+      "name": "2026 Bluey Bingo Hooray $2 PNC",
+      "series": "series3",
+      "year": 2026,
+      "denomination": 2,
+      "mintage": 10000,
+      "mintageLabel": "10,000 covers produced",
+      "issueQuantity": 10000,
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2026/stamp-bulletin-401/stamp-bulletin-401.pdf",
+      "sourceLabel": "AusPost Stamp Bulletin 401 ↗",
+      "coin_relationships": [
+        {
+          "variant_id": "s3_till_bingo",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; verify against original product evidence"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s3_pin_babyrace",
+      "name": "2026 Bluey Stamp and Pin Cover - Baby Race",
+      "series": "series3",
+      "year": 2026,
+      "denomination": null,
+      "mintage": 3000,
+      "mintageLabel": "3,000 covers produced",
+      "issueQuantity": 3000,
+      "productCode": "2336511",
+      "sourceUrl": "https://auspost.com.au/shop/product/bluey-stamp-and-pin-cover-baby-race-2336511int",
+      "sourceLabel": "Australia Post Stamp Bulletin 401 ↗",
+      "coin_relationships": [],
+      "relationship_status": "not yet classified",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s3_pin_camping",
+      "name": "2026 Bluey Stamp and Pin Cover - Camping",
+      "series": "series3",
+      "year": 2026,
+      "denomination": null,
+      "mintage": 3000,
+      "mintageLabel": "3,000 covers produced",
+      "issueQuantity": 3000,
+      "productCode": "2336512",
+      "sourceUrl": "https://auspost.com.au/shop/product/bluey-stamp-and-pin-cover-camping-2336512int",
+      "sourceLabel": "Australia Post Stamp Bulletin 401 ↗",
+      "coin_relationships": [],
+      "relationship_status": "not yet classified",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s3_pin_granny",
+      "name": "2026 Bluey Stamp and Pin Cover - Granny Mobile",
+      "series": "series3",
+      "year": 2026,
+      "denomination": null,
+      "mintage": 3000,
+      "mintageLabel": "3,000 covers produced",
+      "issueQuantity": 3000,
+      "productCode": "2336513",
+      "sourceUrl": "https://auspost.com.au/shop/product/bluey-stamp-and-pin-cover-granny-mobile-2336513int",
+      "sourceLabel": "Australia Post Stamp Bulletin 401 ↗",
+      "coin_relationships": [],
+      "relationship_status": "not yet classified",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s3_pin_rain",
+      "name": "2026 Bluey Stamp and Pin Cover - Rain",
+      "series": "series3",
+      "year": 2026,
+      "denomination": null,
+      "mintage": 3000,
+      "mintageLabel": "3,000 covers produced",
+      "issueQuantity": 3000,
+      "productCode": "2336514",
+      "sourceUrl": "https://auspost.com.au/shop/product/bluey-stamp-and-pin-cover-rain-2336514int",
+      "sourceLabel": "Australia Post Stamp Bulletin 401 ↗",
+      "coin_relationships": [],
+      "relationship_status": "not yet classified",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s3_pin_sleepytime",
+      "name": "2026 Bluey Stamp and Pin Cover - Sleepytime",
+      "series": "series3",
+      "year": 2026,
+      "denomination": null,
+      "mintage": 3000,
+      "mintageLabel": "3,000 covers produced",
+      "issueQuantity": 3000,
+      "productCode": "2336515",
+      "sourceUrl": "https://auspost.com.au/shop/product/bluey-stamp-and-pin-cover-sleepy-time-2336515int",
+      "sourceLabel": "Australia Post Stamp Bulletin 401 ↗",
+      "coin_relationships": [],
+      "relationship_status": "not yet classified",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "76604957",
+      "name": "2026 Bluey Two-Coin & Minisheet Collection, Limited-Edition Boxed Set of 5",
+      "series": "impressions2026",
+      "year": 2026,
+      "denomination": null,
+      "mintage": 500,
+      "mintageLabel": "500 produced",
+      "issueQuantity": 500,
+      "productCode": null,
+      "sourceLabel": "Australia Post Limited Editions & Collectables 2026, p.5",
+      "coin_relationships": [
+        {
+          "variant_id": "2026-folder-rain",
+          "relationship": "contains",
+          "certainty": "provisional identity match; official product specifies one uncirculated and one privy coin per episode",
+          "source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
+        },
+        {
+          "variant_id": "s3_rain_privy",
+          "relationship": "contains",
+          "certainty": "provisional identity match; official product specifies one uncirculated and one privy coin per episode",
+          "source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
+        },
+        {
+          "variant_id": "2026-folder-sleepytime",
+          "relationship": "contains",
+          "certainty": "provisional identity match; official product specifies one uncirculated and one privy coin per episode",
+          "source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
+        },
+        {
+          "variant_id": "s3_sleepytime_privy",
+          "relationship": "contains",
+          "certainty": "provisional identity match; official product specifies one uncirculated and one privy coin per episode",
+          "source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
+        },
+        {
+          "variant_id": "2026-folder-camping",
+          "relationship": "contains",
+          "certainty": "provisional identity match; official product specifies one uncirculated and one privy coin per episode",
+          "source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
+        },
+        {
+          "variant_id": "s3_camping_privy",
+          "relationship": "contains",
+          "certainty": "provisional identity match; official product specifies one uncirculated and one privy coin per episode",
+          "source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
+        },
+        {
+          "variant_id": "2026-folder-babyrace",
+          "relationship": "contains",
+          "certainty": "provisional identity match; official product specifies one uncirculated and one privy coin per episode",
+          "source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
+        },
+        {
+          "variant_id": "s3_babyrace_privy",
+          "relationship": "contains",
+          "certainty": "provisional identity match; official product specifies one uncirculated and one privy coin per episode",
+          "source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
+        },
+        {
+          "variant_id": "2026-folder-granny",
+          "relationship": "contains",
+          "certainty": "provisional identity match; official product specifies one uncirculated and one privy coin per episode",
+          "source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
+        },
+        {
+          "variant_id": "s3_granny_privy",
+          "relationship": "contains",
+          "certainty": "provisional identity match; official product specifies one uncirculated and one privy coin per episode",
+          "source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
+        }
+      ],
+      "relationship_status": "not yet classified",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "76604959",
+      "name": "2026 Bluey Limited-Edition Three-Coin PNC",
+      "series": "impressions2026",
+      "year": 2026,
+      "denomination": null,
+      "mintage": 1000,
+      "mintageLabel": "1,000 produced",
+      "issueQuantity": 1000,
+      "productCode": null,
+      "sourceLabel": "Australia Post Limited Editions & Collectables 2026, p.5",
+      "coin_relationships": [],
+      "relationship_status": "not yet classified",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "76604956",
+      "name": "2026 Bluey $1 and $2 Limited-Edition Two-Coin PNC",
+      "series": "impressions2026",
+      "year": 2026,
+      "denomination": null,
+      "mintage": 150,
+      "mintageLabel": "150 produced",
+      "issueQuantity": 150,
+      "productCode": null,
+      "sourceLabel": "Australia Post Limited Editions & Collectables 2026, p.5",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_card_bluey",
+          "relationship": "contains",
+          "certainty": "official catalogue; product identity matched"
+        },
+        {
+          "variant_id": "s3_till_bluey",
+          "relationship": "contains",
+          "certainty": "official catalogue; product identity matched"
+        }
+      ],
+      "relationship_status": "identified from official catalogue; variant equivalence requires final review",
+      "relationship_source": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "76605600",
+      "name": "2026 Bingo $1 and $2 Limited-Edition Two-Coin PNC",
+      "series": "impressions2026",
+      "year": 2026,
+      "denomination": null,
+      "mintage": 150,
+      "mintageLabel": "150 produced",
+      "issueQuantity": 150,
+      "productCode": null,
+      "sourceLabel": "Australia Post Limited Editions & Collectables 2026, p.5",
+      "coin_relationships": [],
+      "relationship_status": "not yet classified",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "76604958",
+      "name": "2026 Heelers Proof 2-Coin Limited-Edition Minisheet Collection",
+      "series": "impressions2026",
+      "year": 2026,
+      "denomination": null,
+      "mintage": 500,
+      "mintageLabel": "500 produced",
+      "issueQuantity": 500,
+      "productCode": null,
+      "sourceLabel": "Australia Post Impressions 2026 (RRP as relayed); eBay AU captured listings 23 Nov 2026",
+      "collectionNote": "Official catalogue describes one 2026 Heeler family coloured proof coin and one 2026 Heeler family coloured silver proof coin; 500 collections produced.",
+      "coin_relationships": [
+        {
+          "variant_id": "s3_proof_ab",
+          "relationship": "contains",
+          "certainty": "official catalogue; product identity matched"
+        },
+        {
+          "variant_id": "s3_proof_silv",
+          "relationship": "contains",
+          "certainty": "official catalogue; product identity matched"
+        }
+      ],
+      "relationship_status": "identified from official catalogue; variant equivalence requires final review",
+      "relationship_source": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf",
+      "existing_product_flags": {
+        "coloured": {
+          "value": false,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "76604951",
+      "name": "2026 Heelers Silver Proof Limited-Edition PNC",
+      "series": "impressions2026",
+      "year": 2026,
+      "denomination": null,
+      "mintage": 700,
+      "mintageLabel": "700 produced",
+      "issueQuantity": 700,
+      "productCode": null,
+      "sourceLabel": "Australia Post Impressions 2026 (RRP as relayed); eBay AU captured listings 23 Nov 2026",
+      "collectionNote": "Production run 700 per the Australia Post Impressions 2026 catalogue (limit 1 per household). Preorder listing. Where to Buy: eBay search link, item URL pending (lowest live listing read from search results 23 Nov 2026).",
+      "coin_relationships": [
+        {
+          "variant_id": "s3_proof_silv",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; verify against original product evidence"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "76604950",
+      "name": "2026 Heelers Proof Limited-Edition PNC",
+      "series": "impressions2026",
+      "year": 2026,
+      "denomination": null,
+      "mintage": 200,
+      "mintageLabel": "200 produced",
+      "issueQuantity": 200,
+      "productCode": null,
+      "sourceLabel": "Australia Post Impressions 2026 (RRP as relayed); eBay AU captured listing 23 Nov 2026",
+      "collectionNote": "Production run 200 per the Australia Post Impressions 2026 catalogue (limit 1 per household). RRP (AP) $120. Lowest Buy It Now captured 23 Nov 2026: $299.95 (spectrum_design22, free delivery). Where to Buy: eBay search link, item URL pending.",
+      "coin_relationships": [
+        {
+          "variant_id": "s3_proof_ab",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; verify against original product evidence"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "76604949",
+      "name": "2026 Bluey Sleepytime Limited-Edition PNC",
+      "series": "impressions2026",
+      "year": 2026,
+      "denomination": null,
+      "mintage": 3500,
+      "mintageLabel": "3,500 produced",
+      "issueQuantity": 3500,
+      "productCode": null,
+      "sourceLabel": "Australia Post Impressions 2026 (RRP as relayed); eBay AU captured listings 23 Nov 2026",
+      "collectionNote": "Production run 3,500 per the Australia Post Impressions 2026 catalogue (limit 1 per household). Pack numbered 0001/3500. Pack postmarked 23 Nov 2026, Brisbane QLD 4000. Card shows no price; RRP (AP) $65.00 is a sold-out reference only. Mint release code pending: none on the pack or coin. Where to Buy: eBay item link (live, 23 Nov 2026).",
+      "coin_relationships": [],
+      "relationship_status": "not yet classified",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s4_cricket_unc",
+      "name": "2027 Bluey Cricket $1 AlBr Coloured Uncirculated",
+      "series": "series4",
+      "year": 2027,
+      "denomination": 1,
+      "mintage": 200000,
+      "productCode": "12077",
+      "sourceUrl": "https://ramint.runfair.com/en-US/au/2027-1-dollar-coloured-uncirculated-coin-bluey-cricket",
+      "coin_relationships": [
+        {
+          "variant_id": "s4_cricket_unc",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    },
+    {
+      "id": "s4_cricket_proof",
+      "name": "2027 Bluey Cricket $1 Silver Coloured Proof",
+      "series": "series4",
+      "year": 2027,
+      "denomination": 1,
+      "mintage": 20000,
+      "productCode": "12078",
+      "sourceUrl": "https://ramint.runfair.com/en-US/au/2027-1-dollar-coloured-silver-proof-coin-bluey-cricket",
+      "coin_relationships": [
+        {
+          "variant_id": "s4_cricket_proof",
+          "relationship": "represents",
+          "certainty": "catalogue-derived"
+        }
+      ],
+      "relationship_status": "partial; review required",
+      "existing_product_flags": {
+        "coloured": {
+          "value": true,
+          "status": "unverified existing product flag"
+        }
+      }
+    }
+  ],
+  "open_questions": [
+    "Match 2024 folder coins to circulating and other unmarked coins; avoid double-counting.",
+    "Verify 2024 and 2026 PNC coin identities and privy marks against original sources.",
+    "Resolve whether the 2026 coloured till coins accompany the folder.",
+    "Verify each coin mintage and product production figure directly against original reports; distinguish caps, production and estimates.",
+    "Review 2027 cricket release dates and product details."
+  ],
+  "evidence_notes": [
+    {
+      "source": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf",
+      "pages": [
+        4,
+        5
+      ],
+      "finding": "The Heelers proof collection contains a coloured proof and a coloured silver proof. The Bluey $1 and $2 PNC contains the 2024 Bluey privy coin and 2026 Bluey coloured coin. The five episode collections each contain an uncirculated and a privy coin."
+    },
+    {
+      "source": "https://collectables.auspost.com.au/content/dam/collectables/documents/bluey-collectable-coins-faqs.pdf",
+      "pages": [
+        1,
+        3
+      ],
+      "finding": "The 2024 Australia Post envelope privy coins are sold in coin cards or PNCs, while the folder contains the ten designs. Till and folder equivalence still requires direct verification."
+    }
+  ],
+  "attribute_policy": "Attributes describe the individual coin, not its packaging. Null means unknown, not false. Existing product flags are provisional catalogue claims and require source verification. Matching designs and markings count once even when circulated and sold uncirculated in a folder."
+}
