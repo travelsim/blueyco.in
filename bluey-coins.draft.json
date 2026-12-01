@@ -1375,7 +1375,7 @@
       "display_name": "2026 Rain $2 unmarked uncirculated folder coin",
       "denomination_aud": 2,
       "year": 2026,
-      "identity_status": "provisional: compare with PNC coins",
+      "identity_status": "unmarked uncirculated folder coin; same identity as the uncirculated coin in the official 5-episode boxed set (one uncirculated + one privy per episode); distinct from the star-privy card coin",
       "coin_mintage": null,
       "mintage_label": null,
       "source_product_ids": [
@@ -1395,7 +1395,8 @@
           "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
           "basis": "Royal Australian Mint release description"
         }
-      }
+      },
+      "identity_source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
     },
     {
       "id": "2026-folder-sleepytime",
@@ -1404,7 +1405,7 @@
       "display_name": "2026 Sleepytime $2 unmarked uncirculated folder coin",
       "denomination_aud": 2,
       "year": 2026,
-      "identity_status": "provisional: compare with PNC coins",
+      "identity_status": "unmarked uncirculated folder coin; same identity as the uncirculated coin in the official 5-episode boxed set (one uncirculated + one privy per episode); distinct from the star-privy card coin",
       "coin_mintage": null,
       "mintage_label": null,
       "source_product_ids": [
@@ -1424,7 +1425,8 @@
           "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
           "basis": "Royal Australian Mint release description"
         }
-      }
+      },
+      "identity_source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
     },
     {
       "id": "2026-folder-camping",
@@ -1433,7 +1435,7 @@
       "display_name": "2026 Camping $2 unmarked uncirculated folder coin",
       "denomination_aud": 2,
       "year": 2026,
-      "identity_status": "provisional: compare with PNC coins",
+      "identity_status": "unmarked uncirculated folder coin; same identity as the uncirculated coin in the official 5-episode boxed set (one uncirculated + one privy per episode); distinct from the star-privy card coin",
       "coin_mintage": null,
       "mintage_label": null,
       "source_product_ids": [
@@ -1453,7 +1455,8 @@
           "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
           "basis": "Royal Australian Mint release description"
         }
-      }
+      },
+      "identity_source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
     },
     {
       "id": "2026-folder-babyrace",
@@ -1462,7 +1465,7 @@
       "display_name": "2026 Baby Race $2 unmarked uncirculated folder coin",
       "denomination_aud": 2,
       "year": 2026,
-      "identity_status": "provisional: compare with PNC coins",
+      "identity_status": "unmarked uncirculated folder coin; same identity as the uncirculated coin in the official 5-episode boxed set (one uncirculated + one privy per episode); distinct from the star-privy card coin",
       "coin_mintage": null,
       "mintage_label": null,
       "source_product_ids": [
@@ -1482,7 +1485,8 @@
           "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
           "basis": "Royal Australian Mint release description"
         }
-      }
+      },
+      "identity_source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
     },
     {
       "id": "2026-folder-granny",
@@ -1491,7 +1495,7 @@
       "display_name": "2026 Granny Mobile $2 unmarked uncirculated folder coin",
       "denomination_aud": 2,
       "year": 2026,
-      "identity_status": "provisional: compare with PNC coins",
+      "identity_status": "unmarked uncirculated folder coin; same identity as the uncirculated coin in the official 5-episode boxed set (one uncirculated + one privy per episode); distinct from the star-privy card coin",
       "coin_mintage": null,
       "mintage_label": null,
       "source_product_ids": [
@@ -1511,7 +1515,8 @@
           "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
           "basis": "Royal Australian Mint release description"
         }
-      }
+      },
+      "identity_source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
     }
   ],
   "products": [
@@ -1782,12 +1787,64 @@
       "derivedScarcityLabel": "~15,750 coins (1-in-10 hit from 157,500 tube sets)",
       "coin_relationships": [
         {
+          "variant_id": "s1_bluey",
+          "relationship": "possibly_contains",
+          "certainty": "Unclear whether the coloured chase replaces the uncoloured design",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/bluey-collectable-coins-faqs.pdf"
+        },
+        {
+          "variant_id": "s1_bingo",
+          "relationship": "contains",
+          "certainty": "matched by design and distribution; Australia Post 2024 FAQ",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/bluey-collectable-coins-faqs.pdf"
+        },
+        {
+          "variant_id": "2024-september-folder-heelers",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-grannies",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-muffinsocks",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-stripes",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-radfrisky",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-blueyfriends",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-blueybingofriends",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-mumdad",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
           "variant_id": "s1_coloured_insert_variant",
-          "relationship": "represents",
-          "certainty": "catalogue-derived"
+          "relationship": "contains",
+          "certainty": "catalogue-derived chase variant"
         }
       ],
-      "relationship_status": "partial; review required",
+      "relationship_status": "Chase and other designs linked; whether the standard version of the chase design is included remains under review.",
       "existing_product_flags": {
         "coloured": {
           "value": true,
@@ -1807,7 +1864,7 @@
       "sourceUrl": "https://www.bbcstudios.com.au/news/bluey-stamps-pre-schoolers-delight",
       "sourceLabel": "BBC Studios stamp release details ↗",
       "coin_relationships": [],
-      "relationship_status": "not yet classified",
+      "relationship_status": "not a coin product: no coin linked",
       "existing_product_flags": {}
     },
     {
@@ -1821,7 +1878,7 @@
       "sourceUrl": "https://www.bluey.tv/blog/the-bluey-dollarbuck-coin-collection-and-stamp-pack-have-arrived-at-australia-post/",
       "sourceLabel": "Australia Post stamp issue details ↗",
       "coin_relationships": [],
-      "relationship_status": "not yet classified",
+      "relationship_status": "not a coin product: no coin linked",
       "existing_product_flags": {}
     },
     {
@@ -1838,8 +1895,14 @@
       "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
       "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
       "collectionNote": "Coin is the original RAM 2024 $1 AlBr coloured uncirculated coin; RAM records 5,000 struck for this PNC issue (product 11450). Covers produced 3,000 per Impressions 2024; cover 190 × 110 mm.",
-      "coin_relationships": [],
-      "relationship_status": "not yet classified",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_coloured_bluey",
+          "relationship": "represents",
+          "certainty": "coloured coin described by catalogue; equivalence to June coin provisional"
+        }
+      ],
+      "relationship_status": "partial; review required",
       "existing_product_flags": {
         "coloured": {
           "value": true,
@@ -1859,8 +1922,19 @@
       "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf",
       "sourceLabel": "Australia Post Impressions 2024 catalogue ↗",
       "collectionNote": "Coins: RAM 2024 $1 AlBr coloured uncirculated coin and RAM 2024 $1 AlBr uncirculated coin (original releases); cover 230 × 162 mm.",
-      "coin_relationships": [],
-      "relationship_status": "not yet classified",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_coloured_bluey",
+          "relationship": "contains",
+          "certainty": "coloured coin described by catalogue; equivalence to June coin provisional"
+        },
+        {
+          "variant_id": "s1_bluey",
+          "relationship": "contains",
+          "certainty": "user-confirmed 1 Dec 2026"
+        }
+      ],
+      "relationship_status": "user-confirmed: coloured coin + normal AlBr $1 coin",
       "existing_product_flags": {
         "coloured": {
           "value": true,
@@ -1880,8 +1954,24 @@
       "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf",
       "sourceLabel": "Australia Post Impressions 2024 catalogue ↗",
       "collectionNote": "Coins: RAM 2024 $1 AlBr coloured uncirculated coin, RAM 2024 $1 AlBr uncirculated coin and RAM 2024 $1 AlBr envelope privy mark uncirculated coin (original releases); cover 230 × 162 mm.",
-      "coin_relationships": [],
-      "relationship_status": "not yet classified",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_coloured_bluey",
+          "relationship": "contains",
+          "certainty": "coloured coin described by catalogue; equivalence to June coin provisional"
+        },
+        {
+          "variant_id": "s1_card_bluey",
+          "relationship": "contains",
+          "certainty": "user-confirmed 1 Dec 2026"
+        },
+        {
+          "variant_id": "s1_bluey",
+          "relationship": "contains",
+          "certainty": "user-confirmed 1 Dec 2026"
+        }
+      ],
+      "relationship_status": "user-confirmed: coloured coin + privy coin + normal coin",
       "existing_product_flags": {
         "coloured": {
           "value": true,
@@ -2251,8 +2341,111 @@
       "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf",
       "sourceLabel": "Australia Post Impressions 2024 catalogue ↗",
       "collectionNote": "All ten 2-Coin and Minisheet Collections encased in a limited-edition slipcase with foiled numbering matching each individual collection (Impressions 2024).",
-      "coin_relationships": [],
-      "relationship_status": "not yet classified",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_bluey",
+          "relationship": "contains",
+          "certainty": "matched by design and distribution; Australia Post 2024 FAQ",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/bluey-collectable-coins-faqs.pdf"
+        },
+        {
+          "variant_id": "s1_card_bluey",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; privy match provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-heelers",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; identity match provisional"
+        },
+        {
+          "variant_id": "s1_card_heelers",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; privy match provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-blueybingofriends",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; identity match provisional"
+        },
+        {
+          "variant_id": "s1_card_blueybingofriends",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; privy match provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-stripes",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; identity match provisional"
+        },
+        {
+          "variant_id": "s1_card_stripes",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; privy match provisional"
+        },
+        {
+          "variant_id": "s1_bingo",
+          "relationship": "contains",
+          "certainty": "matched by design and distribution; Australia Post 2024 FAQ",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/bluey-collectable-coins-faqs.pdf"
+        },
+        {
+          "variant_id": "s1_card_bingo",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; privy match provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-mumdad",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; identity match provisional"
+        },
+        {
+          "variant_id": "s1_card_mumdad",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; privy match provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-grannies",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; identity match provisional"
+        },
+        {
+          "variant_id": "s1_card_grannies",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; privy match provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-radfrisky",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; identity match provisional"
+        },
+        {
+          "variant_id": "s1_card_radfrisky",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; privy match provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-blueyfriends",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; identity match provisional"
+        },
+        {
+          "variant_id": "s1_card_blueyfriends",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; privy match provisional"
+        },
+        {
+          "variant_id": "2024-september-folder-muffinsocks",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; identity match provisional"
+        },
+        {
+          "variant_id": "s1_card_muffinsocks",
+          "relationship": "contains",
+          "certainty": "catalogue-derived; privy match provisional"
+        }
+      ],
+      "relationship_status": "All ten individual collections linked; variant identity matches remain under review",
       "existing_product_flags": {
         "coloured": {
           "value": false,
@@ -3070,7 +3263,7 @@
       "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2024/stamp-bulletin-393/stamp-bulletin-393.pdf",
       "sourceLabel": "Australia Post Stamp Bulletin 393 ↗",
       "coin_relationships": [],
-      "relationship_status": "not yet classified",
+      "relationship_status": "not a coin product: no coin linked",
       "existing_product_flags": {}
     },
     {
@@ -3084,7 +3277,7 @@
       "issueQuantity": null,
       "productCode": "11956",
       "sourceUrl": "https://www.ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
-      "collectionNote": "Every 2026 tube & folder set includes the two coloured $2 till coins (Bluey and Bingo) as well as the five uncirculated coins: seven coins in total. The third coloured coin, Sleepytime, is the 1-in-10 chase.",
+      "collectionNote": "The tube contains five episode coins; about one in ten includes a coloured Sleepytime coin. Bluey and Bingo coloured till coins are distributed separately and commonly supplied with the folder.",
       "coin_relationships": [
         {
           "variant_id": "2026-folder-rain",
@@ -3110,9 +3303,19 @@
           "variant_id": "2026-folder-granny",
           "relationship": "contains",
           "certainty": "provisional"
+        },
+        {
+          "variant_id": "s3_till_bluey",
+          "relationship": "commonly_sold_with",
+          "certainty": "user-confirmed collecting practice; officially distributed separately"
+        },
+        {
+          "variant_id": "s3_till_bingo",
+          "relationship": "commonly_sold_with",
+          "certainty": "user-confirmed collecting practice; officially distributed separately"
         }
       ],
-      "relationship_status": "partial; review required",
+      "relationship_status": "Episode coins linked; coloured till coins commonly sold with folder, officially distributed separately; variant identities under review.",
       "existing_product_flags": {
         "coloured": {
           "value": true,
@@ -3131,7 +3334,7 @@
       "issueQuantity": null,
       "productCode": "11956",
       "sourceUrl": "https://www.ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
-      "collectionNote": "State 2 of 3 (Opened): The same RAM product 11956 with the tube opened: five uncirculated coins plus the two coloured $2 till coins (Bluey and Bingo) that come with every set, and no Sleepytime chase coin.",
+      "collectionNote": "The tube contains five episode coins; about one in ten includes a coloured Sleepytime coin. Bluey and Bingo coloured till coins are distributed separately and commonly supplied with the folder.",
       "coin_relationships": [
         {
           "variant_id": "2026-folder-rain",
@@ -3157,9 +3360,19 @@
           "variant_id": "2026-folder-granny",
           "relationship": "contains",
           "certainty": "provisional"
+        },
+        {
+          "variant_id": "s3_till_bluey",
+          "relationship": "commonly_sold_with",
+          "certainty": "user-confirmed collecting practice; officially distributed separately"
+        },
+        {
+          "variant_id": "s3_till_bingo",
+          "relationship": "commonly_sold_with",
+          "certainty": "user-confirmed collecting practice; officially distributed separately"
         }
       ],
-      "relationship_status": "partial; review required",
+      "relationship_status": "Episode coins linked; coloured till coins commonly sold with folder, officially distributed separately; variant identities under review.",
       "existing_product_flags": {
         "coloured": {
           "value": true,
@@ -3178,10 +3391,51 @@
       "issueQuantity": null,
       "productCode": "11956",
       "sourceUrl": "https://www.ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
-      "collectionNote": "State 3 of 3 (Chase): The full 2026 set (five uncirculated coins plus the two coloured till coins that come with every tube) including the 1-in-10 special-coloured Sleepytime $2 coin (RAM product 11956). How many exist depends on the full tube production, which RAM has not yet published.",
+      "collectionNote": "The tube contains five episode coins; about one in ten includes a coloured Sleepytime coin. Bluey and Bingo coloured till coins are distributed separately and commonly supplied with the folder.",
       "derivedScarcity": null,
-      "coin_relationships": [],
-      "relationship_status": "not yet classified",
+      "coin_relationships": [
+        {
+          "variant_id": "2026-folder-rain",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2026-folder-sleepytime",
+          "relationship": "possibly_contains",
+          "certainty": "Unclear whether the coloured chase replaces the uncoloured design"
+        },
+        {
+          "variant_id": "2026-folder-camping",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2026-folder-babyrace",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "2026-folder-granny",
+          "relationship": "contains",
+          "certainty": "provisional"
+        },
+        {
+          "variant_id": "s3_sleepytime_insert",
+          "relationship": "contains",
+          "certainty": "provisional: audit names the coloured Sleepytime chase as the tube-insert coin"
+        },
+        {
+          "variant_id": "s3_till_bluey",
+          "relationship": "commonly_sold_with",
+          "certainty": "user-confirmed collecting practice; officially distributed separately"
+        },
+        {
+          "variant_id": "s3_till_bingo",
+          "relationship": "commonly_sold_with",
+          "certainty": "user-confirmed collecting practice; officially distributed separately"
+        }
+      ],
+      "relationship_status": "Chase and other designs linked; whether the standard version of the chase design is included remains under review.",
       "existing_product_flags": {
         "coloured": {
           "value": true,
@@ -3250,7 +3504,7 @@
       "sourceLabel": "Australia Post Stamp Bulletin 401 ↗",
       "collectionNote": "Five Bluey maxicard designs with worldwide postage and foiled postmarks, as listed in Australia Post Stamp Bulletin 401.",
       "coin_relationships": [],
-      "relationship_status": "not yet classified",
+      "relationship_status": "not a coin product: no coin linked",
       "existing_product_flags": {}
     },
     {
@@ -3265,7 +3519,7 @@
       "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2026/stamp-bulletin-401/stamp-bulletin-401.pdf",
       "sourceLabel": "Australia Post Stamp Bulletin 401 ↗",
       "coin_relationships": [],
-      "relationship_status": "not yet classified",
+      "relationship_status": "not a coin product: no coin linked",
       "existing_product_flags": {}
     },
     {
@@ -3496,7 +3750,8 @@
           "value": true,
           "status": "unverified existing product flag"
         }
-      }
+      },
+      "productCode": "76604941"
     },
     {
       "id": "s3_pnc_bingo",
@@ -3522,7 +3777,8 @@
           "value": true,
           "status": "unverified existing product flag"
         }
-      }
+      },
+      "productCode": "76604942"
     },
     {
       "id": "s3_pin_babyrace",
@@ -3537,7 +3793,7 @@
       "sourceUrl": "https://auspost.com.au/shop/product/bluey-stamp-and-pin-cover-baby-race-2336511int",
       "sourceLabel": "Australia Post Stamp Bulletin 401 ↗",
       "coin_relationships": [],
-      "relationship_status": "not yet classified",
+      "relationship_status": "not a coin product: stamp and pin cover, no coin inside (user confirmed)",
       "existing_product_flags": {
         "coloured": {
           "value": false,
@@ -3558,7 +3814,7 @@
       "sourceUrl": "https://auspost.com.au/shop/product/bluey-stamp-and-pin-cover-camping-2336512int",
       "sourceLabel": "Australia Post Stamp Bulletin 401 ↗",
       "coin_relationships": [],
-      "relationship_status": "not yet classified",
+      "relationship_status": "not a coin product: stamp and pin cover, no coin inside (user confirmed)",
       "existing_product_flags": {
         "coloured": {
           "value": false,
@@ -3579,7 +3835,7 @@
       "sourceUrl": "https://auspost.com.au/shop/product/bluey-stamp-and-pin-cover-granny-mobile-2336513int",
       "sourceLabel": "Australia Post Stamp Bulletin 401 ↗",
       "coin_relationships": [],
-      "relationship_status": "not yet classified",
+      "relationship_status": "not a coin product: stamp and pin cover, no coin inside (user confirmed)",
       "existing_product_flags": {
         "coloured": {
           "value": false,
@@ -3600,7 +3856,7 @@
       "sourceUrl": "https://auspost.com.au/shop/product/bluey-stamp-and-pin-cover-rain-2336514int",
       "sourceLabel": "Australia Post Stamp Bulletin 401 ↗",
       "coin_relationships": [],
-      "relationship_status": "not yet classified",
+      "relationship_status": "not a coin product: stamp and pin cover, no coin inside (user confirmed)",
       "existing_product_flags": {
         "coloured": {
           "value": false,
@@ -3621,7 +3877,7 @@
       "sourceUrl": "https://auspost.com.au/shop/product/bluey-stamp-and-pin-cover-sleepy-time-2336515int",
       "sourceLabel": "Australia Post Stamp Bulletin 401 ↗",
       "coin_relationships": [],
-      "relationship_status": "not yet classified",
+      "relationship_status": "not a coin product: stamp and pin cover, no coin inside (user confirmed)",
       "existing_product_flags": {
         "coloured": {
           "value": false,
@@ -3644,65 +3900,55 @@
         {
           "variant_id": "2026-folder-rain",
           "relationship": "contains",
-          "certainty": "provisional identity match; official product specifies one uncirculated and one privy coin per episode",
-          "source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
+          "certainty": "catalogue-derived"
         },
         {
           "variant_id": "s3_rain_privy",
           "relationship": "contains",
-          "certainty": "provisional identity match; official product specifies one uncirculated and one privy coin per episode",
-          "source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
+          "certainty": "catalogue-derived"
         },
         {
           "variant_id": "2026-folder-sleepytime",
           "relationship": "contains",
-          "certainty": "provisional identity match; official product specifies one uncirculated and one privy coin per episode",
-          "source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
+          "certainty": "catalogue-derived"
         },
         {
           "variant_id": "s3_sleepytime_privy",
           "relationship": "contains",
-          "certainty": "provisional identity match; official product specifies one uncirculated and one privy coin per episode",
-          "source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
+          "certainty": "catalogue-derived"
         },
         {
           "variant_id": "2026-folder-camping",
           "relationship": "contains",
-          "certainty": "provisional identity match; official product specifies one uncirculated and one privy coin per episode",
-          "source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
+          "certainty": "catalogue-derived"
         },
         {
           "variant_id": "s3_camping_privy",
           "relationship": "contains",
-          "certainty": "provisional identity match; official product specifies one uncirculated and one privy coin per episode",
-          "source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
+          "certainty": "catalogue-derived"
         },
         {
           "variant_id": "2026-folder-babyrace",
           "relationship": "contains",
-          "certainty": "provisional identity match; official product specifies one uncirculated and one privy coin per episode",
-          "source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
+          "certainty": "catalogue-derived"
         },
         {
           "variant_id": "s3_babyrace_privy",
           "relationship": "contains",
-          "certainty": "provisional identity match; official product specifies one uncirculated and one privy coin per episode",
-          "source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
+          "certainty": "catalogue-derived"
         },
         {
           "variant_id": "2026-folder-granny",
           "relationship": "contains",
-          "certainty": "provisional identity match; official product specifies one uncirculated and one privy coin per episode",
-          "source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
+          "certainty": "catalogue-derived"
         },
         {
           "variant_id": "s3_granny_privy",
           "relationship": "contains",
-          "certainty": "provisional identity match; official product specifies one uncirculated and one privy coin per episode",
-          "source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
+          "certainty": "catalogue-derived"
         }
       ],
-      "relationship_status": "not yet classified",
+      "relationship_status": "partial; review required",
       "existing_product_flags": {
         "coloured": {
           "value": false,
@@ -3721,8 +3967,27 @@
       "issueQuantity": 1000,
       "productCode": null,
       "sourceLabel": "Australia Post Limited Editions & Collectables 2026, p.5",
-      "coin_relationships": [],
-      "relationship_status": "not yet classified",
+      "coin_relationships": [
+        {
+          "variant_id": "s3_till_bluey",
+          "relationship": "contains",
+          "certainty": "catalogue describes coin; equivalence to variant provisional",
+          "source_label": "Australia Post Impressions 2026 catalogue, pages 4?5 (user-supplied PDF)"
+        },
+        {
+          "variant_id": "s3_till_bingo",
+          "relationship": "contains",
+          "certainty": "catalogue describes coin; equivalence to variant provisional",
+          "source_label": "Australia Post Impressions 2026 catalogue, pages 4?5 (user-supplied PDF)"
+        },
+        {
+          "variant_id": "s3_sleepytime_insert",
+          "relationship": "contains",
+          "certainty": "catalogue describes coin; equivalence to variant provisional",
+          "source_label": "Australia Post Impressions 2026 catalogue, pages 4?5 (user-supplied PDF)"
+        }
+      ],
+      "relationship_status": "Catalogue identifies coloured Bluey, Bingo and Sleepytime $2 coins; variant equivalence provisional",
       "existing_product_flags": {
         "coloured": {
           "value": true,
@@ -3773,8 +4038,21 @@
       "issueQuantity": 150,
       "productCode": null,
       "sourceLabel": "Australia Post Limited Editions & Collectables 2026, p.5",
-      "coin_relationships": [],
-      "relationship_status": "not yet classified",
+      "coin_relationships": [
+        {
+          "variant_id": "s1_bingo",
+          "relationship": "contains",
+          "certainty": "catalogue describes coin; equivalence to variant provisional",
+          "source_label": "Australia Post Impressions 2026 catalogue, pages 4?5 (user-supplied PDF)"
+        },
+        {
+          "variant_id": "s3_till_bingo",
+          "relationship": "contains",
+          "certainty": "catalogue describes coin; equivalence to variant provisional",
+          "source_label": "Australia Post Impressions 2026 catalogue, pages 4?5 (user-supplied PDF)"
+        }
+      ],
+      "relationship_status": "Catalogue identifies uncirculated 2024 Bingo $1 and coloured 2026 Bingo $2; variant equivalence provisional",
       "existing_product_flags": {
         "coloured": {
           "value": true,
@@ -3881,8 +4159,15 @@
       "productCode": null,
       "sourceLabel": "Australia Post Impressions 2026 (RRP as relayed); eBay AU captured listings 23 Nov 2026",
       "collectionNote": "Production run 3,500 per the Australia Post Impressions 2026 catalogue (limit 1 per household). Pack numbered 0001/3500. Pack postmarked 23 Nov 2026, Brisbane QLD 4000. Card shows no price; RRP (AP) $65.00 is a sold-out reference only. Mint release code pending: none on the pack or coin. Where to Buy: eBay item link (live, 23 Nov 2026).",
-      "coin_relationships": [],
-      "relationship_status": "not yet classified",
+      "coin_relationships": [
+        {
+          "variant_id": "s3_sleepytime_insert",
+          "relationship": "contains",
+          "certainty": "catalogue describes coin; equivalence to variant provisional",
+          "source_label": "Australia Post Impressions 2026 catalogue, pages 4?5 (user-supplied PDF)"
+        }
+      ],
+      "relationship_status": "Catalogue identifies coloured uncirculated Sleepytime $2; equivalence to tube insert provisional",
       "existing_product_flags": {
         "coloured": {
           "value": true,
@@ -3942,7 +4227,6 @@
   "open_questions": [
     "Match 2024 folder coins to circulating and other unmarked coins; avoid double-counting.",
     "Verify 2024 and 2026 PNC coin identities and privy marks against original sources.",
-    "Resolve whether the 2026 coloured till coins accompany the folder.",
     "Verify each coin mintage and product production figure directly against original reports; distinguish caps, production and estimates.",
     "Review 2027 cricket release dates and product details."
   ],
@@ -3962,7 +4246,9 @@
         3
       ],
       "finding": "The 2024 Australia Post envelope privy coins are sold in coin cards or PNCs, while the folder contains the ten designs. Till and folder equivalence still requires direct verification."
-    }
+    },
+    "Australia Post Impressions 2026 catalogue, pages 4?5 (user-supplied PDF): Three-coin PNC contains coloured Bluey, Bingo and Sleepytime; Sleepytime PNC contains coloured uncirculated coin; Bingo PNC contains 2024 uncirculated and 2026 coloured coins. Variant equivalence remains provisional.",
+    "1 Dec 2026: user directs the 2026 Bluey and Bingo coloured till coins to be treated as commonly sold with the folder; officially distributed separately."
   ],
   "attribute_policy": "Attributes describe the individual coin, not its packaging. Null means unknown, not false. Existing product flags are provisional catalogue claims and require source verification. Matching designs and markings count once even when circulated and sold uncirculated in a folder."
 }

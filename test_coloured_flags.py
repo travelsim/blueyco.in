@@ -80,7 +80,8 @@ class TestColouredPill(unittest.TestCase):
 
     def test_non_coins_never_show_the_pill(self):
         for coin_id, coin in self.coins.items():
-            if coin['denomination'] is None:
+            # Multi-coin Impressions covers have no single denomination, but contain coins.
+            if coin['denomination'] is None and not coin_id.isdigit():
                 with self.subTest(coin=coin_id):
                     self.assertFalse(coin['coloured'])
 
