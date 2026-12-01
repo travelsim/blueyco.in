@@ -3313,6 +3313,12 @@
           "variant_id": "s3_till_bingo",
           "relationship": "commonly_sold_with",
           "certainty": "user-confirmed collecting practice; officially distributed separately"
+        },
+        {
+          "variant_id": "s3_sleepytime_insert",
+          "relationship": "possibly_contains",
+          "certainty": "Approximately one in ten sealed tubes includes the coloured Sleepytime coin.",
+          "source_url": "https://www.ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection"
         }
       ],
       "relationship_status": "Episode coins linked; coloured till coins commonly sold with folder, officially distributed separately; variant identities under review.",
@@ -3954,7 +3960,33 @@
           "value": false,
           "status": "unverified existing product flag"
         }
-      }
+      },
+      "product_tags": [
+        "STAMP",
+        "SET",
+        "AUSPOST"
+      ],
+      "product_tags_evidence": {
+        "source": "Australia Post Limited Editions & Collectables 2026",
+        "pages": "4-5",
+        "basis": "Product packaging tags follow the collector decisions of 29 November 2026; coin attributes are recorded separately.",
+        "source_url": "https://auspost.com.au/impressions"
+      },
+      "catalogue_coin_attributes": [
+        {
+          "design": "five episode designs",
+          "year": 2026,
+          "denomination_aud": 2,
+          "finish": "uncirculated"
+        },
+        {
+          "design": "five episode designs",
+          "year": 2026,
+          "denomination_aud": 2,
+          "finish": "uncirculated",
+          "privy_mark": true
+        }
+      ]
     },
     {
       "id": "76604959",
@@ -3981,7 +4013,40 @@
           "value": true,
           "status": "unverified existing product flag"
         }
-      }
+      },
+      "product_tags": [
+        "PNC",
+        "AUSPOST"
+      ],
+      "product_tags_evidence": {
+        "source": "Australia Post Limited Editions & Collectables 2026",
+        "pages": "4-5",
+        "basis": "Product packaging tags follow the collector decisions of 29 November 2026; coin attributes are recorded separately.",
+        "source_url": "https://auspost.com.au/impressions"
+      },
+      "catalogue_coin_attributes": [
+        {
+          "design": "Bluey",
+          "year": 2026,
+          "denomination_aud": 2,
+          "finish": "uncirculated",
+          "coloured": true
+        },
+        {
+          "design": "Bingo",
+          "year": 2026,
+          "denomination_aud": 2,
+          "finish": "uncirculated",
+          "coloured": true
+        },
+        {
+          "design": "Sleepytime",
+          "year": 2026,
+          "denomination_aud": 2,
+          "finish": "uncirculated",
+          "coloured": true
+        }
+      ]
     },
     {
       "id": "76604956",
@@ -4013,7 +4078,33 @@
           "value": true,
           "status": "unverified existing product flag"
         }
-      }
+      },
+      "product_tags": [
+        "PNC",
+        "AUSPOST"
+      ],
+      "product_tags_evidence": {
+        "source": "Australia Post Limited Editions & Collectables 2026",
+        "pages": "4-5",
+        "basis": "Product packaging tags follow the collector decisions of 29 November 2026; coin attributes are recorded separately.",
+        "source_url": "https://auspost.com.au/impressions"
+      },
+      "catalogue_coin_attributes": [
+        {
+          "design": "Bluey",
+          "year": 2024,
+          "denomination_aud": 1,
+          "finish": "uncirculated",
+          "privy_mark": true
+        },
+        {
+          "design": "Bluey",
+          "year": 2026,
+          "denomination_aud": 2,
+          "finish": "uncirculated",
+          "coloured": true
+        }
+      ]
     },
     {
       "id": "76605600",
@@ -4046,7 +4137,32 @@
           "value": true,
           "status": "unverified existing product flag"
         }
-      }
+      },
+      "product_tags": [
+        "PNC",
+        "AUSPOST"
+      ],
+      "product_tags_evidence": {
+        "source": "Australia Post Limited Editions & Collectables 2026",
+        "pages": "4-5",
+        "basis": "Product packaging tags follow the collector decisions of 29 November 2026; coin attributes are recorded separately.",
+        "source_url": "https://auspost.com.au/impressions"
+      },
+      "catalogue_coin_attributes": [
+        {
+          "design": "Bingo",
+          "year": 2024,
+          "denomination_aud": 1,
+          "finish": "uncirculated"
+        },
+        {
+          "design": "Bingo",
+          "year": 2026,
+          "denomination_aud": 2,
+          "finish": "uncirculated",
+          "coloured": true
+        }
+      ]
     },
     {
       "id": "76604958",
@@ -4079,7 +4195,34 @@
           "value": false,
           "status": "unverified existing product flag"
         }
-      }
+      },
+      "product_tags": [
+        "STAMP",
+        "AUSPOST"
+      ],
+      "product_tags_evidence": {
+        "source": "Australia Post Limited Editions & Collectables 2026",
+        "pages": "4-5",
+        "basis": "Product packaging tags follow the collector decisions of 29 November 2026; coin attributes are recorded separately.",
+        "source_url": "https://auspost.com.au/impressions"
+      },
+      "catalogue_coin_attributes": [
+        {
+          "design": "The Heelers",
+          "year": 2026,
+          "denomination_aud": 2,
+          "finish": "proof",
+          "coloured": true
+        },
+        {
+          "design": "The Heelers",
+          "year": 2026,
+          "denomination_aud": 2,
+          "finish": "proof",
+          "coloured": true,
+          "metal": "silver"
+        }
+      ]
     },
     {
       "id": "76604951",
@@ -4106,7 +4249,27 @@
           "value": true,
           "status": "unverified existing product flag"
         }
-      }
+      },
+      "product_tags": [
+        "PNC",
+        "AUSPOST"
+      ],
+      "product_tags_evidence": {
+        "source": "Australia Post Limited Editions & Collectables 2026",
+        "pages": "4-5",
+        "basis": "Product packaging tags follow the collector decisions of 29 November 2026; coin attributes are recorded separately.",
+        "source_url": "https://auspost.com.au/impressions"
+      },
+      "catalogue_coin_attributes": [
+        {
+          "design": "The Heelers",
+          "year": 2026,
+          "denomination_aud": 2,
+          "finish": "proof",
+          "coloured": true,
+          "metal": "silver"
+        }
+      ]
     },
     {
       "id": "76604950",
@@ -4133,7 +4296,26 @@
           "value": true,
           "status": "unverified existing product flag"
         }
-      }
+      },
+      "product_tags": [
+        "PNC",
+        "AUSPOST"
+      ],
+      "product_tags_evidence": {
+        "source": "Australia Post Limited Editions & Collectables 2026",
+        "pages": "4-5",
+        "basis": "Product packaging tags follow the collector decisions of 29 November 2026; coin attributes are recorded separately.",
+        "source_url": "https://auspost.com.au/impressions"
+      },
+      "catalogue_coin_attributes": [
+        {
+          "design": "The Heelers",
+          "year": 2026,
+          "denomination_aud": 2,
+          "finish": "proof",
+          "coloured": true
+        }
+      ]
     },
     {
       "id": "76604949",
@@ -4161,7 +4343,26 @@
           "value": true,
           "status": "unverified existing product flag"
         }
-      }
+      },
+      "product_tags": [
+        "PNC",
+        "AUSPOST"
+      ],
+      "product_tags_evidence": {
+        "source": "Australia Post Limited Editions & Collectables 2026",
+        "pages": "4-5",
+        "basis": "Product packaging tags follow the collector decisions of 29 November 2026; coin attributes are recorded separately.",
+        "source_url": "https://auspost.com.au/impressions"
+      },
+      "catalogue_coin_attributes": [
+        {
+          "design": "Sleepytime",
+          "year": 2026,
+          "denomination_aud": 2,
+          "finish": "uncirculated",
+          "coloured": true
+        }
+      ]
     },
     {
       "id": "s4_cricket_unc",
