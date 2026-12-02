@@ -229,7 +229,7 @@
       "id": "s1_coloured_insert_variant",
       "release": "2024sep",
       "design": "Bluey $1",
-      "display_name": "2024 Bluey $1 10-Coin Tube & Folder Set · with Chase Coin",
+      "display_name": "2024 Bluey $1 10-Coin Tube & Folder Set · with Coloured Bluey Coin",
       "denomination_aud": 1,
       "year": 2024,
       "identity_status": "catalogue-derived",
@@ -2343,7 +2343,7 @@
     },
     {
       "id": "s1_coloured_insert_variant",
-      "name": "2024 Bluey $1 10-Coin Tube & Folder Set · with Chase Coin",
+      "name": "2024 Bluey $1 10-Coin Tube & Folder Set · with Coloured Bluey Coin",
       "series": "series1_september",
       "year": 2024,
       "denomination": 1,
