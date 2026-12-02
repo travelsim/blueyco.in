@@ -56,7 +56,10 @@ function grabConst(src, decl, open, close) {
 
 function load() {
   const html = fs.readFileSync(INDEX, 'utf8');
+  const draft = JSON.parse(fs.readFileSync(path.join(ROOT, 'bluey-coins.draft.json'), 'utf8'));
+  const productTags = draft.products.filter(p => Array.isArray(p.product_tags)).map(p => [p.id, p.product_tags]);
   const code = [
+    'const catalogueProductTags = new Map(' + JSON.stringify(productTags) + ');',
     'const COINS = ' + grabConst(html, 'window.COINS = [', '[', ']') + ';',
     'const SERIES_LABELS = ' + grabConst(html, 'const SERIES_LABELS = {', '{', '}') + ';',
     'const COIN_PRODUCT_IMAGES = ' + grabConst(html, 'const COIN_PRODUCT_IMAGES = {', '{', '}') + ';',

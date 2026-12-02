@@ -70,7 +70,7 @@ class TestSupplyCardText(unittest.TestCase):
     def test_pnc_family_states_each_fact_once(self):
         # The 6,500 production figure stands in as the mintage in a single
         # block, so the separate Produced block is skipped, not repeated.
-        self.assertEqual(self.cards['s1_pnc_family'], ['Issued', '6,500', 'covers'])
+        self.assertEqual(self.cards['s1_pnc_family'], ['Issued', '6,500', 'PNC coins', 'No stated coin mintage limit'])
 
     def test_word_produced_appears_once_per_card(self):
         for coin_id, card in self.cards.items():

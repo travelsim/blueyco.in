@@ -38,18 +38,19 @@
   ],
   "variants": [
     {
-      "id": "s1_coloured_bluey",
+      "id": "2024-june-coloured-bluey",
       "release": "2024june",
       "design": "Bluey $1",
-      "display_name": "2024 Bluey $1 AlBr Coloured Uncirculated",
+      "display_name": "2024 June Bluey $1 Coloured Uncirculated (three-coin set)",
       "denomination_aud": 1,
       "year": 2024,
       "identity_status": "catalogue-derived",
       "coin_mintage": 30000,
-      "mintage_label": "30,000 mintage ceiling (5,000 carded / 25,000 in sets)",
-      "production_notes": null,
+      "mintage_label": "30,000 per design (June coin in card, Bluey; the set holds one of each June coin in card)",
+      "production_notes": "James 2 Dec 2026: the June 3-coin set is one of each June coin in card (Bluey, Grannies, Heelers). The June Bluey coin exists sealed in card alone or in the 3-coin set.",
       "source_product_ids": [
-        "s1_coloured_bluey"
+        "s1_coloured_bluey",
+        "s1_three_coin_set"
       ],
       "attributes": {
         "coloured": true,
@@ -61,7 +62,6 @@
       "attribute_evidence": {
         "coloured": {
           "status": "unverified existing product flag",
-          "product_id": "s1_coloured_bluey",
           "source_url": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
       }
@@ -134,7 +134,7 @@
       "identity_status": "matched folder and till coin by official 2024 Australia Post FAQ",
       "coin_mintage": null,
       "mintage_label": "Unlimited mintage (circulating)",
-      "production_notes": null,
+      "production_notes": "The Royal Australian Mint Bluey Dollarbucks mintage table reports 1,250,000 for this named 2024 design. The table does not specify how this figure relates to separately packaged variants; do not treat it as their combined mintage.",
       "source_product_ids": [
         "s1_bluey",
         "s1_10_coin_folder_set",
@@ -154,7 +154,8 @@
           "source_url": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
       },
-      "identity_source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/bluey-collectable-coins-faqs.pdf"
+      "identity_source_url": "https://australiapostcollectables.com.au/content/dam/auspost_corp/media/documents/bluey-collectable-coins-faqs.pdf",
+      "production_source_url": "https://www.ramint.gov.au/collect/national-coin-collection/corporate-partnerships/australia-post-programs/bluey-dollarbucks"
     },
     {
       "id": "s1_card_bluey",
@@ -321,7 +322,7 @@
       "identity_status": "matched folder and till coin by official 2024 Australia Post FAQ",
       "coin_mintage": null,
       "mintage_label": "Unlimited mintage (circulating)",
-      "production_notes": null,
+      "production_notes": "The Royal Australian Mint Bluey Dollarbucks mintage table reports 1,250,000 for this named 2024 design. The table does not specify how this figure relates to separately packaged variants; do not treat it as their combined mintage.",
       "source_product_ids": [
         "s1_bingo",
         "s1_10_coin_folder_set",
@@ -341,7 +342,8 @@
           "source_url": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
       },
-      "identity_source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/bluey-collectable-coins-faqs.pdf"
+      "identity_source_url": "https://australiapostcollectables.com.au/content/dam/auspost_corp/media/documents/bluey-collectable-coins-faqs.pdf",
+      "production_source_url": "https://www.ramint.gov.au/collect/national-coin-collection/corporate-partnerships/australia-post-programs/bluey-dollarbucks"
     },
     {
       "id": "s1_card_bingo",
@@ -986,7 +988,27 @@
           "status": "verified",
           "source_url": "https://www.ramint.gov.au/about-us/whats-new/get-christmas-spirit-bluey",
           "basis": "Royal Australian Mint release description"
+        },
+        "metal": {
+          "status": "verified",
+          "source_url": "https://www.legislation.gov.au/F2025L00745/asmade/2025-06-25/text/original/pdf#page=6",
+          "basis": "Currency determination R43 specifies copper, aluminium and nickel for the coloured Christmas design; Mint release identifies the uncirculated product."
         }
+      },
+      "image_review": {
+        "status": "candidate for review; reuse rights not established",
+        "source_page": "https://www.downies.com/products/australia-bluey-christmas-2025-1-decoration-colour-cupro-nickel-uncirculated-coin",
+        "reverse_url": "https://www.downies.com/cdn/shop/files/41746-2.jpg?width=900",
+        "obverse_url": "https://www.downies.com/cdn/shop/files/41746-3.jpg?width=900",
+        "source": "Downies Collectables",
+        "note": "Images visually checked against the retailer product gallery; not yet approved for reuse."
+      },
+      "release_date": "2025-10-16",
+      "release_date_note": "Mint retail and authorised distributors; ballot closed 15 October.",
+      "mintage_evidence": {
+        "source_url": "https://ramint.gov.au/sites/default/files/2026-11/2025-26%20Annual%20Report%20-%20Coin%20production.pdf#page=6",
+        "status": "Mint 2025-26 annual report",
+        "value": 125000
       }
     },
     {
@@ -1026,6 +1048,21 @@
           "source_url": "https://www.ramint.gov.au/about-us/whats-new/get-christmas-spirit-bluey",
           "basis": "Royal Australian Mint release description"
         }
+      },
+      "image_review": {
+        "status": "candidate for review; reuse rights not established",
+        "source_page": "https://www.downies.com/products/australia-bluey-christmas-2025-1-decoration-colour-silver-proof-coin",
+        "reverse_url": "https://www.downies.com/cdn/shop/files/41747-2.jpg?width=900",
+        "obverse_url": "https://www.downies.com/cdn/shop/files/41747-3.jpg?width=900",
+        "source": "Downies Collectables",
+        "note": "Images visually checked against the retailer product gallery; not yet approved for reuse."
+      },
+      "release_date": "2025-10-16",
+      "release_date_note": "Mint retail and authorised distributors; ballot closed 15 October.",
+      "mintage_evidence": {
+        "source_url": "https://ramint.gov.au/sites/default/files/2026-11/2025-26%20Annual%20Report%20-%20Coin%20production.pdf#page=6",
+        "status": "Mint 2025-26 annual report",
+        "value": 10000
       }
     },
     {
@@ -1124,6 +1161,22 @@
           "corroborating_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2026/stamp-bulletin-401/stamp-bulletin-401.pdf",
           "conflicting_source_url": "https://www.ramint.gov.au/sites/default/files/2026-11/2025-26%20Annual%20Report%20-%20Coin%20production.pdf"
         }
+      },
+      "mintage_evidence": {
+        "source_url": "https://ramint.gov.au/sites/default/files/2026-11/2025-26%20Annual%20Report%20-%20Coin%20production.pdf#page=7",
+        "report_period_end": "2026-06-30",
+        "product_rows": [
+          {
+            "code": "12001",
+            "quantity": 20000
+          },
+          {
+            "code": "12002",
+            "quantity": 500
+          }
+        ],
+        "reported_mintage": 20500,
+        "note": "The report gives quantities by product and a shared mintage. PNC packaging identity and later production are not inferred from these rows alone."
       }
     },
     {
@@ -1164,6 +1217,22 @@
           "corroborating_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2026/stamp-bulletin-401/stamp-bulletin-401.pdf",
           "conflicting_source_url": "https://www.ramint.gov.au/sites/default/files/2026-11/2025-26%20Annual%20Report%20-%20Coin%20production.pdf"
         }
+      },
+      "mintage_evidence": {
+        "source_url": "https://ramint.gov.au/sites/default/files/2026-11/2025-26%20Annual%20Report%20-%20Coin%20production.pdf#page=7",
+        "report_period_end": "2026-06-30",
+        "product_rows": [
+          {
+            "code": "12003",
+            "quantity": 20000
+          },
+          {
+            "code": "12004",
+            "quantity": 500
+          }
+        ],
+        "reported_mintage": 20500,
+        "note": "The report gives quantities by product and a shared mintage. PNC packaging identity and later production are not inferred from these rows alone."
       }
     },
     {
@@ -1175,7 +1244,7 @@
       "year": 2026,
       "identity_status": "catalogue-derived",
       "coin_mintage": null,
-      "mintage_label": "About 1 in 10 tubes; total not yet known. RAM’s 2025–26 report counts 15,000 sets made by 30 June 2026 (about 1,500 chase coins by then), and production continued after that date",
+      "mintage_label": "About 1 in 10 tubes contain the coloured coin; total produced is unknown. The Mint reported 15,000 five-coin sets in 2025-26; applying the advertised rate would suggest roughly 1,500, but the actual number is unverified.",
       "production_notes": null,
       "source_product_ids": [
         "s3_sleepytime_insert"
@@ -1233,6 +1302,22 @@
           "corroborating_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2026/stamp-bulletin-401/stamp-bulletin-401.pdf",
           "conflicting_source_url": "https://www.ramint.gov.au/sites/default/files/2026-11/2025-26%20Annual%20Report%20-%20Coin%20production.pdf"
         }
+      },
+      "mintage_evidence": {
+        "source_url": "https://ramint.gov.au/sites/default/files/2026-11/2025-26%20Annual%20Report%20-%20Coin%20production.pdf#page=7",
+        "report_period_end": "2026-06-30",
+        "product_rows": [
+          {
+            "code": "12005",
+            "quantity": 20000
+          },
+          {
+            "code": "12006",
+            "quantity": 500
+          }
+        ],
+        "reported_mintage": 20500,
+        "note": "The report gives quantities by product and a shared mintage. PNC packaging identity and later production are not inferred from these rows alone."
       }
     },
     {
@@ -1273,6 +1358,22 @@
           "corroborating_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2026/stamp-bulletin-401/stamp-bulletin-401.pdf",
           "conflicting_source_url": "https://www.ramint.gov.au/sites/default/files/2026-11/2025-26%20Annual%20Report%20-%20Coin%20production.pdf"
         }
+      },
+      "mintage_evidence": {
+        "source_url": "https://ramint.gov.au/sites/default/files/2026-11/2025-26%20Annual%20Report%20-%20Coin%20production.pdf#page=7",
+        "report_period_end": "2026-06-30",
+        "product_rows": [
+          {
+            "code": "12007",
+            "quantity": 20000
+          },
+          {
+            "code": "12008",
+            "quantity": 500
+          }
+        ],
+        "reported_mintage": 20500,
+        "note": "The report gives quantities by product and a shared mintage. PNC packaging identity and later production are not inferred from these rows alone."
       }
     },
     {
@@ -1313,6 +1414,22 @@
           "corroborating_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2026/stamp-bulletin-401/stamp-bulletin-401.pdf",
           "conflicting_source_url": "https://www.ramint.gov.au/sites/default/files/2026-11/2025-26%20Annual%20Report%20-%20Coin%20production.pdf"
         }
+      },
+      "mintage_evidence": {
+        "source_url": "https://ramint.gov.au/sites/default/files/2026-11/2025-26%20Annual%20Report%20-%20Coin%20production.pdf#page=7",
+        "report_period_end": "2026-06-30",
+        "product_rows": [
+          {
+            "code": "12009",
+            "quantity": 20000
+          },
+          {
+            "code": "12010",
+            "quantity": 500
+          }
+        ],
+        "reported_mintage": 20500,
+        "note": "The report gives quantities by product and a shared mintage. PNC packaging identity and later production are not inferred from these rows alone."
       }
     },
     {
@@ -1352,6 +1469,22 @@
           "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
           "basis": "Royal Australian Mint release description"
         }
+      },
+      "mintage_evidence": {
+        "source_url": "https://ramint.gov.au/sites/default/files/2026-11/2025-26%20Annual%20Report%20-%20Coin%20production.pdf#page=7",
+        "report_period_end": "2026-06-30",
+        "product_rows": [
+          {
+            "code": "11997",
+            "quantity": 9800
+          },
+          {
+            "code": "12022",
+            "quantity": 700
+          }
+        ],
+        "reported_mintage": 10500,
+        "note": "The report gives quantities by product and a shared mintage. PNC packaging identity and later production are not inferred from these rows alone."
       }
     },
     {
@@ -1391,6 +1524,22 @@
           "source_url": "https://ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
           "basis": "Royal Australian Mint release description"
         }
+      },
+      "mintage_evidence": {
+        "source_url": "https://ramint.gov.au/sites/default/files/2026-11/2025-26%20Annual%20Report%20-%20Coin%20production.pdf",
+        "report_period_end": "2026-06-30",
+        "product_rows": [
+          {
+            "code": "11996",
+            "quantity": 10800
+          },
+          {
+            "code": "12021",
+            "quantity": 1200
+          }
+        ],
+        "reported_mintage": 12000,
+        "note": "Standalone code 11996 is on PDF page 6; PNC code 12021 is on page 7. Shared mintage is 12,000; packaging identity and later production are not inferred from these rows alone."
       }
     },
     {
@@ -1424,8 +1573,20 @@
           "status": "verified",
           "source_url": "https://www.ramint.gov.au/about-us/whats-new/bluey-cricket-collectible-coins-celebrating-aussie-tradition",
           "basis": "Royal Australian Mint release description"
+        },
+        "metal": {
+          "status": "verified",
+          "source_url": "https://www.legislation.gov.au/F2026L01066/asmade/2026-08-18/text/original/pdf",
+          "basis": "Determination F2026L01066 R61 design: copper, aluminium and nickel; Mint release establishes the coloured cricket design."
         }
-      }
+      },
+      "mintage_evidence": {
+        "status": "Mint published mintage",
+        "value": 200000,
+        "source_url": "https://www.ramint.gov.au/about-us/whats-new/bluey-cricket-collectible-coins-celebrating-aussie-tradition"
+      },
+      "release_date": "2026-09-23",
+      "release_date_note": "Mint retail and participating distributors; ballot opened 18 September 2026."
     },
     {
       "id": "s4_cricket_proof",
@@ -1464,7 +1625,14 @@
           "source_url": "https://www.ramint.gov.au/about-us/whats-new/bluey-cricket-collectible-coins-celebrating-aussie-tradition",
           "basis": "Royal Australian Mint release description"
         }
-      }
+      },
+      "mintage_evidence": {
+        "status": "Mint published mintage",
+        "value": 20000,
+        "source_url": "https://www.ramint.gov.au/about-us/whats-new/bluey-cricket-collectible-coins-celebrating-aussie-tradition"
+      },
+      "release_date": "2026-09-23",
+      "release_date_note": "Mint retail and participating distributors; ballot opened 18 September 2026."
     },
     {
       "id": "2024-september-folder-heelers",
@@ -1510,7 +1678,18 @@
         "metal": null,
         "circulating": null
       },
-      "attribute_evidence": {}
+      "attribute_evidence": {},
+      "image_review": {
+        "status": "candidate for review; reverse photo rights are CC BY-NC (not for republishing without clearance), card photo is official RAM/Australia Post product photography (all-rights-reserved)",
+        "unmarked_reverse_url": "https://en.numista.com/catalogue/photos/australie/66d705fe275433.84027422-original.jpg",
+        "unmarked_reverse_dims": "2496x2496",
+        "unmarked_reverse_source": "Numista (user-contributed photo, credited (c) brismike, CC BY-NC 4.0)",
+        "comparison_card_variant_id": "s1_card_grannies",
+        "comparison_card_image_url": "https://en.numista.com/catalogue/images/66d487bbbdcfc.jpg",
+        "comparison_card_dims": "798x775",
+        "source_page": "https://en.numista.com/431458",
+        "note": "Visually opened and compared: coin reverse matches the card die image; no envelope-shaped privy mark resolvable at this photo resolution on either face. Both photos verified live HTTP 200 JPEGs by Drafter - Startify, 1 Dec 2026; all six designs' reverse photos are distinct files (different byte size/pixel dimensions) while the six obverse photos share one identical file, as expected since the Charles III obverse is common to the series and carries no privy mark."
+      }
     },
     {
       "id": "2024-september-folder-muffinsocks",
@@ -1533,7 +1712,18 @@
         "metal": null,
         "circulating": null
       },
-      "attribute_evidence": {}
+      "attribute_evidence": {},
+      "image_review": {
+        "status": "candidate for review; reverse photo rights are CC BY-NC (not for republishing without clearance), card photo is official RAM/Australia Post product photography (all-rights-reserved)",
+        "unmarked_reverse_url": "https://en.numista.com/catalogue/photos/australie/66d705c2556ac8.70231392-original.jpg",
+        "unmarked_reverse_dims": "2500x2500",
+        "unmarked_reverse_source": "Numista (user-contributed photo, credited (c) brismike, CC BY-NC 4.0)",
+        "comparison_card_variant_id": "s1_card_muffinsocks",
+        "comparison_card_image_url": "https://en.numista.com/catalogue/images/66d4866657ecf.jpg",
+        "comparison_card_dims": "807x772",
+        "source_page": "https://en.numista.com/431456",
+        "note": "Confirmed live, distinct JPEG by file fingerprint; not yet individually opened and eyeballed pixel-by-pixel. Both photos verified live HTTP 200 JPEGs by Drafter - Startify, 1 Dec 2026; all six designs' reverse photos are distinct files (different byte size/pixel dimensions) while the six obverse photos share one identical file, as expected since the Charles III obverse is common to the series and carries no privy mark."
+      }
     },
     {
       "id": "2024-september-folder-stripes",
@@ -1556,7 +1746,18 @@
         "metal": null,
         "circulating": null
       },
-      "attribute_evidence": {}
+      "attribute_evidence": {},
+      "image_review": {
+        "status": "candidate for review; reverse photo rights are CC BY-NC (not for republishing without clearance), card photo is official RAM/Australia Post product photography (all-rights-reserved)",
+        "unmarked_reverse_url": "https://en.numista.com/catalogue/photos/australie/66d7074058f2f7.08423409-original.jpg",
+        "unmarked_reverse_dims": "2496x2496",
+        "unmarked_reverse_source": "Numista (user-contributed photo, credited (c) brismike, CC BY-NC 4.0)",
+        "comparison_card_variant_id": "s1_card_stripes",
+        "comparison_card_image_url": "https://en.numista.com/catalogue/images/66d4873e0960c.jpg",
+        "comparison_card_dims": "792x766",
+        "source_page": "https://en.numista.com/431457",
+        "note": "Confirmed live, distinct JPEG by file fingerprint; not yet individually opened and eyeballed pixel-by-pixel. Both photos verified live HTTP 200 JPEGs by Drafter - Startify, 1 Dec 2026; all six designs' reverse photos are distinct files (different byte size/pixel dimensions) while the six obverse photos share one identical file, as expected since the Charles III obverse is common to the series and carries no privy mark."
+      }
     },
     {
       "id": "2024-september-folder-radfrisky",
@@ -1579,7 +1780,18 @@
         "metal": null,
         "circulating": null
       },
-      "attribute_evidence": {}
+      "attribute_evidence": {},
+      "image_review": {
+        "status": "candidate for review; reverse photo rights are CC BY-NC (not for republishing without clearance), card photo is official RAM/Australia Post product photography (all-rights-reserved)",
+        "unmarked_reverse_url": "https://en.numista.com/catalogue/photos/australie/66d7062f7b4d56.78047637-original.jpg",
+        "unmarked_reverse_dims": "2500x2500",
+        "unmarked_reverse_source": "Numista (user-contributed photo, credited (c) brismike, CC BY-NC 4.0)",
+        "comparison_card_variant_id": "s1_card_radfrisky",
+        "comparison_card_image_url": "https://en.numista.com/catalogue/images/66d488f81423d.jpg",
+        "comparison_card_dims": "801x773",
+        "source_page": "https://en.numista.com/431462",
+        "note": "Confirmed live, distinct JPEG by file fingerprint; not yet individually opened and eyeballed pixel-by-pixel. Both photos verified live HTTP 200 JPEGs by Drafter - Startify, 1 Dec 2026; all six designs' reverse photos are distinct files (different byte size/pixel dimensions) while the six obverse photos share one identical file, as expected since the Charles III obverse is common to the series and carries no privy mark."
+      }
     },
     {
       "id": "2024-september-folder-blueyfriends",
@@ -1602,7 +1814,18 @@
         "metal": null,
         "circulating": null
       },
-      "attribute_evidence": {}
+      "attribute_evidence": {},
+      "image_review": {
+        "status": "candidate for review; reverse photo rights are CC BY-NC (not for republishing without clearance), card photo is official RAM/Australia Post product photography (all-rights-reserved)",
+        "unmarked_reverse_url": "https://en.numista.com/catalogue/photos/australie/66d706e15008e1.90523048-original.jpg",
+        "unmarked_reverse_dims": "2500x2500",
+        "unmarked_reverse_source": "Numista (user-contributed photo, credited (c) brismike, CC BY-NC 4.0)",
+        "comparison_card_variant_id": "s1_card_blueyfriends",
+        "comparison_card_image_url": "https://en.numista.com/catalogue/images/66d4832adc923.jpg",
+        "comparison_card_dims": "788x766",
+        "source_page": "https://en.numista.com/431453",
+        "note": "Confirmed live, distinct JPEG by file fingerprint; not yet individually opened and eyeballed pixel-by-pixel. Both photos verified live HTTP 200 JPEGs by Drafter - Startify, 1 Dec 2026; all six designs' reverse photos are distinct files (different byte size/pixel dimensions) while the six obverse photos share one identical file, as expected since the Charles III obverse is common to the series and carries no privy mark."
+      }
     },
     {
       "id": "2024-september-folder-blueybingofriends",
@@ -1625,7 +1848,18 @@
         "metal": null,
         "circulating": null
       },
-      "attribute_evidence": {}
+      "attribute_evidence": {},
+      "image_review": {
+        "status": "candidate for review; reverse photo rights are CC BY-NC (not for republishing without clearance), card photo is official RAM/Australia Post product photography (all-rights-reserved)",
+        "unmarked_reverse_url": "https://en.numista.com/catalogue/photos/australie/66d70711ae68c4.87850044-original.jpg",
+        "unmarked_reverse_dims": "2490x2490",
+        "unmarked_reverse_source": "Numista (user-contributed photo, credited (c) brismike, CC BY-NC 4.0)",
+        "comparison_card_variant_id": "s1_card_blueybingofriends",
+        "comparison_card_image_url": "https://en.numista.com/catalogue/images/66d483f99cb79.jpg",
+        "comparison_card_dims": "799x771",
+        "source_page": "https://en.numista.com/431454",
+        "note": "Confirmed live, distinct JPEG by file fingerprint; not yet individually opened and eyeballed pixel-by-pixel. Both photos verified live HTTP 200 JPEGs by Drafter - Startify, 1 Dec 2026; all six designs' reverse photos are distinct files (different byte size/pixel dimensions) while the six obverse photos share one identical file, as expected since the Charles III obverse is common to the series and carries no privy mark."
+      }
     },
     {
       "id": "2024-september-folder-mumdad",
@@ -1657,7 +1891,7 @@
       "display_name": "2026 Rain $2 unmarked uncirculated folder coin",
       "denomination_aud": 2,
       "year": 2026,
-      "identity_status": "unmarked uncirculated folder coin; same identity as the uncirculated coin in the official 5-episode boxed set (one uncirculated + one privy per episode); distinct from the star-privy card coin",
+      "identity_status": "Folder episode coin; matching boxed-set uncirculated coin is provisional pending comparison of design and distinguishing marks.",
       "coin_mintage": null,
       "mintage_label": null,
       "source_product_ids": [
@@ -1687,7 +1921,7 @@
       "display_name": "2026 Sleepytime $2 unmarked uncirculated folder coin",
       "denomination_aud": 2,
       "year": 2026,
-      "identity_status": "unmarked uncirculated folder coin; same identity as the uncirculated coin in the official 5-episode boxed set (one uncirculated + one privy per episode); distinct from the star-privy card coin",
+      "identity_status": "Folder episode coin; matching boxed-set uncirculated coin is provisional pending comparison of design and distinguishing marks.",
       "coin_mintage": null,
       "mintage_label": null,
       "source_product_ids": [
@@ -1717,7 +1951,7 @@
       "display_name": "2026 Camping $2 unmarked uncirculated folder coin",
       "denomination_aud": 2,
       "year": 2026,
-      "identity_status": "unmarked uncirculated folder coin; same identity as the uncirculated coin in the official 5-episode boxed set (one uncirculated + one privy per episode); distinct from the star-privy card coin",
+      "identity_status": "Folder episode coin; matching boxed-set uncirculated coin is provisional pending comparison of design and distinguishing marks.",
       "coin_mintage": null,
       "mintage_label": null,
       "source_product_ids": [
@@ -1747,7 +1981,7 @@
       "display_name": "2026 Baby Race $2 unmarked uncirculated folder coin",
       "denomination_aud": 2,
       "year": 2026,
-      "identity_status": "unmarked uncirculated folder coin; same identity as the uncirculated coin in the official 5-episode boxed set (one uncirculated + one privy per episode); distinct from the star-privy card coin",
+      "identity_status": "Folder episode coin; matching boxed-set uncirculated coin is provisional pending comparison of design and distinguishing marks.",
       "coin_mintage": null,
       "mintage_label": null,
       "source_product_ids": [
@@ -1777,7 +2011,7 @@
       "display_name": "2026 Granny Mobile $2 unmarked uncirculated folder coin",
       "denomination_aud": 2,
       "year": 2026,
-      "identity_status": "unmarked uncirculated folder coin; same identity as the uncirculated coin in the official 5-episode boxed set (one uncirculated + one privy per episode); distinct from the star-privy card coin",
+      "identity_status": "Folder episode coin; matching boxed-set uncirculated coin is provisional pending comparison of design and distinguishing marks.",
       "coin_mintage": null,
       "mintage_label": null,
       "source_product_ids": [
@@ -1799,6 +2033,48 @@
         }
       },
       "identity_source_url": "https://auspost.com.au/shop/product/bluey-2-coin-and-minisheet-collection-limited-edition-boxed-set-of-5-76604957"
+    },
+    {
+      "id": "2024-september-coloured-bluey",
+      "release": "2024sep",
+      "design": "Bluey $1",
+      "display_name": "2024 Bluey $1 AlBr Coloured Uncirculated (September release)",
+      "denomination_aud": 1,
+      "year": 2024,
+      "identity_status": "provisional: the 2024 Impressions catalogue identifies a coloured Bluey coin in the PNC; equivalence to the separately listed coin and distinction from the June set require direct coin-image or other definitive evidence. User correction separating the June set from the standalone product is retained.",
+      "coin_mintage": 20750,
+      "mintage_label": "Derived total coin production 20,750 = 15,750 coins in the 10-coin folder set (derived 1-in-10 from 157,500 tube sets) + 5,000 coins in the three PNC covers (3,000 single, 1,300 two-coin, 700 three-coin, one coloured coin per cover). Assumes the PNC coins are struck in addition to the tube coins; not independently verified.",
+      "production_notes": null,
+      "source_product_ids": [
+        "s1_impressions_pnc_colour",
+        "s1_impressions_pnc_2coin",
+        "s1_impressions_pnc_3coin",
+        "s1_coloured_insert_variant"
+      ],
+      "attributes": {
+        "coloured": true,
+        "privy_mark": null,
+        "finish": "uncirculated",
+        "metal": "aluminium bronze",
+        "circulating": null
+      },
+      "attribute_evidence": {
+        "coloured": {
+          "status": "verified for the PNC coin; standalone match provisional",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/2024-impressions-catalogue.pdf#page=7",
+          "basis": "Australia Post describes the PNC coin as coloured and uncirculated."
+        },
+        "finish": {
+          "status": "verified for the PNC coin; standalone match provisional",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/2024-impressions-catalogue.pdf#page=7",
+          "basis": "Australia Post describes the PNC coin as coloured and uncirculated."
+        },
+        "metal": {
+          "status": "verified for the PNC coin; standalone match provisional",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/2024-impressions-catalogue.pdf#page=7",
+          "basis": "Australia Post describes the PNC coin as AlBr."
+        }
+      }
     }
   ],
   "products": [
@@ -1926,15 +2202,15 @@
       "coin_relationships": [
         {
           "variant_id": "s1_bluey",
-          "relationship": "contains",
-          "certainty": "matched by design and distribution; Australia Post 2024 FAQ",
-          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/bluey-collectable-coins-faqs.pdf"
+          "relationship": "possibly_contains",
+          "certainty": "Australia Post FAQ: coloured Bluey can replace uncoloured Bluey",
+          "source_url": "https://australiapostcollectables.com.au/content/dam/auspost_corp/media/documents/bluey-collectable-coins-faqs.pdf"
         },
         {
           "variant_id": "s1_bingo",
           "relationship": "contains",
           "certainty": "matched by design and distribution; Australia Post 2024 FAQ",
-          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/bluey-collectable-coins-faqs.pdf"
+          "source_url": "https://australiapostcollectables.com.au/content/dam/auspost_corp/media/documents/bluey-collectable-coins-faqs.pdf"
         },
         {
           "variant_id": "2024-september-folder-heelers",
@@ -1975,10 +2251,17 @@
           "variant_id": "2024-september-folder-mumdad",
           "relationship": "contains",
           "certainty": "provisional"
+        },
+        {
+          "variant_id": "s1_coloured_insert_variant",
+          "relationship": "possibly_contains",
+          "certainty": "about one in ten tubes; coloured coin replaces uncoloured Bluey",
+          "source_url": "https://australiapostcollectables.com.au/content/dam/auspost_corp/media/documents/bluey-collectable-coins-faqs.pdf"
         }
       ],
       "relationship_status": "partial; review required",
-      "existing_product_flags": {}
+      "existing_product_flags": {},
+      "official_contents_source": "https://australiapostcollectables.com.au/content/dam/auspost_corp/media/documents/bluey-collectable-coins-faqs.pdf"
     },
     {
       "id": "s1_10_coin_folder_opened",
@@ -1997,15 +2280,15 @@
       "coin_relationships": [
         {
           "variant_id": "s1_bluey",
-          "relationship": "contains",
-          "certainty": "matched by design and distribution; Australia Post 2024 FAQ",
-          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/bluey-collectable-coins-faqs.pdf"
+          "relationship": "possibly_contains",
+          "certainty": "Australia Post FAQ: coloured Bluey can replace uncoloured Bluey",
+          "source_url": "https://australiapostcollectables.com.au/content/dam/auspost_corp/media/documents/bluey-collectable-coins-faqs.pdf"
         },
         {
           "variant_id": "s1_bingo",
           "relationship": "contains",
           "certainty": "matched by design and distribution; Australia Post 2024 FAQ",
-          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/bluey-collectable-coins-faqs.pdf"
+          "source_url": "https://australiapostcollectables.com.au/content/dam/auspost_corp/media/documents/bluey-collectable-coins-faqs.pdf"
         },
         {
           "variant_id": "2024-september-folder-heelers",
@@ -2046,10 +2329,17 @@
           "variant_id": "2024-september-folder-mumdad",
           "relationship": "contains",
           "certainty": "provisional"
+        },
+        {
+          "variant_id": "s1_coloured_insert_variant",
+          "relationship": "possibly_contains",
+          "certainty": "about one in ten tubes; coloured coin replaces uncoloured Bluey",
+          "source_url": "https://australiapostcollectables.com.au/content/dam/auspost_corp/media/documents/bluey-collectable-coins-faqs.pdf"
         }
       ],
       "relationship_status": "partial; review required",
-      "existing_product_flags": {}
+      "existing_product_flags": {},
+      "official_contents_source": "https://australiapostcollectables.com.au/content/dam/auspost_corp/media/documents/bluey-collectable-coins-faqs.pdf"
     },
     {
       "id": "s1_coloured_insert_variant",
@@ -2068,12 +2358,6 @@
       "derivedBase": 157500,
       "derivedScarcityLabel": "~15,750 coins (1-in-10 hit from 157,500 tube sets)",
       "coin_relationships": [
-        {
-          "variant_id": "s1_bluey",
-          "relationship": "possibly_contains",
-          "certainty": "Unclear whether the coloured chase replaces the uncoloured design",
-          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/bluey-collectable-coins-faqs.pdf"
-        },
         {
           "variant_id": "s1_bingo",
           "relationship": "contains",
@@ -2126,13 +2410,14 @@
           "certainty": "catalogue-derived chase variant"
         }
       ],
-      "relationship_status": "Chase and other designs linked; whether the standard version of the chase design is included remains under review.",
+      "relationship_status": "Australia Post FAQ: coloured Bluey replaces the uncoloured Bluey; remaining coin variant matches under review",
       "existing_product_flags": {
         "coloured": {
           "value": true,
           "status": "unverified existing product flag"
         }
-      }
+      },
+      "official_contents_source": "https://australiapostcollectables.com.au/content/dam/auspost_corp/media/documents/bluey-collectable-coins-faqs.pdf"
     },
     {
       "id": "s0_2020_stamp_pack",
@@ -2172,25 +2457,26 @@
       "mintage": null,
       "mintageLabel": "3,000 covers produced",
       "issueQuantity": 3000,
-      "productCode": "11450",
-      "ramProductName": "$1 Coloured Uncirculated Coin – Bluey Dollarbucks – PNC",
-      "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
-      "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
-      "collectionNote": "Coin is the original RAM 2024 $1 AlBr coloured uncirculated coin; RAM records 5,000 struck for this PNC issue (product 11450). Covers produced 3,000 per Impressions 2024; cover 190 × 110 mm.",
+      "productCode": null,
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/documents/2024-impressions-catalogue.pdf#page=7",
+      "sourceLabel": "Australia Post 2024 Impressions catalogue, page 7",
+      "collectionNote": "Australia Post describes an aluminium-bronze coloured uncirculated coin and 3,000 covers. Exact identity relative to other Bluey products remains under review; the previous note claiming a RAM appendix established the match has not been substantiated.",
       "coin_relationships": [
         {
-          "variant_id": "s1_coloured_bluey",
-          "relationship": "represents",
-          "certainty": "coloured coin described by catalogue; equivalence to June coin provisional"
+          "variant_id": "2024-september-coloured-bluey",
+          "relationship": "contains",
+          "certainty": "provisional: exact variant match between these products is not independently established",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/2024-impressions-catalogue.pdf#page=7"
         }
       ],
-      "relationship_status": "partial; review required",
+      "relationship_status": "provisional: coin identity and standalone-to-PNC match require direct evidence; user correction separating June set retained",
       "existing_product_flags": {
         "coloured": {
           "value": true,
           "status": "unverified existing product flag"
         }
-      }
+      },
+      "metadata_review_note": "RAM appendix code 11450 lists 5,000 coloured PNCs, while this November Impressions cover has 3,000; association to that code is unverified and has been removed pending product-specific evidence."
     },
     {
       "id": "s1_impressions_pnc_2coin",
@@ -2203,20 +2489,21 @@
       "issueQuantity": 1300,
       "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf",
       "sourceLabel": "Australia Post Impressions 2024 catalogue ↗",
-      "collectionNote": "Coins: RAM 2024 $1 AlBr coloured uncirculated coin and RAM 2024 $1 AlBr uncirculated coin (original releases); cover 230 × 162 mm.",
+      "collectionNote": "Coins: September 2024 Bluey $1 AlBr coloured uncirculated coin and RAM 2024 $1 AlBr uncirculated coin; cover 230 × 162 mm.",
       "coin_relationships": [
-        {
-          "variant_id": "s1_coloured_bluey",
-          "relationship": "contains",
-          "certainty": "coloured coin described by catalogue; equivalence to June coin provisional"
-        },
         {
           "variant_id": "s1_bluey",
           "relationship": "contains",
           "certainty": "user-confirmed 1 Dec 2026"
+        },
+        {
+          "variant_id": "2024-september-coloured-bluey",
+          "relationship": "contains",
+          "certainty": "provisional: coloured September Bluey design identified; exact variant equivalence is under review",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/2024-impressions-catalogue.pdf#page=7"
         }
       ],
-      "relationship_status": "user-confirmed: coloured coin + normal AlBr $1 coin",
+      "relationship_status": "User correction 1 Dec 2026: coloured Bluey coin belongs to the September 2024 release, not the June three-coin-set variant; exact variant link requires review.",
       "existing_product_flags": {
         "coloured": {
           "value": true,
@@ -2235,13 +2522,8 @@
       "issueQuantity": 700,
       "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf",
       "sourceLabel": "Australia Post Impressions 2024 catalogue ↗",
-      "collectionNote": "Coins: RAM 2024 $1 AlBr coloured uncirculated coin, RAM 2024 $1 AlBr uncirculated coin and RAM 2024 $1 AlBr envelope privy mark uncirculated coin (original releases); cover 230 × 162 mm.",
+      "collectionNote": "Coins: September 2024 Bluey $1 AlBr coloured uncirculated coin, RAM 2024 $1 AlBr uncirculated coin and RAM 2024 $1 AlBr envelope privy mark uncirculated coin; cover 230 × 162 mm.",
       "coin_relationships": [
-        {
-          "variant_id": "s1_coloured_bluey",
-          "relationship": "contains",
-          "certainty": "coloured coin described by catalogue; equivalence to June coin provisional"
-        },
         {
           "variant_id": "s1_card_bluey",
           "relationship": "contains",
@@ -2251,9 +2533,15 @@
           "variant_id": "s1_bluey",
           "relationship": "contains",
           "certainty": "user-confirmed 1 Dec 2026"
+        },
+        {
+          "variant_id": "2024-september-coloured-bluey",
+          "relationship": "contains",
+          "certainty": "provisional: coloured September Bluey design identified; exact variant equivalence is under review",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/documents/2024-impressions-catalogue.pdf#page=7"
         }
       ],
-      "relationship_status": "user-confirmed: coloured coin + privy coin + normal coin",
+      "relationship_status": "User correction 1 Dec 2026: coloured Bluey coin belongs to the September 2024 release, not the June three-coin-set variant; exact variant link requires review.",
       "existing_product_flags": {
         "coloured": {
           "value": true,
@@ -2749,18 +3037,19 @@
       "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
       "coin_relationships": [
         {
-          "variant_id": "s1_coloured_bluey",
+          "variant_id": "2024-june-coloured-bluey",
           "relationship": "represents",
-          "certainty": "catalogue-derived"
+          "certainty": "confirmed by user: sold listings 287614019374, 327272701512, 168594488407 are Series 1 coin in card (June design)"
         }
       ],
-      "relationship_status": "partial; review required",
+      "relationship_status": "June coin in card; the three confirmed sales stay attached",
       "existing_product_flags": {
         "coloured": {
           "value": true,
           "status": "unverified existing product flag"
         }
-      }
+      },
+      "metadata_review_note": "Restored to the June release on 2 Dec 2026. The existing product ID s1_coloured_bluey carries the June coin-in-card sales, so its June facts (30,000 ceiling, 5,000 carded, RAM code 11369) are not reassigned. The June coin exists only as a sealed coin in card on its own or as part of a 3-coin set (with a cover and sticker sheet). The September coloured coin is a variant (2024-september-coloured-bluey), not a product; it is not recorded as a separate product."
     },
     {
       "id": "s1_coloured_heelers",
@@ -2830,7 +3119,7 @@
       "sourceLabel": "RAM 2023–24 Annual Report Appendix D ↗",
       "coin_relationships": [
         {
-          "variant_id": "s1_coloured_bluey",
+          "variant_id": "2024-june-coloured-bluey",
           "relationship": "contains",
           "certainty": "catalogue-derived"
         },
@@ -3130,7 +3419,7 @@
       "year": 2024,
       "denomination": 1,
       "mintage": null,
-      "mintageLabel": "Coin mintage unlimited; 7,500 covers produced",
+      "mintageLabel": "No stated coin mintage limit; 7,500 PNC coins reported",
       "issueQuantity": 7500,
       "productCode": "11635",
       "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
@@ -3143,12 +3432,21 @@
           "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
       ],
-      "relationship_status": "partial; review required",
+      "relationship_status": "User-confirmed association; RAM identifies envelope-privy PNC; fine-detail photo comparison pending",
       "existing_product_flags": {
         "coloured": {
           "value": false,
           "status": "unverified existing product flag"
         }
+      },
+      "independent_visual_review": "Character designs match card images; PNC images too small to independently verify privy mark or die details. Source-image provenance remains to be traced.",
+      "production_evidence": {
+        "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf#page=5",
+        "report_period_end": "2024-06-30",
+        "product_code": "11635",
+        "pnc_coin_quantity": 7500,
+        "coin_mintage_limit": "unlimited",
+        "note": "The Mint reports a PNC coin quantity and mintage limit; this row alone does not establish the number of finished covers."
       }
     },
     {
@@ -3158,7 +3456,7 @@
       "year": 2024,
       "denomination": 1,
       "mintage": null,
-      "mintageLabel": "Coin mintage unlimited; 6,500 covers produced",
+      "mintageLabel": "No stated coin mintage limit; 6,500 PNC coins reported",
       "issueQuantity": 6500,
       "productCode": "11636",
       "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
@@ -3171,12 +3469,21 @@
           "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
       ],
-      "relationship_status": "partial; review required",
+      "relationship_status": "User-confirmed association; RAM identifies envelope-privy PNC; fine-detail photo comparison pending",
       "existing_product_flags": {
         "coloured": {
           "value": false,
           "status": "unverified existing product flag"
         }
+      },
+      "independent_visual_review": "Character designs match card images; PNC images too small to independently verify privy mark or die details. Source-image provenance remains to be traced.",
+      "production_evidence": {
+        "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf#page=5",
+        "report_period_end": "2024-06-30",
+        "product_code": "11636",
+        "pnc_coin_quantity": 6500,
+        "coin_mintage_limit": "unlimited",
+        "note": "The Mint reports a PNC coin quantity and mintage limit; this row alone does not establish the number of finished covers."
       }
     },
     {
@@ -3186,7 +3493,7 @@
       "year": 2024,
       "denomination": 1,
       "mintage": null,
-      "mintageLabel": "Coin mintage unlimited; 6,500 covers produced",
+      "mintageLabel": "No stated coin mintage limit; 6,500 PNC coins reported",
       "issueQuantity": 6500,
       "productCode": "11637",
       "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
@@ -3199,12 +3506,21 @@
           "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
       ],
-      "relationship_status": "partial; review required",
+      "relationship_status": "User-confirmed association; RAM identifies envelope-privy PNC; fine-detail photo comparison pending",
       "existing_product_flags": {
         "coloured": {
           "value": false,
           "status": "unverified existing product flag"
         }
+      },
+      "independent_visual_review": "Character designs match card images; PNC images too small to independently verify privy mark or die details. Source-image provenance remains to be traced.",
+      "production_evidence": {
+        "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf#page=5",
+        "report_period_end": "2024-06-30",
+        "product_code": "11637",
+        "pnc_coin_quantity": 6500,
+        "coin_mintage_limit": "unlimited",
+        "note": "The Mint reports a PNC coin quantity and mintage limit; this row alone does not establish the number of finished covers."
       }
     },
     {
@@ -3214,7 +3530,7 @@
       "year": 2024,
       "denomination": 1,
       "mintage": null,
-      "mintageLabel": "Coin mintage unlimited; 6,500 covers produced",
+      "mintageLabel": "No stated coin mintage limit; 6,500 PNC coins reported",
       "issueQuantity": 6500,
       "productCode": "11638",
       "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
@@ -3227,12 +3543,21 @@
           "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
       ],
-      "relationship_status": "partial; review required",
+      "relationship_status": "User-confirmed association; RAM identifies envelope-privy PNC; fine-detail photo comparison pending",
       "existing_product_flags": {
         "coloured": {
           "value": false,
           "status": "unverified existing product flag"
         }
+      },
+      "independent_visual_review": "Character designs match card images; PNC images too small to independently verify privy mark or die details. Source-image provenance remains to be traced.",
+      "production_evidence": {
+        "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf#page=5",
+        "report_period_end": "2024-06-30",
+        "product_code": "11638",
+        "pnc_coin_quantity": 6500,
+        "coin_mintage_limit": "unlimited",
+        "note": "The Mint reports a PNC coin quantity and mintage limit; this row alone does not establish the number of finished covers."
       }
     },
     {
@@ -3242,7 +3567,7 @@
       "year": 2024,
       "denomination": 1,
       "mintage": null,
-      "mintageLabel": "Coin mintage unlimited; 6,500 covers produced",
+      "mintageLabel": "No stated coin mintage limit; 6,500 PNC coins reported",
       "issueQuantity": 6500,
       "productCode": "11639",
       "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
@@ -3255,12 +3580,21 @@
           "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
       ],
-      "relationship_status": "partial; review required",
+      "relationship_status": "User-confirmed association; RAM identifies envelope-privy PNC; fine-detail photo comparison pending",
       "existing_product_flags": {
         "coloured": {
           "value": false,
           "status": "unverified existing product flag"
         }
+      },
+      "independent_visual_review": "Character designs match card images; PNC images too small to independently verify privy mark or die details. Source-image provenance remains to be traced.",
+      "production_evidence": {
+        "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf#page=5",
+        "report_period_end": "2024-06-30",
+        "product_code": "11639",
+        "pnc_coin_quantity": 6500,
+        "coin_mintage_limit": "unlimited",
+        "note": "The Mint reports a PNC coin quantity and mintage limit; this row alone does not establish the number of finished covers."
       }
     },
     {
@@ -3270,7 +3604,7 @@
       "year": 2024,
       "denomination": 1,
       "mintage": null,
-      "mintageLabel": "Coin mintage unlimited; 6,500 covers produced",
+      "mintageLabel": "No stated coin mintage limit; 6,500 PNC coins reported",
       "issueQuantity": 6500,
       "productCode": "11640",
       "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
@@ -3283,12 +3617,21 @@
           "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
       ],
-      "relationship_status": "partial; review required",
+      "relationship_status": "User-confirmed association; RAM identifies envelope-privy PNC; fine-detail photo comparison pending",
       "existing_product_flags": {
         "coloured": {
           "value": false,
           "status": "unverified existing product flag"
         }
+      },
+      "independent_visual_review": "Character designs match card images; PNC images too small to independently verify privy mark or die details. Source-image provenance remains to be traced.",
+      "production_evidence": {
+        "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf#page=5",
+        "report_period_end": "2024-06-30",
+        "product_code": "11640",
+        "pnc_coin_quantity": 6500,
+        "coin_mintage_limit": "unlimited",
+        "note": "The Mint reports a PNC coin quantity and mintage limit; this row alone does not establish the number of finished covers."
       }
     },
     {
@@ -3298,7 +3641,7 @@
       "year": 2024,
       "denomination": 1,
       "mintage": null,
-      "mintageLabel": "Coin mintage unlimited; 6,500 covers produced",
+      "mintageLabel": "No stated coin mintage limit; 6,500 PNC coins reported",
       "issueQuantity": 6500,
       "productCode": "11641",
       "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
@@ -3311,12 +3654,21 @@
           "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
       ],
-      "relationship_status": "partial; review required",
+      "relationship_status": "User-confirmed association; RAM identifies envelope-privy PNC; fine-detail photo comparison pending",
       "existing_product_flags": {
         "coloured": {
           "value": false,
           "status": "unverified existing product flag"
         }
+      },
+      "independent_visual_review": "Character designs match card images; PNC images too small to independently verify privy mark or die details. Source-image provenance remains to be traced.",
+      "production_evidence": {
+        "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf#page=5",
+        "report_period_end": "2024-06-30",
+        "product_code": "11641",
+        "pnc_coin_quantity": 6500,
+        "coin_mintage_limit": "unlimited",
+        "note": "The Mint reports a PNC coin quantity and mintage limit; this row alone does not establish the number of finished covers."
       }
     },
     {
@@ -3326,7 +3678,7 @@
       "year": 2024,
       "denomination": 1,
       "mintage": null,
-      "mintageLabel": "Coin mintage unlimited; 6,500 covers produced",
+      "mintageLabel": "No stated coin mintage limit; 6,500 PNC coins reported",
       "issueQuantity": 6500,
       "productCode": "11642",
       "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
@@ -3339,12 +3691,21 @@
           "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
       ],
-      "relationship_status": "partial; review required",
+      "relationship_status": "User-confirmed association; RAM identifies envelope-privy PNC; fine-detail photo comparison pending",
       "existing_product_flags": {
         "coloured": {
           "value": false,
           "status": "unverified existing product flag"
         }
+      },
+      "independent_visual_review": "Character designs match card images; PNC images too small to independently verify privy mark or die details. Source-image provenance remains to be traced.",
+      "production_evidence": {
+        "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf#page=5",
+        "report_period_end": "2024-06-30",
+        "product_code": "11642",
+        "pnc_coin_quantity": 6500,
+        "coin_mintage_limit": "unlimited",
+        "note": "The Mint reports a PNC coin quantity and mintage limit; this row alone does not establish the number of finished covers."
       }
     },
     {
@@ -3354,7 +3715,7 @@
       "year": 2024,
       "denomination": 1,
       "mintage": null,
-      "mintageLabel": "Coin mintage unlimited; 6,500 covers produced",
+      "mintageLabel": "No stated coin mintage limit; 6,500 PNC coins reported",
       "issueQuantity": 6500,
       "productCode": "11643",
       "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
@@ -3367,12 +3728,21 @@
           "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
       ],
-      "relationship_status": "partial; review required",
+      "relationship_status": "User-confirmed association; RAM identifies envelope-privy PNC; fine-detail photo comparison pending",
       "existing_product_flags": {
         "coloured": {
           "value": false,
           "status": "unverified existing product flag"
         }
+      },
+      "independent_visual_review": "Character designs match card images; PNC images too small to independently verify privy mark or die details. Source-image provenance remains to be traced.",
+      "production_evidence": {
+        "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf#page=5",
+        "report_period_end": "2024-06-30",
+        "product_code": "11643",
+        "pnc_coin_quantity": 6500,
+        "coin_mintage_limit": "unlimited",
+        "note": "The Mint reports a PNC coin quantity and mintage limit; this row alone does not establish the number of finished covers."
       }
     },
     {
@@ -3382,7 +3752,7 @@
       "year": 2024,
       "denomination": 1,
       "mintage": null,
-      "mintageLabel": "Coin mintage unlimited; 6,500 covers produced",
+      "mintageLabel": "No stated coin mintage limit; 6,500 PNC coins reported",
       "issueQuantity": 6500,
       "productCode": "11644",
       "sourceUrl": "https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf",
@@ -3395,12 +3765,21 @@
           "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf"
         }
       ],
-      "relationship_status": "partial; review required",
+      "relationship_status": "User-confirmed association; RAM identifies envelope-privy PNC; fine-detail photo comparison pending",
       "existing_product_flags": {
         "coloured": {
           "value": false,
           "status": "unverified existing product flag"
         }
+      },
+      "independent_visual_review": "Character designs match card images; PNC images too small to independently verify privy mark or die details. Source-image provenance remains to be traced.",
+      "production_evidence": {
+        "source_url": "https://ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf#page=5",
+        "report_period_end": "2024-06-30",
+        "product_code": "11644",
+        "pnc_coin_quantity": 6500,
+        "coin_mintage_limit": "unlimited",
+        "note": "The Mint reports a PNC coin quantity and mintage limit; this row alone does not establish the number of finished covers."
       }
     },
     {
@@ -3477,7 +3856,7 @@
           "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2024/stamp-bulletin-391/stamp-bulletin-391.pdf"
         }
       ],
-      "relationship_status": "matched: ten existing PNC coins",
+      "relationship_status": "Ten PNCs linked; individual fine-detail visual comparisons pending",
       "existing_product_flags": {
         "coloured": {
           "value": false,
@@ -3507,7 +3886,9 @@
           "value": true,
           "status": "unverified existing product flag"
         }
-      }
+      },
+      "sourceUrl": "https://www.ramint.gov.au/about-us/whats-new/get-christmas-spirit-bluey",
+      "sourceLabel": "Royal Australian Mint Bluey Christmas release"
     },
     {
       "id": "s2_xmas_silv",
@@ -3531,7 +3912,9 @@
           "value": true,
           "status": "unverified existing product flag"
         }
-      }
+      },
+      "sourceUrl": "https://www.ramint.gov.au/about-us/whats-new/get-christmas-spirit-bluey",
+      "sourceLabel": "Royal Australian Mint Bluey Christmas release"
     },
     {
       "id": "s1_xmas_stamp_pack_2024",
@@ -3609,7 +3992,9 @@
           "value": true,
           "status": "unverified existing product flag"
         }
-      }
+      },
+      "official_contents_source": "https://auspost.com.au/shop/product/bluey-folder-and-tube-set-2336501int",
+      "official_contents_note": "Australia Post describes five episode coins in the tube, with spaces in the folder for separately acquired coloured Bluey and Bingo coins. The user has confirmed the practical seven-coin treatment. Whether a chase replaces the ordinary Sleepytime remains unresolved."
     },
     {
       "id": "s3_folder_opened",
@@ -3666,7 +4051,9 @@
           "value": true,
           "status": "unverified existing product flag"
         }
-      }
+      },
+      "official_contents_source": "https://auspost.com.au/shop/product/bluey-folder-and-tube-set-2336501int",
+      "official_contents_note": "Australia Post describes five episode coins in the tube, with spaces in the folder for separately acquired coloured Bluey and Bingo coins. The user has confirmed the practical seven-coin treatment. Whether a chase replaces the ordinary Sleepytime remains unresolved."
     },
     {
       "id": "s3_folder_chase",
@@ -3675,7 +4062,7 @@
       "year": 2026,
       "denomination": 2,
       "mintage": null,
-      "mintageLabel": "About 1 in 10 tubes; total not yet known. RAM’s 2025–26 report counts 15,000 sets made by 30 June 2026 (about 1,500 chase coins by then), and production continued after that date",
+      "mintageLabel": "About 1 in 10 tubes contain the coloured coin; total produced is unknown. The Mint reported 15,000 five-coin sets in 2025-26; applying the advertised rate would suggest roughly 1,500, but the actual number is unverified.",
       "issueQuantity": null,
       "productCode": "11956",
       "sourceUrl": "https://www.ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
@@ -3729,7 +4116,9 @@
           "value": true,
           "status": "unverified existing product flag"
         }
-      }
+      },
+      "official_contents_source": "https://auspost.com.au/shop/product/bluey-folder-and-tube-set-2336501int",
+      "official_contents_note": "Australia Post describes five episode coins in the tube, with spaces in the folder for separately acquired coloured Bluey and Bingo coins. The user has confirmed the practical seven-coin treatment. Whether a chase replaces the ordinary Sleepytime remains unresolved."
     },
     {
       "id": "s3_proof_ab",
@@ -3817,9 +4206,9 @@
       "year": 2026,
       "denomination": 2,
       "mintage": null,
-      "mintageLabel": "About 1 in 10 tubes; total not yet known. RAM’s 2025–26 report counts 15,000 sets made by 30 June 2026 (about 1,500 chase coins by then), and production continued after that date",
+      "mintageLabel": "About 1 in 10 tubes contain the coloured coin; total produced is unknown. The Mint reported 15,000 five-coin sets in 2025-26; applying the advertised rate would suggest roughly 1,500, but the actual number is unverified.",
       "sourceUrl": "https://www.ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection",
-      "collectionNote": "A special-coloured Sleepytime coin is randomly packed in about 1 in 10 tubes (RAM product 11956). RAM’s 2025–26 report counts 15,000 tube sets made by 30 June 2026, so about 1,500 chase coins existed by then; production continued, and the full total arrives with the next RAM annual report. The coloured Sleepytime coin is also in the 2026 Sleepytime Limited-Edition PNC (3,500 made).",
+      "collectionNote": "A coloured Sleepytime coin is randomly packed in approximately one in ten tubes. The Mint reported 15,000 five-coin sets in 2025-26; a 1-in-10 calculation suggests roughly 1,500, but the actual number is not reported. The exact match to the coloured coin in the 2026 Sleepytime PNC remains under review.",
       "derivedScarcity": null,
       "coin_relationships": [
         {
@@ -4183,57 +4572,67 @@
       "mintageLabel": "500 produced",
       "issueQuantity": 500,
       "productCode": null,
-      "sourceLabel": "Australia Post Limited Editions & Collectables 2026, p.5",
+      "sourceLabel": "Australia Post Impressions 2026 catalogue, page 5",
       "coin_relationships": [
         {
           "variant_id": "2026-folder-rain",
           "relationship": "contains",
-          "certainty": "catalogue-derived"
+          "certainty": "catalogue-derived",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=5"
         },
         {
           "variant_id": "s3_rain_privy",
           "relationship": "contains",
-          "certainty": "catalogue-derived"
+          "certainty": "catalogue-derived",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=5"
         },
         {
           "variant_id": "2026-folder-sleepytime",
           "relationship": "contains",
-          "certainty": "catalogue-derived"
+          "certainty": "catalogue-derived",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=5"
         },
         {
           "variant_id": "s3_sleepytime_privy",
           "relationship": "contains",
-          "certainty": "catalogue-derived"
+          "certainty": "catalogue-derived",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=5"
         },
         {
           "variant_id": "2026-folder-camping",
           "relationship": "contains",
-          "certainty": "catalogue-derived"
+          "certainty": "catalogue-derived",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=5"
         },
         {
           "variant_id": "s3_camping_privy",
           "relationship": "contains",
-          "certainty": "catalogue-derived"
+          "certainty": "catalogue-derived",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=5"
         },
         {
           "variant_id": "2026-folder-babyrace",
           "relationship": "contains",
-          "certainty": "catalogue-derived"
+          "certainty": "catalogue-derived",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=5"
         },
         {
           "variant_id": "s3_babyrace_privy",
           "relationship": "contains",
-          "certainty": "catalogue-derived"
+          "certainty": "catalogue-derived",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=5"
         },
         {
           "variant_id": "2026-folder-granny",
           "relationship": "contains",
-          "certainty": "catalogue-derived"
+          "certainty": "catalogue-derived",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=5"
         },
         {
           "variant_id": "s3_granny_privy",
           "relationship": "contains",
-          "certainty": "catalogue-derived"
+          "certainty": "catalogue-derived",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=5"
         }
       ],
       "relationship_status": "partial; review required",
@@ -4268,7 +4667,8 @@
           "finish": "uncirculated",
           "privy_mark": true
         }
-      ]
+      ],
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=5"
     },
     {
       "id": "76604959",
@@ -4280,13 +4680,14 @@
       "mintageLabel": "1,000 produced",
       "issueQuantity": 1000,
       "productCode": null,
-      "sourceLabel": "Australia Post Limited Editions & Collectables 2026, p.5",
+      "sourceLabel": "Australia Post Impressions 2026 catalogue, page 5",
       "coin_relationships": [
         {
           "variant_id": "s3_sleepytime_insert",
           "relationship": "contains",
           "certainty": "catalogue describes coin; equivalence to variant provisional",
-          "source_label": "Australia Post Impressions 2026 catalogue, pages 4?5 (user-supplied PDF)"
+          "source_label": "Australia Post Impressions 2026 catalogue, pages 4?5 (user-supplied PDF)",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=5"
         }
       ],
       "relationship_status": "Catalogue identifies coloured Bluey, Bingo and Sleepytime $2 coins; Bluey and Bingo till-coin associations removed following collector correction; exact variants require review",
@@ -4328,7 +4729,8 @@
           "finish": "uncirculated",
           "coloured": true
         }
-      ]
+      ],
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=5"
     },
     {
       "id": "76604956",
@@ -4340,17 +4742,19 @@
       "mintageLabel": "150 produced",
       "issueQuantity": 150,
       "productCode": null,
-      "sourceLabel": "Australia Post Limited Editions & Collectables 2026, p.5",
+      "sourceLabel": "Australia Post Impressions 2026 catalogue, page 5",
       "coin_relationships": [
         {
           "variant_id": "s1_card_bluey",
           "relationship": "contains",
-          "certainty": "official catalogue; product identity matched"
+          "certainty": "catalogue identifies design and attributes; equivalence to linked variant requires verification",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=5"
         },
         {
           "variant_id": "s3_till_bluey",
           "relationship": "contains",
-          "certainty": "official catalogue; product identity matched"
+          "certainty": "catalogue identifies design and attributes; equivalence to linked variant requires verification",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=5"
         }
       ],
       "relationship_status": "identified from official catalogue; variant equivalence requires final review",
@@ -4386,7 +4790,8 @@
           "finish": "uncirculated",
           "coloured": true
         }
-      ]
+      ],
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=5"
     },
     {
       "id": "76605600",
@@ -4398,19 +4803,21 @@
       "mintageLabel": "150 produced",
       "issueQuantity": 150,
       "productCode": null,
-      "sourceLabel": "Australia Post Limited Editions & Collectables 2026, p.5",
+      "sourceLabel": "Australia Post Impressions 2026 catalogue, page 5",
       "coin_relationships": [
         {
           "variant_id": "s1_bingo",
           "relationship": "contains",
           "certainty": "catalogue describes coin; equivalence to variant provisional",
-          "source_label": "Australia Post Impressions 2026 catalogue, pages 4?5 (user-supplied PDF)"
+          "source_label": "Australia Post Impressions 2026 catalogue, pages 4?5 (user-supplied PDF)",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=5"
         },
         {
           "variant_id": "s3_till_bingo",
           "relationship": "contains",
           "certainty": "catalogue describes coin; equivalence to variant provisional",
-          "source_label": "Australia Post Impressions 2026 catalogue, pages 4?5 (user-supplied PDF)"
+          "source_label": "Australia Post Impressions 2026 catalogue, pages 4?5 (user-supplied PDF)",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=5"
         }
       ],
       "relationship_status": "Catalogue identifies uncirculated 2024 Bingo $1 and coloured 2026 Bingo $2; variant equivalence provisional",
@@ -4444,7 +4851,8 @@
           "finish": "uncirculated",
           "coloured": true
         }
-      ]
+      ],
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=5"
     },
     {
       "id": "76604958",
@@ -4456,18 +4864,20 @@
       "mintageLabel": "500 produced",
       "issueQuantity": 500,
       "productCode": null,
-      "sourceLabel": "Australia Post Impressions 2026 (RRP as relayed); eBay AU captured listings 23 Nov 2026",
+      "sourceLabel": "Australia Post Impressions 2026 catalogue, page 4",
       "collectionNote": "Official catalogue describes one 2026 Heeler family coloured proof coin and one 2026 Heeler family coloured silver proof coin; 500 collections produced.",
       "coin_relationships": [
         {
           "variant_id": "s3_proof_ab",
           "relationship": "contains",
-          "certainty": "official catalogue; product identity matched"
+          "certainty": "catalogue identifies design and attributes; equivalence to linked variant requires verification",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=4"
         },
         {
           "variant_id": "s3_proof_silv",
           "relationship": "contains",
-          "certainty": "official catalogue; product identity matched"
+          "certainty": "catalogue identifies design and attributes; equivalence to linked variant requires verification",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=4"
         }
       ],
       "relationship_status": "identified from official catalogue; variant equivalence requires final review",
@@ -4504,7 +4914,8 @@
           "coloured": true,
           "metal": "silver"
         }
-      ]
+      ],
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=4"
     },
     {
       "id": "76604951",
@@ -4516,13 +4927,14 @@
       "mintageLabel": "700 produced",
       "issueQuantity": 700,
       "productCode": null,
-      "sourceLabel": "Australia Post Impressions 2026 (RRP as relayed); eBay AU captured listings 23 Nov 2026",
+      "sourceLabel": "Australia Post Impressions 2026 catalogue, page 4",
       "collectionNote": "Production run 700 per the Australia Post Impressions 2026 catalogue (limit 1 per household). Preorder listing. Where to Buy: eBay search link, item URL pending (lowest live listing read from search results 23 Nov 2026).",
       "coin_relationships": [
         {
           "variant_id": "s3_proof_silv",
           "relationship": "contains",
-          "certainty": "catalogue-derived; verify against original product evidence"
+          "certainty": "catalogue-derived; verify against original product evidence",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=4"
         }
       ],
       "relationship_status": "partial; review required",
@@ -4551,7 +4963,8 @@
           "coloured": true,
           "metal": "silver"
         }
-      ]
+      ],
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=4"
     },
     {
       "id": "76604950",
@@ -4563,13 +4976,14 @@
       "mintageLabel": "200 produced",
       "issueQuantity": 200,
       "productCode": null,
-      "sourceLabel": "Australia Post Impressions 2026 (RRP as relayed); eBay AU captured listing 23 Nov 2026",
+      "sourceLabel": "Australia Post Impressions 2026 catalogue, page 4",
       "collectionNote": "Production run 200 per the Australia Post Impressions 2026 catalogue (limit 1 per household). RRP (AP) $120. Lowest Buy It Now captured 23 Nov 2026: $299.95 (spectrum_design22, free delivery). Where to Buy: eBay search link, item URL pending.",
       "coin_relationships": [
         {
           "variant_id": "s3_proof_ab",
           "relationship": "contains",
-          "certainty": "catalogue-derived; verify against original product evidence"
+          "certainty": "catalogue-derived; verify against original product evidence",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=4"
         }
       ],
       "relationship_status": "partial; review required",
@@ -4597,7 +5011,8 @@
           "finish": "proof",
           "coloured": true
         }
-      ]
+      ],
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=4"
     },
     {
       "id": "76604949",
@@ -4609,14 +5024,15 @@
       "mintageLabel": "3,500 produced",
       "issueQuantity": 3500,
       "productCode": null,
-      "sourceLabel": "Australia Post Impressions 2026 (RRP as relayed); eBay AU captured listings 23 Nov 2026",
+      "sourceLabel": "Australia Post Impressions 2026 catalogue, page 4",
       "collectionNote": "Production run 3,500 per the Australia Post Impressions 2026 catalogue (limit 1 per household). Pack numbered 0001/3500. Pack postmarked 23 Nov 2026, Brisbane QLD 4000. Card shows no price; RRP (AP) $65.00 is a sold-out reference only. Mint release code pending: none on the pack or coin. Where to Buy: eBay item link (live, 23 Nov 2026).",
       "coin_relationships": [
         {
           "variant_id": "s3_sleepytime_insert",
           "relationship": "contains",
           "certainty": "catalogue describes coin; equivalence to variant provisional",
-          "source_label": "Australia Post Impressions 2026 catalogue, pages 4?5 (user-supplied PDF)"
+          "source_label": "Australia Post Impressions 2026 catalogue, pages 4?5 (user-supplied PDF)",
+          "source_url": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=4"
         }
       ],
       "relationship_status": "Catalogue identifies coloured uncirculated Sleepytime $2; equivalence to tube insert provisional",
@@ -4644,7 +5060,8 @@
           "finish": "uncirculated",
           "coloured": true
         }
-      ]
+      ],
+      "sourceUrl": "https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2026.pdf#page=4"
     },
     {
       "id": "s4_cricket_unc",
