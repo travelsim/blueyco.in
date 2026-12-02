@@ -116,14 +116,14 @@ class TestCoinTree(unittest.TestCase):
         june = [f for f in self.families() if f['group'] == '2024june']
         self.assertEqual(
             sorted(c for f in june for c in re.findall(r"'([^']+)'", f['coins'])),
-            ['s1_coloured_bluey', 's1_coloured_grannies', 's1_coloured_heelers'],
+            ['2024-june-coloured-bluey', 's1_coloured_grannies', 's1_coloured_heelers'],
             'June 2024 is the three coloured coins with their own artwork')
 
     def test_no_june_artwork_is_filed_with_the_september_release(self):
         for family in self.families():
             ids = re.findall(r"'([^']+)'", family['coins'])
             if family['group'] == '2024sep':
-                self.assertNotIn('s1_coloured_bluey', ids)
+                self.assertNotIn('2024-june-coloured-bluey', ids)
                 self.assertNotIn('s1_coloured_heelers', ids)
                 self.assertNotIn('s1_coloured_grannies', ids)
             if 's1_card_' in ' '.join(ids):

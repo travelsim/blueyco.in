@@ -38,9 +38,45 @@ class CoinIdentityTreeTest(unittest.TestCase):
             links = [r['variant_id'] for r in self.products[product_id]['coin_relationships']]
             self.assertIn('s1_bluey', links)
             self.assertIn('s1_bingo', links)
-            self.assertEqual(len(links), 10)
+            self.assertEqual(len(links), 11)
+            self.assertIn('s1_coloured_insert_variant', links)
+            self.assertEqual(next(r['relationship'] for r in self.products[product_id]['coin_relationships'] if r['variant_id'] == 's1_bluey'), 'possibly_contains')
         self.assertNotIn('2024-september-folder-bluey', self.variants)
         self.assertNotIn('2024-september-folder-bingo', self.variants)
+
+    def test_june_coin_is_distinct_from_september_product(self):
+        # James, 2 Dec 2026: s1_coloured_bluey is the June coin in card (it carries the
+        # confirmed June sales); the September coloured coin is a variant, not a product.
+        june = self.variants['2024-june-coloured-bluey']
+        self.assertEqual(june['release'], '2024june')
+        self.assertEqual(june['source_product_ids'], ['s1_coloured_bluey', 's1_three_coin_set'])
+        product = self.products['s1_coloured_bluey']
+        self.assertEqual(product['series'], 'series1_june')
+        self.assertEqual(product['productCode'], '11369')
+        links = [r['variant_id'] for r in product['coin_relationships']]
+        self.assertIn('2024-june-coloured-bluey', links)
+        self.assertNotIn('2024-september-coloured-bluey', links)
+        september = self.variants['2024-september-coloured-bluey']
+        self.assertNotIn('s1_coloured_bluey', september['source_product_ids'])
+        self.assertIn('s1_coloured_insert_variant', september['source_product_ids'])
+
+    def test_impressions_colour_pnc_does_not_inherit_unverified_mint_code(self):
+        product = self.products['s1_impressions_pnc_colour']
+        self.assertEqual(product['issueQuantity'], 3000)
+        self.assertIsNone(product['productCode'])
+        self.assertIn('11450', product['metadata_review_note'])
+
+    def test_september_pncs_keep_coloured_variant_provisional(self):
+        for product_id in ('s1_impressions_pnc_colour', 's1_impressions_pnc_2coin', 's1_impressions_pnc_3coin'):
+            links = self.products[product_id]['coin_relationships']
+            link = next(r for r in links if r['variant_id'] == '2024-september-coloured-bluey')
+            self.assertIn('provisional', link['certainty'])
+            self.assertNotIn('2024-june-coloured-bluey', [r['variant_id'] for r in links])
+
+    def test_chase_replaces_standard_bluey(self):
+        links = [r['variant_id'] for r in self.products['s1_coloured_insert_variant']['coin_relationships']]
+        self.assertIn('s1_coloured_insert_variant', links)
+        self.assertNotIn('s1_bluey', links)
 
     def test_pnc_set_reuses_the_ten_privy_coins(self):
         links = [r['variant_id'] for r in self.products['s1_pnc_set_ten']['coin_relationships']]
