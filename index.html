@@ -164,7 +164,8 @@
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha512-CQBWl4fJHWbryGE+Pc7UAxWMUMNMWzWxF4SQo9CgkJIN1kx6djDQZjh3Y8SZ1d+6I+1zze6Z7kHXO7q3UyZAWw==" crossorigin="anonymous"></script>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
 
 <style>
   /* Fonts load via <link> above for faster first paint; no @import. */
@@ -3816,7 +3817,7 @@ async function loadPrices() {
     renderGrid();
     if (typeof renderDashboard === 'function') renderDashboard();   // dashboard values depend on prices
     if (coinPageId) renderCoinPage();                                // product page card uses the same prices
-    else renderCoinTree();                                           // coin tree values
+    // The coin tree contains catalogue and mintage information, not prices.
   } catch (e) {
     console.warn('Could not load prices:', e.message);
   }
