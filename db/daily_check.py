@@ -133,13 +133,30 @@ def snapshot_is_usable(prices_complete, options_complete, options, items,
     return True
 
 
+def skip_reason(options_complete, options, items, invalid_items=0, held=()):
+    """Name why a product snapshot is unusable, so a skip can be acted on."""
+    if not isinstance(options, list):
+        return "endpoint returned no option list"
+    if not options_complete:
+        return "search incomplete (failed page, off-site item or variant price drift)"
+    if invalid_items:
+        return f"{invalid_items} item(s) with a missing or conflicting title or price"
+    if not items and held:
+        return (f"all {len(held)} matched listing(s) also match another product "
+                "(catalogue matcher overlap)")
+    if not items:
+        return "no live eBay listing matched (empty snapshot keeps prior state)"
+    return "unusable snapshot"
+
+
 def apply_product_snapshot(conn, product_id, entry, items, excluded_ids=(), held_ids=(), absences=True):
     """Write one product snapshot after evaluating listing history.
 
     The single-use check runs before any ledger row is inserted or changed, so
-    an excluded or already-claimed ID can never be flipped back to available
-    and republished. Only IDs that pass the check are touched. Returns how many
-    rows moved to the unconfirmed review queue.
+    an excluded or burned ID can never be flipped back to available and
+    republished. Only IDs that pass the check are written, but every observed
+    ID counts as present when absences are inferred. Returns how many rows
+    moved to the unconfirmed review queue.
     """
     with conn.transaction():
         conn.execute(
@@ -172,12 +189,15 @@ def apply_product_snapshot(conn, product_id, entry, items, excluded_ids=(), held
             complete=True, excluded_ids=excluded_ids)
         if not absences:
             return 0
+        # Every ID in this snapshot was observed live, including IDs whose
+        # history blocks a new offer. Only listings missing from the snapshot
+        # are absences; a blocked but present listing never becomes one.
         cur = conn.execute(
             "UPDATE listings SET status='likely_sold' "
             "WHERE product_id=%s AND status='available' "
             "AND source='browse_daily' AND listing_id <> ALL(%s) "
             "RETURNING listing_id",
-            (product_id, list(set(publishable) | set(held_ids) | set(excluded_ids))))
+            (product_id, list(set(items) | set(held_ids) | set(excluded_ids))))
         return len(cur.fetchall())
 
 
@@ -272,7 +292,9 @@ def main(argv=None):
             True, complete_header(headers, "X-Buy-Options-Complete"), options,
             items, invalid_items=invalid)
         if not usable:
-            print(f"skip {pid}: incomplete, empty, ambiguous, or capped results; state preserved")
+            reason = skip_reason(complete_header(headers, "X-Buy-Options-Complete"),
+                                 options, items, invalid_items=invalid, held=held)
+            print(f"skip {pid}: {reason}; state preserved")
             skipped += 1
             unresolved += 1
             continue

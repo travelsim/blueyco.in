@@ -4,15 +4,20 @@ Disposable-fixture tests: each class starts a throwaway Postgres container,
 applies db/schema.sql, and seeds only what a case needs. Nothing here touches
 Bluey production or Neon.
 
-The rule: an eBay item ID is claimed once, ever. An ID already in the
-`listings` ledger may only continue an offer that is still live for the same
-product; once that offer lapses it is burned. Sold, excluded and other-product
+The rule: an eBay item ID is claimed once, ever. A claimed ID may only
+continue the same unbroken listing for the same product: the claim holds while
+its ledger row is `available`, however late the next sweep runs, and lapses
+once a trusted snapshot moves it to `likely_sold`; from then on it is burned.
+The offer cache TTL never decides a claim. Sold, excluded and other-product
 IDs are history. Rows with no claim record (`claimed_at IS NULL`) predate the
 rule and keep the old handling.
 
 Cases:
   a. excluded ID is not restored (status and offer projection unchanged)
   b. a claimed historical ID reused on a new listing is rejected
+  b2. a claimed listing still in the snapshot continues after its offer cache
+      expires; an absent one moves to review, and a blocked but observed ID
+      is never treated as absent
   c. a genuinely new live ID still publishes and is claimed
   d. legacy rows with no claim record remain handled as today
   e. a live claim continues to refresh without starting a second claim
@@ -113,12 +118,60 @@ class SingleUseListingIdTests(unittest.TestCase):
         self.assertIsNotNone(claimed)      # the original claim survives
         self.assertEqual(self.offers(), {})
 
-    def test_claimed_id_with_expired_offer_is_burned(self):
+    # -- (b2) the claim follows the ledger, not the offer cache -----------
+    def test_claimed_live_listing_continues_after_offer_cache_expires(self):
+        # Regression 2026-12-11: sweeps start 21-31 h apart, so the 24 h offer
+        # cache had expired by the next run and a listing that never left
+        # eBay was burned and moved to likely_sold.
         self.listing("9000006", status="available", claimed_at="2026-11-01")
         self.offer("9000006", price=100, expired=True)
 
-        self.apply("9000006")
+        moved = self.apply("9000006")
 
+        self.assertEqual(moved, 0)
+        self.assertEqual(self.offers(), {"9000006": 111})
+        status, sold, claimed = self.listing_row("9000006")
+        self.assertEqual((status, sold), ("available", None))
+        self.assertEqual(str(claimed.date()), "2026-11-01")   # same claim
+
+    def test_claimed_listing_with_no_cached_offer_continues(self):
+        # A product skipped for days (no usable snapshot) keeps its claims.
+        self.listing("9000010", status="available", claimed_at="2026-11-01")
+
+        self.apply("9000010")
+
+        self.assertEqual(set(self.offers()), {"9000010"})
+        self.assertEqual(self.listing_row("9000010")[0], "available")
+
+    def test_absent_claimed_listing_moves_to_review_then_stays_burned(self):
+        self.listing("9000011", status="available", claimed_at="2026-11-01")
+
+        moved = self.apply("9000012")          # 9000011 missing from snapshot
+
+        self.assertEqual(moved, 1)
+        self.assertEqual(self.listing_row("9000011")[0], "likely_sold")
+
+        self.apply("9000011", "9000012")       # the ID reappears later
+
+        self.assertEqual(self.listing_row("9000011")[0], "likely_sold")
+        self.assertEqual(set(self.offers()), {"9000012"})
+
+    def test_observed_listing_blocked_by_history_is_not_moved_to_review(self):
+        # Present in the snapshot but blocked (another product holds a live
+        # offer for the ID): blocked is not absent.
+        self.conn.execute("INSERT INTO products(product_id,name) "
+                          "VALUES ('other_product','other_product')")
+        self.listing("9000013", status="available", claimed_at="2026-11-01")
+        self.conn.execute(
+            "INSERT INTO active_offers(product_id,source,listing_id,title,"
+            "price_aud,source_url,expires_at) VALUES ('other_product','ebay',"
+            "'9000013',%s,100,'https://www.ebay.com.au/itm/9000013',"
+            "now() + interval '1 day')", (TITLE,))
+
+        moved = self.apply("9000013")
+
+        self.assertEqual(moved, 0)
+        self.assertEqual(self.listing_row("9000013")[0], "available")
         self.assertEqual(self.offers(), {})
 
     # -- (c) genuinely new ID still publishes ----------------------------
