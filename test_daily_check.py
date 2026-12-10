@@ -47,6 +47,15 @@ class TestDailyListingSnapshot(unittest.TestCase):
         self.assertFalse(daily_check.snapshot_is_usable(True, True, [], {}))
         self.assertFalse(daily_check.snapshot_is_usable(True, False, [], {}))
 
+    def test_skip_reason_names_each_cause(self):
+        reason = daily_check.skip_reason
+        self.assertIn("no option list", reason(True, None, {}))
+        self.assertIn("incomplete", reason(False, [], {}))
+        self.assertIn("conflicting", reason(True, [{}], {}, invalid_items=2))
+        self.assertIn("matcher overlap", reason(True, [{}], {}, held={"1", "2"}))
+        self.assertIn("all 2 matched", reason(True, [{}], {}, held={"1", "2"}))
+        self.assertIn("no live eBay listing", reason(True, [], {}))
+
     def test_old_shopper_endpoint_cannot_masquerade_as_empty_tracking_snapshot(self):
         self.assertFalse(daily_check.tracking_mode_header({
             "X-Buy-Options-Complete": "true",

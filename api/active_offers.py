@@ -33,27 +33,32 @@ def _blocked_ids(conn, product_id, source, listing_ids):
     `listings` ledger is the owner of record, so an ID held by another product,
     already sold, or explicitly excluded is history, never a current ask.
 
-    A ledger ID may only continue an offer that is still live for the same
-    product and source. Once that offer has lapsed the ID is burned and a
-    recycled ID can never start a new offer. Rows with no claim record
-    (`claimed_at IS NULL`) predate this rule and are handled as before, so the
-    first sweep after the rule ships does not strand every historical listing.
+    A claimed ID may only continue the same unbroken listing for the same
+    product. The ledger decides that, not the offer cache: the claim holds
+    while the row is still `available`, because only a trusted, complete
+    snapshot that no longer contains the listing moves it to `likely_sold`.
+    From then on the claim has lapsed, the ID is burned and a recycled ID can
+    never start a new offer. The offer TTL only ages the Where to Buy cache.
+    It must not decide a claim: sweeps start 21-31 h apart and a skipped
+    product waits for its next usable snapshot, so a TTL check burned
+    listings that never left eBay (2026-11-29 to 2026-12-11).
+    Rows with no claim record (`claimed_at IS NULL`) predate this rule and are
+    handled as before, so the first sweep after the rule ships does not strand
+    every historical listing. `source` names the offer namespace; listing
+    history is shared across sources.
     """
     ids = list(listing_ids)
     if not ids:
         return set()
-    live = {lid for (lid,) in conn.execute(
-        "SELECT listing_id FROM active_offers WHERE listing_id = ANY(%s) "
-        "AND product_id = %s AND source = %s AND expires_at > now()",
-        (ids, product_id, source)).fetchall()}
     blocked = set()
     for lid, owner, status, sold, claimed in conn.execute(
             "SELECT listing_id, product_id, status, date_sold, claimed_at "
             "FROM listings WHERE listing_id = ANY(%s)", (ids,)).fetchall():
         if owner != product_id or status in BLOCKING_STATUSES or sold is not None:
             blocked.add(lid)
-        elif claimed is not None and lid not in live:
-            # The claim has lapsed: a recycled ID is burned, never revived.
+        elif claimed is not None and status != 'available':
+            # The listing left a trusted snapshot after it was claimed: the
+            # claim has lapsed and a recycled ID is burned, never revived.
             blocked.add(lid)
     for (lid,) in conn.execute(
             "SELECT listing_id FROM active_offers WHERE listing_id = ANY(%s) "
