@@ -32,3 +32,21 @@ class TestDerivedImagesAreHonest(unittest.TestCase):
             self.assertNotRegex(entry, r"2024-coloured-insert-variant|2024-folder-set-opened|2026-folder-set-opened|2026-folder-set-chase")
             self.assertRegex(entry, r"source: 'https://")
 
+
+class TestImagesLoadLazily(unittest.TestCase):
+    # Nov 2026: both image builders assigned src before loading='lazy', so the
+    # browser fetched all ~66 product images (~12 MB) on first load, including
+    # on mobile. Lazy loading only works when it is set before src.
+    def test_lazy_loading_is_set_before_src(self):
+        # src is assigned either directly (`x.src = `) or via _applyImg(x, ...).
+        for var in ('thumb', 'image', 'pic'):
+            pattern = rf"\b{var}\.src = |_applyImg\({var}, "
+            matches = list(re.finditer(pattern, INDEX))
+            self.assertTrue(matches, f'no src assignment found for {var}')
+            for match in matches:
+                before = INDEX[max(0, match.start() - 400):match.start()]
+                after = INDEX[match.end():match.end() + 400]
+                self.assertIn(f"{var}.loading = 'lazy'", before,
+                              f'{var} src is assigned before {var}.loading')
+                self.assertNotIn(f"{var}.loading = ", after,
+                                 f'{var}.loading is set after {var} src')
