@@ -2,6 +2,7 @@ import base64
 import json
 import os
 import re
+import random
 import time
 import threading
 import urllib.request
@@ -71,6 +72,32 @@ EBAY_OAUTH_URL     = 'https://api.ebay.com/identity/v1/oauth2/token'
 EBAY_OAUTH_SCOPE   = 'https://api.ebay.com/oauth/api_scope'
 EBAY_BROWSE_URL    = 'https://api.ebay.com/buy/browse/v1/item_summary/search'
 EBAY_MARKETPLACE   = 'EBAY_AU'
+# eBay only returns a CALCULATED shipping cost when the request says where the
+# item would be delivered. Without it a listing comes back with only
+# SELLER_ARRANGED_LOCAL_PICKUP and no cost, which is indistinguishable from
+# free postage. Every Browse call therefore declares one reference delivery
+# location (overridable per deployment). The figure is postage to that
+# postcode, never a national rate: the same item quotes differently elsewhere.
+DEFAULT_EBAY_REFERENCE_COUNTRY  = 'AU'
+DEFAULT_EBAY_REFERENCE_POSTCODE = '3000'
+
+
+def _ebay_reference_country():
+    """Two-letter country for the reference delivery location."""
+    value = re.sub(r'[^A-Za-z]', '', os.environ.get('EBAY_REFERENCE_COUNTRY') or '')
+    return value.upper()[:2] or DEFAULT_EBAY_REFERENCE_COUNTRY
+
+
+def _ebay_reference_postcode():
+    """Postcode for the reference delivery location (digits only)."""
+    value = re.sub(r'[^0-9]', '', os.environ.get('EBAY_REFERENCE_POSTCODE') or '')
+    return value[:10] or DEFAULT_EBAY_REFERENCE_POSTCODE
+
+
+def _ebay_enduserctx_headers():
+    """Browse API contextual-location header for the reference delivery postcode."""
+    location = f'country={_ebay_reference_country()},zip={_ebay_reference_postcode()}'
+    return {'X-EBAY-C-ENDUSERCTX': f'contextualLocation={urllib.parse.quote(location, safe="")}'}
 
 CACHE_FILE         = 'ebay_cache.json'
 MANUAL_PRICES_FILE = 'retailer_prices.json'
@@ -124,6 +151,10 @@ COINS = [
     {'id': 's1_coloured_insert_variant', 'ebay_kw': '2024 $1 Bluey special coloured coin folder tube set', 'search': '2024 $1 Bluey special coloured coin folder tube set'},
     {'id': 's0_2020_stamp_pack', 'ebay_kw': '2020 Bluey MyStamps stamp pack Australia Post', 'search': '2020 Bluey MyStamps stamp pack Australia Post'},
     {'id': 's1_auspost_stamp_pack', 'ebay_kw': '2024 Bluey MyStamps pack 12 house shaped stamps', 'search': '2024 Bluey MyStamps pack 12 house shaped stamps'},
+    # 2024 Australia Post release: Item 76602869, issued 1 November 2024,
+    # 20 x 65c festive MyStamps, RRP $15.00. Renamed from s2_xmas_stamp_pack,
+    # which wrongly implied a 2025 product; no 2025 stamp pack exists.
+    {'id': 's1_xmas_stamp_pack_2024', 'ebay_kw': '2024 Bluey Christmas stamp pack 76602869 Australia Post', 'search': '2024 Bluey Christmas stamp pack 76602869 Australia Post'},
     {'id': 's1_impressions_pnc_colour', 'ebay_kw': '2024 Bluey limited edition coloured coin PNC', 'search': '2024 Bluey limited edition coloured coin PNC'},
     {'id': 's1_impressions_pnc_2coin', 'ebay_kw': '2024 Bluey limited edition 2 coin PNC', 'search': '2024 Bluey limited edition 2 coin PNC'},
     {'id': 's1_impressions_pnc_3coin', 'ebay_kw': '2024 Bluey limited edition 3 coin PNC envelope privy', 'search': '2024 Bluey limited edition 3 coin PNC envelope privy'},
@@ -171,7 +202,6 @@ COINS = [
     # Series 2 - 2025 Christmas
     {'id': 's2_xmas_unc', 'ebay_kw': '2025 $1 Bluey Christmas coloured uncirculated coin', 'search': '2025 $1 Bluey Christmas coloured uncirculated coin'},
     {'id': 's2_xmas_silv', 'ebay_kw': '2025 $1 Bluey Christmas silver proof coin', 'search': '2025 $1 Bluey Christmas silver proof coin'},
-    {'id': 's2_xmas_stamp_pack', 'ebay_kw': '2024 Bluey Christmas stamp pack Australia Post', 'search': '2024 Bluey Christmas stamp pack Australia Post'},
 
     # Series 3 - 2026 Bluey $2
     {'id': 's3_rain', 'ebay_kw': '2026 $2 Bluey Rain Privy Mark coin in card', 'search': '2026 $2 Bluey Rain Privy Mark coin in card'},
@@ -204,6 +234,16 @@ COINS = [
     {'id': 's3_folder', 'ebay_kw': '2026 $2 Bluey collection folder tube set', 'search': '2026 $2 Bluey collection folder tube set'},
     {'id': 's3_folder_opened', 'ebay_kw': '2026 $2 Bluey folder tube set opened', 'search': '2026 $2 Bluey folder tube set opened'},
     {'id': 's3_folder_chase', 'ebay_kw': '2026 $2 Bluey folder tube set coloured sleepytime', 'search': '2026 $2 Bluey folder tube set coloured sleepytime'},
+    # 2026 Impressions Release 1 (Australia Post). Without these entries the
+    # buy-options endpoint answers "Unknown coinId" for the Where to Buy panel.
+    {'id': '76604957', 'ebay_kw': '2026 Bluey two coin minisheet collection boxed set of 5', 'search': '2026 Bluey two coin minisheet collection boxed set of 5'},
+    {'id': '76604959', 'ebay_kw': '2026 Bluey three coin PNC', 'search': '2026 Bluey three coin PNC'},
+    {'id': '76604956', 'ebay_kw': '2026 Bluey $1 and $2 two coin PNC', 'search': '2026 Bluey $1 and $2 two coin PNC'},
+    {'id': '76605600', 'ebay_kw': '2026 Bingo $1 and $2 two coin PNC', 'search': '2026 Bingo $1 and $2 two coin PNC'},
+    {'id': '76604958', 'ebay_kw': '2026 Heelers Proof 2 coin minisheet collection', 'search': '2026 Heelers Proof 2 coin minisheet collection'},
+    {'id': '76604951', 'ebay_kw': '2026 Heelers Silver Proof PNC', 'search': '2026 Heelers Silver Proof PNC'},
+    {'id': '76604950', 'ebay_kw': '2026 Heelers Proof PNC coloured', 'search': '2026 Heelers Proof PNC coloured'},
+    {'id': '76604949', 'ebay_kw': '2026 Bluey Sleepytime PNC coloured', 'search': '2026 Bluey Sleepytime PNC coloured'},
 
 ]
 COIN_BY_ID = {c['id']: c for c in COINS}
@@ -907,7 +947,7 @@ QUERY_VARIANTS = {
                     '2025 $1 Coloured Uncirculated Coin Bluey Christmas',
                     'Bluey Christmas 2025 Dollar Buck $1 One Coloured Coin'],
     's2_xmas_silv': ['2025 $1 Bluey Christmas Coloured Fine Silver Proof Coin'],
-    's2_xmas_stamp_pack': ['2024 Bluey Christmas stamp pack', '2024 Bluey stamp pack Christmas', 'Bluey Christmas stamp pack 2024'],
+    's1_xmas_stamp_pack_2024': ['2024 Bluey Christmas stamp pack', '2024 Bluey stamp pack Christmas', 'Bluey Christmas stamp pack 2024'],
     's3_till_bluey': ['2026 $2 Bluey Coloured Coin', '2026 Bluey $2 Coloured Coin Bluey till'],
     's3_till_bingo': ['2026 $2 Bingo Coloured Coin'],
     's3_proof_ab': ['2026 Bluey $2 Coloured AlBr Proof Coin', 'Bluey 2026 $2 Coloured Proof Coin'],
@@ -946,8 +986,16 @@ QUERY_VARIANTS = {
     's3_folder': ['2026 Bluey $2 UNC Collector Folder tube',
                   '2026 Bluey Tube Folder Set',
                   '2026 Bluey 5 coin folder and tube set'],
-    's3_sleepytime_insert': ['2026 Bluey Rare Coloured Sleepytime Coin Folder Tube'],
+    's3_sleepytime_insert': ['2026 Bluey Rare Coloured Sleepytime Coin'],
     's3_pnc_bingo': ['Bluey 2026 Bingo Hooray PNC'],
+    '76604949': ['Bluey Sleepytime Limited Edition PNC',
+                 '2026 Bluey Sleepytime postal numismatic cover',
+                 'Bluey Sleepytime PNC'],
+    '76604950': ['Heelers Proof PNC', 'Bluey Heelers Proof PNC'],
+    '76604956': ['Bluey 2-coin PNC', 'Bluey $1 $2 2 coin PNC'],
+    '76604957': ['Bluey boxed set of 5 minisheet collection', 'Bluey minisheet collection boxed set of 5'],
+    '76604959': ['Bluey three coin PNC', 'Bluey 3-coin PNC', 'Bluey 3 coin PNC'],
+    '76605600': ['Bingo 2-coin PNC', 'Bingo $1 $2 2 coin PNC'],
 }
 
 
@@ -987,6 +1035,10 @@ def _coinxchange_quantity(text):
     match = re.search(r'\b(\d+)\s*[x\u00d7]\s*(?:\$?\d|one|two|three)\b', s)
     if match:
         return int(match.group(1))
+    # 'Boxed Set 5' / 'Boxed Set of 5' counts the coins inside, not the $2 face.
+    match = re.search(r'\b(?:boxed|box)\s+(?:set\s+)?(?:of\s+)?(\d+)\b', s)
+    if match:
+        return int(match.group(1))
     return 1
 
 
@@ -1015,7 +1067,7 @@ _JUNK_TITLE_TOKENS = {
     'replica', 'reproduction', 'fake', 'empty', 'sticker', 'stickers', 'poster',
     'plush', 'toy', 'lego', 'magnet', 'keyring', 'damaged',
 }
-_BUNDLE_TOKENS = {'set', 'sets', 'folder', 'folders', 'tube', 'tubes', 'bundle', 'bundles', 'collection', 'collections', 'bag', 'bags', 'roll', 'rolls', 'lot', 'lots', 'bulk', 'case', 'album', 'albums', 'pack', 'packs'}
+_BUNDLE_TOKENS = {'set', 'sets', 'folder', 'folders', 'tube', 'tubes', 'bundle', 'bundles', 'collection', 'collections', 'bag', 'bags', 'roll', 'rolls', 'lot', 'lots', 'bulk', 'case', 'album', 'albums', 'pack', 'packs', 'pair', 'pairs'}
 _NAMED_VARIANTS = (
     'bingo', 'muffin', 'muffinsocks', 'socks', 'stripe', 'stripes', 'trixie',
     'nana', 'rad', 'frisky', 'friend', 'friends', 'mum', 'dad', 'family',
@@ -1056,7 +1108,7 @@ def _ebay_query(keywords):
     return f"{keywords} -({','.join(negatives)})" if negatives else str(keywords)
 
 
-def _coinxchange_title_matches(title, keywords, allow_coloured=False):
+def _coinxchange_title_matches(title, keywords, allow_coloured=False, expected_years=None):
     title_tokens = set(re.findall(r'[a-z0-9]+', str(title or '').lower()))
     query_tokens = set(re.findall(r'[a-z0-9]+', str(keywords or '').lower()))
     if title_tokens & _JUNK_TITLE_TOKENS:
@@ -1074,8 +1126,18 @@ def _coinxchange_title_matches(title, keywords, allow_coloured=False):
     years = {token for token in query_tokens if re.fullmatch(r'20\d{2}', token)}
     if not title_tokens or (years and not years.issubset(title_tokens)):
         return False
+    # A year-less variant (e.g. 'Bluey 2-coin PNC') must not admit a title that
+    # explicitly states a different year. Titles that omit the year still pass.
+    if expected_years:
+        title_years = {token for token in title_tokens if re.fullmatch(r'20\d{2}', token)}
+        if title_years and not (title_years & expected_years):
+            return False
     unrequested = {'proof', 'silver', 'privy', 'privymark', 'envelope', 'postal', 'pnc', 'card', 'sealed', 'unopened', 'opened', 'special'}
-    if not allow_coloured:
+    # Impressions coins are coloured; sellers write 'Coloured' on nearly every
+    # listing, so when the query allows it the word is descriptive, not a variant.
+    if allow_coloured or 'coloured' in query_tokens or 'colored' in query_tokens:
+        unrequested -= {'coloured', 'colored'}
+    else:
         unrequested |= {'coloured', 'colored'}
     # PNC covers commonly mention the envelope privy mark even when the
     # query uses only PNC; those words identify the same product format.
@@ -1121,6 +1183,7 @@ def _coinxchange_buy_options(retailer, keywords, coin_id=None):
     # words sellers rarely use (as the eBay path does) before searching/matching.
     # The catalogue query is tried first, then seller-wording variants, until
     # enough matching asks are found.
+    expected_years = {t for t in re.findall(r'[a-z0-9]+', str(keywords or '').lower()) if re.fullmatch(r'20\d{2}', t)}
     queries = [keywords] + _query_variants(coin_id, MAX_ACTIVE_QUERIES - 1)
     page_url = None
     matched = []
@@ -1128,13 +1191,14 @@ def _coinxchange_buy_options(retailer, keywords, coin_id=None):
     for query in queries:
         orig_tokens = set(re.findall(r'[a-z0-9]+', str(query or '').lower()))
         # The 2026 till coins are the coloured ones; for other years 'coloured' is a different product.
-        allow_coloured = 'till' in orig_tokens and '2026' in orig_tokens
+        allow_coloured = _allow_coloured(query, coin_id)
         kw = _browse_keywords(query)
         if page_url is None:
             page_url = retailer['search_url'].replace('{q}', urllib.parse.quote(kw))
         listings = _scrape_coinxchange(kw, sold_only=False) or []
         for listing in listings:
-            if not _coinxchange_title_matches(listing.get('title'), kw, allow_coloured):
+            if not _coinxchange_title_matches(listing.get('title'), kw, allow_coloured,
+                                                      expected_years=expected_years):
                 continue
             listing_tokens = set(re.findall(r'[a-z0-9]+', str(listing.get('title') or '').lower()))
             if not all(set(group) & listing_tokens for group in required):
@@ -1162,7 +1226,7 @@ def _coinxchange_buy_options(retailer, keywords, coin_id=None):
     } for l in sorted(matched, key=_buy_total_sort_key)[:10]]
 
 
-def _get_ebay_token():
+def _get_ebay_token(timeout=10):
     """Mint (or reuse) an eBay OAuth2 application access token via the
     client-credentials grant. Raises on failure — callers treat that as
     'Browse API unavailable' and fall back accordingly."""
@@ -1179,7 +1243,7 @@ def _get_ebay_token():
         'Authorization': f'Basic {creds}',
         'Content-Type':  'application/x-www-form-urlencoded',
     }, method='POST')
-    with urllib.request.urlopen(req, timeout=10) as r:
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         data = json.loads(r.read())
 
     token = data['access_token']
@@ -1237,7 +1301,7 @@ def _ebay_postage(item):
 
 
 def _market_median(coin_id):
-    """Sold-item median for a coin from manual_ebay_sales.json or cache (excludes postage).
+    """Sold-item median for a coin from manual_ebay_sales.json or cache (includes postage). Delivered total = sale_price + shipping_price. The stored median_price is item-price only and is not returned directly; the median is recomputed from delivered totals.
 
     Excludes multi-coin bundles, sets, lots, and price outliers so the median reflects
     genuine individual coin sales, eliminating the set/bundle skew (e.g. median ~$12.95
@@ -1252,9 +1316,7 @@ def _market_median(coin_id):
     except (OSError, json.JSONDecodeError, AttributeError):
         entry = {}
 
-    median = entry.get('median_price')
-    if isinstance(median, (int, float)) and median > 0 and (entry.get('matched_results') or 0) >= BARGAIN_MIN_SALES:
-        return float(median)
+    # stored median_price is item-price only (excludes postage) - not used when including postage
 
     coin = COIN_BY_ID.get(coin_id)
     if not coin:
@@ -1277,19 +1339,25 @@ def _market_median(coin_id):
     candidates += list(cached_entry.get('historical_products') or [])
 
     kw = coin.get('ebay_kw') or coin.get('search') or ''
-    kw_tokens = set(re.findall(r'[a-z0-9]+', str(kw).lower()))
-    allow_coloured = 'till' in kw_tokens and '2026' in kw_tokens
+    allow_coloured = _allow_coloured(kw, coin_id)
 
     valid_prices = []
     seen = set()
     for p in candidates:
         if not isinstance(p, dict):
             continue
-        price = _parse_price(p.get('sale_price') or p.get('price'))
+        _item = _parse_price(p.get('sale_price') or p.get('price'))
+        # Unknown postage is not free postage: use the stated delivered total
+        # when postage is known, otherwise the item price alone.
+        _ship_raw = p.get('shipping_price', p.get('postage'))
+        _ship = _parse_price(_ship_raw) if _ship_raw not in (None, '') else None
+        price = round(_item + _ship, 2) if _item and _ship else _item
         if not price or price <= 0:
             continue
         title = p.get('title') or ''
-        key = (title.strip().lower(), price)
+        # One row per real sale: the same title, price and date is one sale even
+        # when a pasted row and a ledger row both carry it.
+        key = (title.strip().lower(), price, str(p.get('date_sold') or '').lstrip('0'))
         if key in seen:
             continue
         seen.add(key)
@@ -1329,7 +1397,7 @@ def _market_median(coin_id):
 def _deal_fields(item_price, postage, market_median):
     """Landed cost and discount against the market median.
 
-    The median excludes postage, so a bargain needs known postage and a
+    The median includes postage (delivered total), so a bargain needs known postage and a
     landed price at least BARGAIN_DISCOUNT_PCT below it. Unknown postage gives
     no bargain rather than a guess.
     """
@@ -1344,62 +1412,101 @@ def _deal_fields(item_price, postage, market_median):
     return fields
 
 
+def _ebay_browse_search_page(keywords, limit=200, offset=0, sort='price', timeout=12):
+    """Return one Browse API page, its total, and whether it parsed safely."""
+    if not (EBAY_CLIENT_ID and EBAY_CLIENT_SECRET):
+        return [], None, False
+
+    try:
+        token = _get_ebay_token(timeout=timeout)
+    except Exception as e:
+        print(f'eBay OAuth token error: {type(e).__name__}')
+        return [], None, False
+
+    params = urllib.parse.urlencode({
+        'q': keywords,
+        'limit': str(limit),
+        'offset': str(offset),
+        'filter': 'buyingOptions:{FIXED_PRICE}',
+        'sort': sort,
+    })
+    req = urllib.request.Request(f'{EBAY_BROWSE_URL}?{params}', headers={
+        'Authorization': f'Bearer {token}',
+        'X-EBAY-C-MARKETPLACE-ID': EBAY_MARKETPLACE,
+        'Accept': 'application/json',
+        **_ebay_enduserctx_headers(),
+    })
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as response:
+                data = json.loads(response.read())
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 401:
+                with _ebay_token_lock:
+                    _ebay_token['value'] = None
+            retryable = e.code == 429 or 500 <= e.code <= 599
+            error_name = str(e.code)
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            retryable = True
+            error_name = type(e).__name__
+        except (ValueError, TypeError) as e:
+            print(f'eBay Browse API invalid response: {type(e).__name__}')
+            return [], None, False
+        if not retryable or attempt == 2:
+            print(f'eBay Browse API error at offset {offset}: {error_name}')
+            return [], None, False
+        time.sleep(random.uniform(0.02, 0.08) * (attempt + 1))
+
+    if not isinstance(data, dict):
+        return [], None, False
+    try:
+        total = int(data['total'])
+    except (KeyError, TypeError, ValueError):
+        return [], None, False
+    # eBay omits itemSummaries entirely when a query matches nothing; that is a
+    # valid empty page, not a malformed response. A missing list with a
+    # non-zero total is still treated as a failure.
+    summaries = data.get('itemSummaries')
+    if summaries is None and total == 0:
+        summaries = []
+    if not isinstance(summaries, list):
+        return [], None, False
+    if total < 0 or offset > total or (not summaries and offset < total):
+        return [], total, False
+
+    items = []
+    for it in summaries:
+        if not isinstance(it, dict):
+            return [], total, False
+        price = _parse_price((it.get('price') or {}).get('value'))
+        if price is None:
+            return [], total, False
+        condition = it.get('condition') or ''
+        items.append({
+            'price': price,
+            'postage': _ebay_postage(it),
+            'title': it.get('title') or '',
+            'url': it.get('itemWebUrl'),
+            'subtitle': condition[:40] if condition else None,
+        })
+    return items, total, True
+
+
 def _ebay_browse_search(keywords, limit=5):
     """
     Query eBay's own Browse API for active Buy It Now listings.
     Returns list of {'price', 'title', 'url', 'subtitle'}. Requires
     EBAY_CLIENT_ID/EBAY_CLIENT_SECRET; returns [] if unset or on any error.
     """
-    if not (EBAY_CLIENT_ID and EBAY_CLIENT_SECRET):
+    items, total, ok = _ebay_browse_search_page(keywords, limit, 0)
+    if not ok:
         return []
-
-    try:
-        token = _get_ebay_token()
-    except urllib.error.HTTPError as e:
-        print(f'eBay OAuth token error: {_ebay_oauth_http_error_summary(e)}')
-        return []
-    except Exception as e:
-        print(f'eBay OAuth token error: {type(e).__name__}')
-        return []
-
-    params = urllib.parse.urlencode({
-        'q':      keywords,
-        'limit':  str(limit),
-        'filter': 'buyingOptions:{FIXED_PRICE}',
-        'sort':   'price',
-    })
-    req = urllib.request.Request(f'{EBAY_BROWSE_URL}?{params}', headers={
-        'Authorization':           f'Bearer {token}',
-        'X-EBAY-C-MARKETPLACE-ID': EBAY_MARKETPLACE,
-        'Accept':                  'application/json',
-    })
-    try:
-        with urllib.request.urlopen(req, timeout=12) as r:
-            data = json.loads(r.read())
-    except urllib.error.HTTPError as e:
-        if e.code == 401:
-            # Token expired/revoked mid-lifetime — drop it so the next call remints.
-            with _ebay_token_lock:
-                _ebay_token['value'] = None
-        print(f'eBay Browse API error: {e}')
-        return []
-    except Exception as e:
-        print(f'eBay Browse API error: {e}')
-        return []
-
-    items = []
-    for it in data.get('itemSummaries', []):
-        price = _parse_price((it.get('price') or {}).get('value'))
-        if not price:
-            continue
-        condition = it.get('condition') or ''
-        items.append({
-            'price':    price,
-            'postage':  _ebay_postage(it),
-            'title':    it.get('title') or '',
-            'url':      it.get('itemWebUrl'),
-            'subtitle': condition[:40] if condition else None,
-        })
+    # Browse returns at most `limit` rows. A full page (or an explicit larger
+    # total) cannot prove that the listing search was exhaustive.
+    search_truncated = len(items) >= limit or total > len(items)
+    for item in items:
+        item['_search_truncated'] = search_truncated
     return items
 
 
@@ -1434,6 +1541,7 @@ def _ebay_rapidapi_search(keywords):
         []
     )
 
+    search_truncated = len(results) >= 5
     items = []
     for p in results[:5]:
         # Price may be nested {"value": "32.50"} or a plain string/number
@@ -1452,6 +1560,7 @@ def _ebay_rapidapi_search(keywords):
             'title':    str(p.get('title') or ''),
             'url':      link,
             'subtitle': condition[:40] if condition else None,
+            '_search_truncated': search_truncated,
         })
     return items
 
@@ -1516,6 +1625,34 @@ def _dedupe_listings(options):
     return unique
 
 
+# 2026 Impressions Release 1 coin products; their search also matches stamp & pin covers.
+_IMPRESSIONS_COIN_IDS = frozenset({
+    '76604957',
+    '76604959',
+    '76604956',
+    '76605600',
+    '76604958',
+    '76604951',
+    '76604950',
+    '76604949',
+})
+
+
+def _allow_coloured(keywords, coin_id=None):
+    """Whether 'coloured' is descriptive rather than a variant for this query.
+
+    The 2026 till coins are the coloured ones, and every Impressions coin is
+    coloured too. Sellers write 'Coloured' on nearly every listing, so a gate
+    that treats the word as an unrequested variant blocks real listings.
+    """
+    tokens = set(re.findall(r'[a-z0-9]+', str(keywords or '').lower()))
+    if 'till' in tokens and '2026' in tokens:
+        return True
+    if coin_id in _IMPRESSIONS_COIN_IDS:
+        return True
+    return 'coloured' in tokens or 'colored' in tokens
+
+
 def _ebay_live_options(retailer, keywords, coin_id=''):
     """
     Fetch active eBay AU Buy It Now listings from eBay's Browse API.
@@ -1523,6 +1660,11 @@ def _ebay_live_options(retailer, keywords, coin_id=''):
     real-time-ebay host; trying to reuse it there produced HTTP 404s. If
     Browse API credentials are unavailable, return an affiliate search link.
     """
+    expected_years = {t for t in re.findall(r'[a-z0-9]+', str(keywords or '').lower()) if re.fullmatch(r'20\d{2}', t)}
+    # Impressions PNC titles usually omit the year, which the year gate would
+    # reject; the stamp & pin exclusion below keeps the covers out instead.
+    if coin_id in _IMPRESSIONS_COIN_IDS:
+        keywords = re.sub(r'20\d{2}', ' ', keywords).strip()
     # Cheapest-first over a wide page, then keep only titles that really are
     # this coin; the 5 cheapest raw results are usually other products.
     # The Browse 'q' parameter is capped in length, so the exclusion list from
@@ -1539,9 +1681,14 @@ def _ebay_live_options(retailer, keywords, coin_id=''):
         browse_kw = _browse_keywords(query)
         for it in _ebay_browse_search(browse_kw, limit=100):
             title = re.sub(r'(?i)(?<![a-z])dollarbuck(?![a-z])', 'Dollarbucks', it.get('title') or '')
-            if not _coinxchange_title_matches(title, browse_kw):
+            if not _coinxchange_title_matches(title, browse_kw,
+                                              allow_coloured=_allow_coloured(query, coin_id),
+                                              expected_years=expected_years):
                 continue
             title_tokens = set(re.findall(r'[a-z0-9]+', str(title).lower()))
+            # 2026 Impressions coins: 'PNC' also matches the stamp & pin covers.
+            if coin_id in _IMPRESSIONS_COIN_IDS and title_tokens & {'stamp', 'pin'}:
+                continue
             if not all(set(group) & title_tokens for group in required):
                 continue
             # A listing shows once even when several search variants find it.
@@ -1558,6 +1705,8 @@ def _ebay_live_options(retailer, keywords, coin_id=''):
     q = urllib.parse.quote(keywords)
     market_median = _market_median(coin_id)
     out = []
+    search_truncated = len(items) >= 10 or any(
+        bool(it.get('_search_truncated')) for it in items)
     for it in items:
         url = it.get('url')
         safe_link = url if url and str(url).startswith('http') else retailer['search_url'].replace('{q}', q)
@@ -1571,10 +1720,142 @@ def _ebay_live_options(retailer, keywords, coin_id=''):
             'link_only':   False,
             'title':       it.get('title') or '',
             'subtitle':    it.get('subtitle'),
+            '_search_truncated': search_truncated,
+            '_tracking_url': safe_link,
             **_deal_fields(it['price'], it.get('postage'), market_median),
         })
 
     return sorted(out, key=_buy_total_sort_key)[:10]
+
+
+def _ebay_live_tracking_options(retailer, keywords, coin_id='', details=False, page_budget=6):
+    """Fetch all paginated, product-matched eBay results for durable tracking.
+
+    Returns (items, complete). Any failed page or Browse API's 10,000-result
+    ceiling marks the snapshot incomplete. An empty complete result is valid.
+    """
+    expected_years = {t for t in re.findall(r'[a-z0-9]+', str(keywords or '').lower())
+                      if re.fullmatch(r'20\d{2}', t)}
+    if coin_id in _IMPRESSIONS_COIN_IDS:
+        keywords = re.sub(r'20\d{2}', ' ', keywords).strip()
+    required = _required_format_groups(keywords)
+    # Tracking writes durable product associations, so use the same strict
+    # catalogue matcher as sold-history ingestion after the broad search gate.
+    # Import lazily: api.prices imports server in serverless deployments.
+    try:
+        from api import prices as api_prices
+        product = next((p for p in api_prices.COINS if p.get('id') == coin_id), None)
+    except Exception:
+        product = None
+        api_prices = None
+    if not product:
+        return ([], False, False) if details else ([], False)
+    found = {}
+    complete = True
+    absences = True
+    pages = 0
+    # Stay inside the 10s function limit while still giving each query one
+    # page: a 1s ceiling was short enough to drop real results entirely.
+    deadline = time.monotonic() + 8.0 if details else None
+    for query in [keywords] + _query_variants(coin_id, MAX_ACTIVE_QUERIES - 1):
+        browse_kw = _browse_keywords(query)
+        offset = 0
+        total = None
+        query_seen = set()
+        while total is None or offset < total:
+            if details and pages >= page_budget:
+                absences = False
+                print(f'partial {coin_id}: page budget at offset {offset}')
+                break
+            kwargs = {}
+            if details:
+                remaining = deadline - time.monotonic()
+                if remaining < 1.5:
+                    absences = False
+                    print(f'partial {coin_id}: time budget at offset {offset}')
+                    break
+                kwargs = {'timeout': min(6.0, remaining)}
+            page, page_total, ok = _ebay_browse_search_page(
+                browse_kw, limit=200, offset=offset, sort='newlyListed', **kwargs)
+            pages += 1
+            if not ok:
+                complete = False
+                break
+            if total is None:
+                total = page_total
+            elif page_total != total:
+                absences = False
+                print(f'partial {coin_id}: total drift at offset {offset}')
+            if total > 10000:
+                absences = False
+                total = 10000
+            if offset + len(page) < total and len(page) != 200:
+                absences = False
+                print(f'partial {coin_id}: short page at offset {offset}')
+                total = offset + len(page)
+            for it in page:
+                title = re.sub(r'(?i)(?<![a-z])dollarbuck(?![a-z])',
+                               'Dollarbucks', it.get('title') or '')
+                if not _coinxchange_title_matches(
+                        title, browse_kw,
+                        allow_coloured=_allow_coloured(query, coin_id),
+                        expected_years=expected_years):
+                    continue
+                title_tokens = set(re.findall(r'[a-z0-9]+', title.lower()))
+                if coin_id in _IMPRESSIONS_COIN_IDS and title_tokens & {'stamp', 'pin'}:
+                    continue
+                if not all(set(group) & title_tokens for group in required):
+                    continue
+                if not api_prices._product_matches_live_listing(title, product):
+                    continue
+                item_url = str(it.get('url') or '')
+                parsed = urllib.parse.urlsplit(item_url)
+                host = (parsed.hostname or '').lower()
+                if (host not in {'ebay.com.au', 'www.ebay.com.au'}
+                        or not re.fullmatch(r'/itm/(?:[^/]+/)?[0-9]{5,20}/?', parsed.path)
+                        or not title.strip() or it.get('price') is None):
+                    complete = False
+                    break
+                key = _listing_key({'retailer_id': retailer['id'], 'url': it.get('url')})
+                if not key:
+                    complete = False
+                    continue
+                if key in query_seen:
+                    # A duplicate across pages means the result set shifted
+                    # during pagination; do not infer absences from that run.
+                    absences = False
+                    print(f'partial {coin_id}: duplicate {key} at offset {offset}')
+                    continue
+                query_seen.add(key)
+                option = {
+                    'retailer_id': retailer['id'],
+                    'name': retailer['name'],
+                    'price': it['price'],
+                    # Carried into the active-offer projection: a tracking
+                    # snapshot without postage would publish a bare item price.
+                    'postage': it.get('postage'),
+                    'price_type': 'asking',
+                    'available': True,
+                    'url': item_url,
+                    'link_only': False,
+                    'title': it.get('title') or '',
+                    'subtitle': it.get('subtitle'),
+                }
+                previous = found.get(key)
+                if previous and (previous['title'] != option['title']
+                                 or previous['price'] != option['price']):
+                    complete = False
+                    break
+                found[key] = option
+            if not complete:
+                break
+            if total == 0 or offset + len(page) >= total:
+                break
+            offset += 200
+        if not complete:
+            break
+    result = sorted(found.values(), key=_buy_total_sort_key)
+    return (result, complete, absences and complete) if details else (result, complete)
 
 
 def _link_only_option(retailer, keywords, coin_id=''):
@@ -1645,13 +1926,19 @@ def get_buy_options(coin_id, keywords):
                     and _manual_price_is_fresh(manual[coin_id][rid])):
                 m = manual[coin_id][rid]
                 q = urllib.parse.quote(keywords)
+                try:
+                    postage = float(m['postage']) if m.get('postage') is not None else None
+                except (TypeError, ValueError):
+                    postage = None
                 options.append({
                     'retailer_id': rid,
                     'name':        r['name'],
                     'price':       m.get('price'),
+                    'postage':     postage,
                     'available':   m.get('available', True),
                     'price_type':  'asking' if m.get('price') is not None else None,
                     'checkedAt':   m.get('checkedAt'),
+                    'subtitle':    m.get('subtitle'),
                     'url':         affiliate_url(
                         m.get('url') or r['search_url'].replace('{q}', q),
                         coin_id=coin_id, source='ebay_search'),

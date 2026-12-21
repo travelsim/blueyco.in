@@ -3,32 +3,78 @@ Allow: /
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Agentmap: https://blueyco.in/.well-known/ai-catalog.json
 
-# AI Answer Engines & LLM Crawlers (AEO)
-User-agent: GPTBot
+# AI answer engines and user-triggered fetches (AEO)
+# These are allowed by the site AND by the Cloudflare edge policy.
+User-agent: PerplexityBot
 Allow: /
 
 User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: PerplexityBot
+User-agent: ChatGPT-User
 Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# AI training and bulk-scrape crawlers
+# Refused here and blocked at the Cloudflare edge by the custom rule
+# "AI training crawlers - block (PerplexityBot and answer engines excluded)".
+User-agent: GPTBot
+Disallow: /
 
 User-agent: ClaudeBot
-Allow: /
+Disallow: /
 
 User-agent: anthropic-ai
-Allow: /
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
 
 User-agent: Google-Extended
-Allow: /
+Disallow: /
 
 User-agent: Applebot-Extended
-Allow: /
+Disallow: /
 
 User-agent: CCBot
-Allow: /
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
 
 User-agent: cohere-ai
-Allow: /
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: MistralAI-Training
+Disallow: /
+
+User-agent: omgili
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: Baiduspider
+Disallow: /
+
+User-agent: GoogleOther
+Disallow: /
+
+User-agent: Google-CloudVertexBot
+Disallow: /
 
 Sitemap: https://blueyco.in/sitemap.xml

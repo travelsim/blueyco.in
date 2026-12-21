@@ -16,8 +16,9 @@ const html = fs.readFileSync(process.env.INDEX_PATH, 'utf8');
 const start = html.indexOf('window.COINS = [');
 const end = html.indexOf('\n];', start) + 3;
 const COINS = new Function(html.slice(start, end).replace('window.COINS = ', 'return '))();
-const attrsSrc = html.slice(html.indexOf('function coinAttributes'), html.indexOf('function toggleAttr'));
-const coinAttributes = new Function(attrsSrc + '\nreturn coinAttributes;')();
+const attrsSrc = html.slice(html.indexOf('let catalogueProductTags'), html.indexOf('function toggleAttr'));
+const catalogue = JSON.parse(fs.readFileSync('bluey-coins.draft.json', 'utf8'));
+const coinAttributes = new Function('catalogue', attrsSrc + '\ncatalogueProductTags = new Map(catalogue.products.filter(p => p.product_tags).map(p => [p.id, p.product_tags])); return coinAttributes;')(catalogue);
 const out = COINS.map(c => ({
   id: c.id,
   name: c.name,
@@ -34,11 +35,6 @@ NOT_COLOURED = [
     's1_10_coin_folder_opened',
     # 2026 sealed/opened tube & folder sets are reviewed COLOURED below:
     # every set includes the two coloured $2 till coins.
-    's3_rain_privy',
-    's3_sleepytime_privy',
-    's3_camping_privy',
-    's3_babyrace_privy',
-    's3_granny_privy',
 ]
 
 # Products that include a coloured coin without "coloured" in the name. Each was
@@ -85,7 +81,8 @@ class TestColouredPill(unittest.TestCase):
 
     def test_non_coins_never_show_the_pill(self):
         for coin_id, coin in self.coins.items():
-            if coin['denomination'] is None:
+            # Multi-coin Impressions covers have no single denomination, but contain coins.
+            if coin['denomination'] is None and not coin_id.isdigit():
                 with self.subTest(coin=coin_id):
                     self.assertFalse(coin['coloured'])
 

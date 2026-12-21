@@ -217,6 +217,10 @@ COINS = [
     {'id': 's1_coloured_insert_variant', 'ebay_kw': '2024 $1 Bluey special coloured coin folder tube set', 'search': '2024 $1 Bluey special coloured coin folder tube set'},
     {'id': 's0_2020_stamp_pack', 'ebay_kw': '2020 Bluey MyStamps stamp pack Australia Post', 'search': '2020 Bluey MyStamps stamp pack Australia Post'},
     {'id': 's1_auspost_stamp_pack', 'ebay_kw': '2024 Bluey MyStamps pack 12 house shaped stamps', 'search': '2024 Bluey MyStamps pack 12 house shaped stamps'},
+    # 2024 Australia Post release: Item 76602869, issued 1 November 2024,
+    # 20 x 65c festive MyStamps, RRP $15.00. Renamed from s2_xmas_stamp_pack,
+    # which wrongly implied a 2025 product; no 2025 stamp pack exists.
+    {'id': 's1_xmas_stamp_pack_2024', 'ebay_kw': '2024 Bluey Christmas stamp pack 76602869 Australia Post', 'search': '2024 Bluey Christmas stamp pack 76602869 Australia Post'},
     {'id': 's1_impressions_pnc_colour', 'ebay_kw': '2024 Bluey limited edition coloured coin PNC', 'search': '2024 Bluey limited edition coloured coin PNC'},
     {'id': 's1_impressions_pnc_2coin', 'ebay_kw': '2024 Bluey limited edition 2 coin PNC', 'search': '2024 Bluey limited edition 2 coin PNC'},
     {'id': 's1_impressions_pnc_3coin', 'ebay_kw': '2024 Bluey limited edition 3 coin PNC envelope privy', 'search': '2024 Bluey limited edition 3 coin PNC envelope privy'},
@@ -262,7 +266,6 @@ COINS = [
     # records from the 11428/11430 envelope PNCs, not dedupes).
     {'id': 's2_xmas_unc', 'ebay_kw': '2025 $1 Bluey Christmas coloured uncirculated coin', 'search': '2025 $1 Bluey Christmas coloured uncirculated coin'},
     {'id': 's2_xmas_silv', 'ebay_kw': '2025 $1 Bluey Christmas silver proof coin', 'search': '2025 $1 Bluey Christmas silver proof coin'},
-    {'id': 's2_xmas_stamp_pack', 'ebay_kw': '2024 Bluey Christmas stamp pack Australia Post', 'search': '2024 Bluey Christmas stamp pack Australia Post'},
     {'id': 's3_rain', 'ebay_kw': '2026 $2 Bluey Rain Privy Mark coin in card', 'search': '2026 $2 Bluey Rain Privy Mark coin in card'},
     {'id': 's3_sleepytime', 'ebay_kw': '2026 $2 Bluey Sleepytime Privy Mark coin in card', 'search': '2026 $2 Bluey Sleepytime Privy Mark coin in card'},
     {'id': 's3_camping', 'ebay_kw': '2026 $2 Bluey Camping Privy Mark coin in card', 'search': '2026 $2 Bluey Camping Privy Mark coin in card'},
@@ -296,6 +299,15 @@ COINS = [
     # so they could never show a price or a sold record.
     {'id': 's3_folder_opened', 'ebay_kw': '2026 $2 Bluey folder tube set opened', 'search': '2026 $2 Bluey folder tube set opened'},
     {'id': 's3_folder_chase', 'ebay_kw': '2026 $2 Bluey folder tube set coloured sleepytime', 'search': '2026 $2 Bluey folder tube set coloured sleepytime'},
+    # 2026 Impressions Release 1 (Australia Post); mirrors server.py COINS.
+    {'id': '76604957', 'ebay_kw': '2026 Bluey two coin minisheet collection boxed set of 5', 'search': '2026 Bluey two coin minisheet collection boxed set of 5'},
+    {'id': '76604959', 'ebay_kw': '2026 Bluey three coin PNC', 'search': '2026 Bluey three coin PNC'},
+    {'id': '76604956', 'ebay_kw': '2026 Bluey $1 and $2 two coin PNC', 'search': '2026 Bluey $1 and $2 two coin PNC'},
+    {'id': '76605600', 'ebay_kw': '2026 Bingo $1 and $2 two coin PNC', 'search': '2026 Bingo $1 and $2 two coin PNC'},
+    {'id': '76604958', 'ebay_kw': '2026 Heelers Proof 2 coin minisheet collection', 'search': '2026 Heelers Proof 2 coin minisheet collection'},
+    {'id': '76604951', 'ebay_kw': '2026 Heelers Silver Proof PNC', 'search': '2026 Heelers Silver Proof PNC'},
+    {'id': '76604950', 'ebay_kw': '2026 Heelers Proof PNC coloured', 'search': '2026 Heelers Proof PNC coloured'},
+    {'id': '76604949', 'ebay_kw': '2026 Bluey Sleepytime PNC coloured', 'search': '2026 Bluey Sleepytime PNC coloured'},
     # Series 1 tube sets — these ship in the frontend catalogue and in
     # server.py; they were missing here so they never received live prices.
 ]
@@ -325,19 +337,23 @@ def _trim_and_strip_payload(payload):
     stripped = _strip_seller_names(payload)
     if not isinstance(stripped, dict):
         return stripped
+    asking = _get_asking_estimates()
     for cid, entry in stripped.items():
         if not isinstance(entry, dict):
             continue
+        if asking:
+            estimate = asking.get(cid)
+            if isinstance(estimate, dict):
+                entry['asking'] = estimate
         ebay = entry.get('ebay')
         if isinstance(ebay, dict):
             ebay.pop('manual_import', None)
             ebay.pop('import_metadata', None)
-            ebay.pop('historical_outliers', None)
-            ebay.pop('outliers', None)
             ebay.pop('response_url', None)
-            hist = ebay.get('historical_products')
-            if isinstance(hist, list) and len(hist) > 25:
-                ebay['historical_products'] = hist[:25]
+            # Verified outlier sales stay in the payload: Recent Sales
+            # displays outliers/historical_outliers while Market Value
+            # medians are computed pre-trim from outlier-free sales only.
+            # No historical cap: every verified sale reaches the API.
     return stripped
 
 
@@ -383,7 +399,14 @@ def _load_base_cache():
     return {}
 
 
-def _load_manual_ebay_sales():
+def _load_manual_ebay_sales(data=None):
+    if data is None:
+        data = _load_sold_publication()
+    coins = data.get('coins')
+    return coins if isinstance(coins, dict) else {}
+
+
+def _load_sold_publication():
     for candidate in (
         'manual_ebay_sales.json',
         '/var/task/manual_ebay_sales.json',
@@ -392,11 +415,40 @@ def _load_manual_ebay_sales():
         try:
             with open(candidate, 'r', encoding='utf-8') as f:
                 data = json.load(f)
-            coins = data.get('coins') if isinstance(data, dict) else None
-            return coins if isinstance(coins, dict) else {}
+            return data if isinstance(data, dict) else {}
         except Exception:
             continue
     return {}
+
+
+_ASKING_ESTIMATES = None
+
+
+def _get_asking_estimates():
+    """Live fixed-price ask figures per product, or {} when unavailable.
+
+    Written by scripts/refresh_asking_estimates.py. A missing or malformed
+    file must never break /api/prices: the card simply falls back to sold
+    evidence, which is the behaviour before this file existed.
+    """
+    global _ASKING_ESTIMATES
+    if _ASKING_ESTIMATES is None:
+        estimates = {}
+        for candidate in (
+            'asking_estimates.json',
+            '/var/task/asking_estimates.json',
+            os.path.join(os.path.dirname(__file__), '..', 'asking_estimates.json'),
+        ):
+            try:
+                with open(candidate, 'r', encoding='utf-8') as f:
+                    data = json.load(f)
+                products = data.get('products') if isinstance(data, dict) else None
+                estimates = products if isinstance(products, dict) else {}
+                break
+            except Exception:
+                continue
+        _ASKING_ESTIMATES = estimates
+    return _ASKING_ESTIMATES
 
 
 def _load_manual():
@@ -521,8 +573,16 @@ _NAME_FAMILIES = (
 _BUNDLE_TOKENS = {
     'set', 'sets', 'folder', 'folders', 'tube', 'tubes', 'bundle', 'bundles',
     'collection', 'collections', 'bag', 'bags', 'roll', 'rolls', 'lot', 'lots',
-    'bulk', 'case', 'album', 'albums', 'pack', 'packs',
+    'bulk', 'case', 'album', 'albums', 'pack', 'packs', 'pair', 'pairs',
 }
+# All spellings of the colour finish mean the same coin, so they are matched as
+# one family: a US-spelled title is neither rejected as an unrequested variant
+# nor required to repeat the exact spelling used by the query.
+_COLOUR_TOKENS = frozenset({'coloured', 'colored', 'colour', 'color'})
+# A colour query that also names a metal or a postal/proof packaging already
+# constrains the product; those titles routinely omit "coloured", so the finish
+# is not required to be repeated there.
+_COLOUR_IMPLIED_TOKENS = frozenset({'silver', 'proof', 'pnc', 'postal', 'privy'})
 
 
 def _sold_timestamp(value):
@@ -550,7 +610,13 @@ def _expected_quantity(keywords):
 
 def _product_quantity(title):
     text = str(title or '').lower()
-    if re.search(r'\bpair\b|\bpairs\b|\bboth\s+(?:bluey|bingo)\b', text):
+    # "2x2" is the standard coin-flip holder size, not a quantity: a single
+    # coin sold "in a 2x2" is one coin. Strip the holder notation before
+    # reading quantities, or single coins never reach a product's estimate.
+    text = re.sub(r'\b2\s*[x×]\s*2\b', ' ', text)
+    if re.search(r'\bpairs?\b', text):
+        return 2
+    if re.search(r'\bboth\b', text) and 'bluey' in text and 'bingo' in text:
         return 2
     match = re.search(r'\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|twenty|fifty)\s*(?:-|\s)?\s*(?:coin|coins|piece|pieces|pcs)\b', text)
     if match:
@@ -559,14 +625,25 @@ def _product_quantity(title):
     match = re.search(r'\b(?:bag|roll|pack)\s+of\s+(\d+)\b', text)
     if match:
         return int(match.group(1))
-    match = re.search(r'\b(\d+)\s*[x×]\s*(?:\$?\d|one|two|three)\b', text)
+    # "2x 2026" and "4x $2" are lots. The decimal guard keeps a stamp price
+    # like "$1.50 x 12" from being read as fifty of something.
+    match = re.search(r'(?<![\d.])(\d+)\s*[x×]\s*(?=\$?\s*\d|one|two|three)', text)
+    if match:
+        return int(match.group(1))
+    # "4xUNC" has no space before the word.
+    match = re.search(r'(?<![\d.])(\d+)\s*[x×](?=[a-z])', text)
     if match:
         return int(match.group(1))
     return 1
 
 
-def _product_matches_coin(product, coin, now=None, max_age_days=90):
-    """Conservative sold-record gate: date, identity tokens and product quantity."""
+def _product_matches_coin(product, coin, now=None, max_age_days=90, require_colour=False):
+    """Conservative sold-record gate: date, identity tokens and product quantity.
+
+    ``require_colour`` is set only by the live-listing gate. Sold records keep
+    their existing matching so a deployed change cannot silently move a
+    published median; tightening the sold side is a separate, measured change.
+    """
     now = time.time() if now is None else now
     title = str(product.get('title') or '')
     sold_at = _sold_timestamp(product.get('date_sold'))
@@ -587,13 +664,31 @@ def _product_matches_coin(product, coin, now=None, max_age_days=90):
     if (title_tokens & _BUNDLE_TOKENS) - query_tokens:
         return False
 
-    for variant in {'proof', 'silver', 'coloured', 'colored', 'privy', 'postal', 'pnc', 'card', 'sealed', 'unopened', 'opened', 'special'}:
+    for variant in {'proof', 'silver', 'privy', 'postal', 'pnc', 'card', 'sealed', 'unopened', 'opened', 'special'}:
         if variant in title_tokens and variant not in query_tokens:
             return False
+    if require_colour:
+        # Colour is a distinguishing finish, not a decoration: a plain coin's
+        # title may not claim it...
+        if title_tokens & _COLOUR_TOKENS and not query_tokens & _COLOUR_TOKENS:
+            return False
+    else:
+        # Sold records keep the exact pre-existing gate, so this change cannot
+        # move a published median by itself.
+        for variant in ('coloured', 'colored'):
+            if variant in title_tokens and variant not in query_tokens:
+                return False
     # ...and the formats the query asks for must be present in the title.
     for group in (('proof',), ('silver',), ('privy', 'privymark'), ('pnc', 'postal'), ('maxicard',), ('sealed', 'unopened'), ('special',)):
         if set(group) & query_tokens and not set(group) & title_tokens:
             return False
+    # A coloured product must be matched by a title that actually says so.
+    # Without this a plain "Bluey Dollarbuck" title also matches the coloured
+    # Bluey, Heelers and Grannies cards, so every plain snapshot looks ambiguous.
+    if (require_colour and query_tokens & _COLOUR_TOKENS
+            and not query_tokens & _COLOUR_IMPLIED_TOKENS
+            and not title_tokens & _COLOUR_TOKENS):
+        return False
     diff = (title_tokens & _NAMED_VARIANT_TOKENS) - (query_tokens & _NAMED_VARIANT_TOKENS)
     unrequested_names = {t for t in diff if not any(t in fam and (fam & query_tokens) for fam in _NAME_FAMILIES)}
     if unrequested_names:
@@ -612,6 +707,43 @@ def _product_matches_coin(product, coin, now=None, max_age_days=90):
     if _product_quantity(title) != expected:
         return False
     return True
+
+
+def _product_matches_live_listing(title, coin, now=None):
+    """Strict live tracker gate shared by discovery and the ledger checker."""
+    title = str(title or '')
+    if not title or not isinstance(coin, dict):
+        return False
+    query = str(coin.get('ebay_kw') or '')
+    expected = _expected_quantity(query)
+    for pattern in (
+        r'(?i)\b(\d+)\s*[x×]',
+        r'(?i)\b(\d+)\s*(?:individual\s+)?coins?\b',
+    ):
+        match = re.search(pattern, title)
+        if match and int(match.group(1)) != expected:
+            return False
+    tokens = _title_tokens(title)
+    query_tokens = _title_tokens(query)
+    # Stamp-and-pin covers and maxicards are distinct from loose coins and PNCs.
+    if 'pin' in tokens and 'pin' not in query_tokens:
+        return False
+    if 'maxicard' in tokens and 'maxicard' not in query_tokens:
+        return False
+    if (tokens & {'graded', 'pcgs', 'ngc', 'pmg'}) - query_tokens:
+        return False
+    # A Bluey and Bingo lot cannot be attached to either single-coin product.
+    if ({'bluey', 'bingo'} <= tokens and
+            re.search(r'(?i)\b(?:bluey\s*(?:\+|&|and)\s*bingo|bingo\s*(?:\+|&|and)\s*bluey)\b', title)):
+        return False
+    live_coin = dict(coin)
+    live_coin['ebay_kw'] = re.sub(r'(?i)\btill\b', '', query).strip()
+    normalized_title = re.sub(r'(?i)\bdollarbucks\b', 'Dollarbuck', title)
+    now = time.time() if now is None else now
+    as_of = datetime.fromtimestamp(now, timezone.utc).strftime('%Y-%m-%d')
+    return _product_matches_coin(
+        {'title': normalized_title, 'date_sold': as_of}, live_coin,
+        now=now, max_age_days=None, require_colour=True)
 
 
 def _price_domain_bounds(coin):
@@ -691,8 +823,425 @@ def _filter_price_outliers(products, coin=None):
     return final_valid, outliers
 
 
-def _quality_filter_ebay(data, coin, now=None):
-    """Keep older matched sales as history; use only recent sales for current stats."""
+# Explicit ordinary-coin disclaimers seen in reviewed CSV titles. A row carrying
+# one of these is an uncoloured circulation coin, never a finish product.
+_NON_COLOUR_DISCLAIMERS = (
+    'non-colour', 'non-coloured', 'noncolor', 'non-colored',
+    'not coloured', 'not colored', 'uncoloured', 'uncolored',
+)
+
+# Product queries that describe a finish (privy/coloured/proof/silver/PNC)
+# rather than an ordinary circulation coin.
+_FINISH_FORMAT_TOKENS = ('privy', 'coloured', 'colored', 'proof', 'silver', 'pnc')
+
+
+def _reviewed_format_mismatch(title, coin):
+    """True when a reviewed row's title disclaims the product's finish.
+
+    Reviewed CSV rows keep the reviewer's catalog mapping without the strict
+    title matcher, so an explicit "Non-Colour" disclaimer in the title is the
+    only thing stopping an ordinary coin from entering a privy/coloured/proof
+    product median. Hold such rows deterministically instead of relying on the
+    IQR band to catch them by luck. The IQR filter itself is unchanged.
+    """
+    query = (coin.get('ebay_kw') or coin.get('search') or '').lower()
+    if not any(token in query for token in _FINISH_FORMAT_TOKENS):
+        return False
+    text = str(title or '').lower()
+    return any(disclaimer in text for disclaimer in _NON_COLOUR_DISCLAIMERS)
+
+
+_PUBLICATION_HOLDS = None
+
+
+def _get_publication_holds():
+    """IDs in publication_holds.json, held from every projection path."""
+    global _PUBLICATION_HOLDS
+    if _PUBLICATION_HOLDS is None:
+        holds = {}
+        for candidate in (
+            'publication_holds.json',
+            '/var/task/publication_holds.json',
+            os.path.join(os.path.dirname(__file__), '..', 'publication_holds.json'),
+        ):
+            try:
+                with open(candidate, 'r', encoding='utf-8') as f:
+                    data = json.load(f)
+                raw = data.get('holds') if isinstance(data, dict) else None
+                holds = dict(raw) if isinstance(raw, dict) else {}
+                break
+            except Exception:
+                continue
+        _PUBLICATION_HOLDS = holds
+    return _PUBLICATION_HOLDS
+
+
+def _sale_ids(product):
+    link = product.get('link') or product.get('url') or ''
+    ebay_id = re.search(r'/itm/(?:[^/?#]+/)?([0-9]{12})(?:[/?#]|$)', str(link))
+    ids = {str(product.get('listing_id') or ''), str(product.get('item_id') or '')}
+    if ebay_id:
+        ids.add(ebay_id.group(1))
+    ids.discard('')
+    return ids
+
+
+def _published_ledger_row(product):
+    return (product.get('source_type') == 'melbourne_confirmed_ledger'
+            and product.get('record_status') == 'AutoApproved')
+
+
+def _sold_postage(product):
+    for key in ('shipping_price', 'postage'):
+        try:
+            amount = float(str(product.get(key)).strip().removeprefix('A$').removeprefix('$').replace(',', ''))
+        except ValueError:
+            continue
+        if math.isfinite(amount) and amount >= 0:
+            return amount
+    return None
+
+
+# ── SOLD EVIDENCE: POSTAGE, DEDUPE, CONFIGURATION, ESTIMATE ──────────────────
+# A pasted sale row used to carry shipping_price 0 together with a reason
+# saying postage was excluded. That is a fabricated free-postage figure: an
+# unstated postage is unknown, not zero. Every row now states postage only when
+# the sale itself said so, and the public payload keeps delivered_price null in
+# step so the client renders its dagger marker instead of an inflated total.
+_FREE_POSTAGE_RE = re.compile(
+    r'\bfree\s+(?:exp(?:ress)?|post(?:age)?|ship(?:ping)?|deliv(?:ery)?)\b'
+    r'|\bpostage\s+included\b|\bincludes\s+postage\b', re.IGNORECASE)
+_EXCLUDES_POSTAGE_RE = re.compile(
+    r'\bexclud(?:es|ing|ed)?\s+postage\b|\bpostage\s+(?:excluded|extra|not\s+included)\b'
+    r'|\bplus\s+postage\b|\bnot\s+includ(?:ed|ing)\s+postage\b', re.IGNORECASE)
+
+
+def _postage_was_stated(product):
+    """True only when this sale itself said what postage was.
+
+    Ledger rows are evidence-checked by scripts/publish_sold.verified_postage,
+    so a ledger 0 is a stated zero. A pasted row is stated only when its own
+    text says free postage (or explicitly includes it).
+    """
+    if _published_ledger_row(product):
+        return True
+    text = ' '.join(str(product.get(key) or '') for key in
+                    ('title', 'price_basis', 'import_source'))
+    if _EXCLUDES_POSTAGE_RE.search(text):
+        return False
+    return bool(_FREE_POSTAGE_RE.search(text))
+
+
+def _postage_amount(product):
+    """Stated postage, or None when the sale did not state one."""
+    amount = _sold_postage(product)
+    if amount == 0 and not _postage_was_stated(product):
+        return None
+    return amount
+
+
+_SALE_TITLE_NOISE = re.compile(r'\s+')
+
+
+def _normal_sale_title(value):
+    text = str(value or '').lower()
+    text = re.sub(r'[^a-z0-9]+', ' ', text)
+    return _SALE_TITLE_NOISE.sub(' ', text).strip()
+
+
+def _sale_day(product):
+    stamp = _sold_timestamp(product.get('date_sold') or product.get('sold_date'))
+    if stamp is None:
+        return None
+    return datetime.fromtimestamp(stamp, timezone.utc).date().isoformat()
+
+
+def _sale_price_value(product):
+    try:
+        return round(float(str(product.get('sale_price', product.get('price'))).replace('$', '').replace(',', '').strip()), 2)
+    except (TypeError, ValueError):
+        return None
+
+
+def _sale_identity(product):
+    """The sale this row describes, independent of the row that carries it.
+
+    Same listing id is the same sale; otherwise the same normalised title,
+    sale price and sale date is the same sale. Pasted rows carry no listing id,
+    so the second rule is what pairs them with their ledger twin.
+    """
+    title = _normal_sale_title(product.get('title'))
+    price = _sale_price_value(product)
+    day = _sale_day(product)
+    if not title or price is None or day is None:
+        return None
+    return (title, price, day)
+
+
+def _sale_dedupe_key(product):
+    identity = _sale_identity(product)
+    if identity is None:
+        ids = _sale_ids(product)
+        return ('ids',) + tuple(sorted(ids)) if ids else None
+    return identity
+
+
+def _prefer_sale_row(current, candidate):
+    """Choose which of two copies of one sale is kept: the ledger row wins."""
+    current_ledger = _published_ledger_row(current)
+    candidate_ledger = _published_ledger_row(candidate)
+    if candidate_ledger != current_ledger:
+        return candidate if candidate_ledger else current
+    current_postage = current.get('shipping_price')
+    candidate_postage = candidate.get('shipping_price')
+    if (candidate_postage is not None) != (current_postage is not None):
+        return candidate if candidate_postage is not None else current
+    return current
+
+
+def _merge_sale_rows(keep, others):
+    """Fill gaps on the kept row from the copies being dropped."""
+    merged = dict(keep)
+    if not _sale_ids(merged):
+        for other in others:
+            if _sale_ids(other):
+                merged['listing_id'] = other.get('listing_id') or merged.get('listing_id')
+                merged['link'] = other.get('link') or merged.get('link')
+                break
+    if _postage_amount(merged) is None:
+        for other in others:
+            amount = _postage_amount(other)
+            if amount is not None:
+                merged['shipping_price'] = amount
+                price = _sale_price_value(merged)
+                if price is not None:
+                    merged['delivered_price'] = round(price + amount, 2)
+                break
+    if not merged.get('link'):
+        for other in others:
+            if other.get('link'):
+                merged['link'] = other['link']
+                break
+    return merged
+
+
+def _dedupe_sales(rows):
+    """One row per real sale, ledger copy kept, gaps filled from the duplicate.
+
+    Returns (rows, dropped) where dropped counts the rows collapsed away.
+    """
+    groups = {}
+    order = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        key = _sale_dedupe_key(row)
+        if key is None:
+            order.append((None, [row]))
+            continue
+        if key not in groups:
+            groups[key] = []
+            order.append((key, groups[key]))
+        groups[key].append(row)
+    out = []
+    dropped = 0
+    for key, members in order:
+        if key is None:
+            out.extend(members)
+            continue
+        keep = members[0]
+        for candidate in members[1:]:
+            keep = _prefer_sale_row(keep, candidate)
+        others = [row for row in members if row is not keep]
+        dropped += len(others)
+        out.append(_merge_sale_rows(keep, others))
+    return out, dropped
+
+
+def _normalise_sale_row(product):
+    """One published row with postage stated only when the sale stated it."""
+    postage = _postage_amount(product)
+    if postage == _sold_postage(product):
+        return product
+    row = dict(product)
+    row['shipping_price'] = None
+    row.pop('delivered_price', None)
+    reason = str(row.get('record_reason') or '')
+    if reason:
+        row['record_reason'] = _EXCLUDES_POSTAGE_RE.sub(
+            'postage not stated in the sold listing', reason)
+    return row
+
+
+_PACKAGING_CHASE_RE = re.compile(r'\bchase\b|\bsleepy\s?time\b|\bsleeptime\b', re.IGNORECASE)
+_PACKAGING_OPENED_RE = re.compile(r'\bopened\b|\bopen\s+tube\b|\bunsealed\b', re.IGNORECASE)
+
+
+def _sold_configuration(product):
+    """(packaging, coins) read from a sold listing's own title.
+
+    A folder/tube sale that never says "opened" describes the factory-sealed
+    product: sellers only mention the state when it is not sealed.
+    """
+    title = str(product.get('title') or '')
+    if _PACKAGING_CHASE_RE.search(title):
+        packaging = 'chase'
+    elif _PACKAGING_OPENED_RE.search(title):
+        packaging = 'opened'
+    else:
+        packaging = 'sealed'
+    return packaging, _product_quantity(title)
+
+
+# A sale of the plain 5-coin tube and folder states the five coins and adds
+# nothing else. "+2 till coins", "= 7", "2x coloured" are different products:
+# they are the set of $2 till coins bundled with the folder, and they sell for
+# more than the folder's own five coins.
+_FIVE_COIN_RE = re.compile(
+    r'\b5[\s-]*(?:coin|coins|piece|pieces)\b|\bfive[\s-]*(?:coin|coins|piece|pieces)\b'
+    r'|\b5\s*[x×]\s*(?:\$?\d|coin)', re.IGNORECASE)
+_EXTRA_COIN_RE = re.compile(
+    r'\btill\b|\b(?:2|two)\s*[x×*]\s*(?:\$?\d|colou?red)|\+\s*2\b|=\s*7\b'
+    r'|\b7[\s-]*coins?\b|\bseven[\s-]*coins?\b', re.IGNORECASE)
+
+
+# The catalogue product each card prices, expressed as the sale configuration
+# it must be priced from. A sale that does not match stays visible in the sold
+# history, but it never sets that product's estimate.
+_EXPECTED_CONFIGURATION = {
+    's3_folder':        {'mode': 'plain5', 'packaging': 'sealed'},
+    's3_folder_opened': {'mode': 'plain5', 'packaging': 'opened'},
+    's3_folder_chase':  {'mode': 'chase'},
+    's3_till_bluey':    {'mode': 'single'},
+    's3_till_bingo':    {'mode': 'single'},
+    's1_bluey':         {'mode': 'single'},
+    's1_bingo':         {'mode': 'single'},
+    's4_cricket_proof': {'mode': 'single'},
+}
+
+
+def _plain_five_coin(title):
+    return bool(_FIVE_COIN_RE.search(title)) and not _EXTRA_COIN_RE.search(title)
+
+
+def _like_for_like(product, coin):
+    """True when this sale is the same configuration as the catalogue product."""
+    expected = _EXPECTED_CONFIGURATION.get(coin.get('id') if isinstance(coin, dict) else None)
+    if not expected:
+        return True
+    title = str(product.get('title') or '')
+    mode = expected['mode']
+    if mode == 'plain5':
+        packaging = _sold_configuration(product)[0]
+        return packaging == expected['packaging'] and _plain_five_coin(title)
+    if mode == 'chase':
+        # The chase page prices the chase collection itself; the market sells
+        # it complete with the folder's till coins, so only the chase coin and
+        # the folder have to match.
+        return bool(_PACKAGING_CHASE_RE.search(title))
+    return _product_quantity(title) == 1
+
+
+def _same_packaging(product, coin):
+    expected = _EXPECTED_CONFIGURATION.get(coin.get('id') if isinstance(coin, dict) else None)
+    if not expected or 'packaging' not in expected:
+        return True
+    return _sold_configuration(product)[0] == expected['packaging']
+
+
+def _median_of(values):
+    ordered = sorted(values)
+    if not ordered:
+        return None
+    mid = len(ordered) // 2
+    if len(ordered) % 2:
+        return ordered[mid]
+    return (ordered[mid - 1] + ordered[mid]) / 2.0
+
+
+# Recent evidence wins: a monthly window is used when it holds enough sales,
+# otherwise the quarter. A falling market must not be hidden by launch prices.
+ESTIMATE_RECENT_DAYS = 30
+ESTIMATE_RECENT_MIN_SALES = 5
+ESTIMATE_WINDOW_DAYS = 90
+ESTIMATE_DISPLAY_CAP = 20
+
+
+def _sale_value(product):
+    if product.get('delivered_price') is not None:
+        return product['delivered_price']
+    return product.get('sale_price')
+
+
+def _estimate_from_sales(products, coin, now=None):
+    """The estimate the card shows, with the evidence behind it.
+
+    Median of deduped, like-for-like, postage-aware sales: the trailing 30 days
+    when they hold at least ESTIMATE_RECENT_MIN_SALES sales, otherwise the
+    trailing 90 days. The figure can never exceed the highest price shown in
+    the card's own sold list.
+    """
+    now = time.time() if now is None else now
+    eligible = []
+    for product in products:
+        if product.get('value_eligible') is False:
+            continue
+        value = _sale_value(product)
+        if value is None:
+            continue
+        stamp = _sold_timestamp(product.get('date_sold'))
+        if stamp is None:
+            continue
+        eligible.append((stamp, product))
+    if not eligible:
+        return None
+    like_for_like = [(stamp, product) for stamp, product in eligible
+                     if _like_for_like(product, coin)]
+    if like_for_like:
+        pool, scope = like_for_like, 'like-for-like'
+    else:
+        # Never invent a figure from nothing: widen to the same packaging state
+        # first, then to every eligible sale, and say which one was used.
+        same_packaging = [(stamp, product) for stamp, product in eligible
+                          if _same_packaging(product, coin)]
+        pool, scope = (same_packaging, 'same-packaging') if same_packaging else (eligible, 'all-sales')
+    day = 24 * 3600
+    recent = [(stamp, product) for stamp, product in pool
+              if 0 <= now - stamp <= ESTIMATE_RECENT_DAYS * day]
+    window = [(stamp, product) for stamp, product in pool
+              if 0 <= now - stamp <= ESTIMATE_WINDOW_DAYS * day]
+    if len(recent) >= ESTIMATE_RECENT_MIN_SALES:
+        chosen, basis = recent, ESTIMATE_RECENT_DAYS
+    else:
+        chosen, basis = window, ESTIMATE_WINDOW_DAYS
+    if not chosen:
+        return None
+    value = _median_of([_sale_value(product) for _, product in chosen])
+    shown = sorted(eligible, key=lambda item: item[0], reverse=True)[:ESTIMATE_DISPLAY_CAP]
+    shown_max = max((_sale_value(product) for _, product in shown), default=None)
+    if shown_max is not None:
+        value = min(value, shown_max)
+    if value is None:
+        return None
+    recent_values = [_sale_value(product) for _, product in recent]
+    window_values = [_sale_value(product) for _, product in window]
+    return {
+        'value': round(value, 2),
+        'basis_days': basis,
+        'basis_sales': len(chosen),
+        'basis_scope': scope,
+        'like_for_like': bool(like_for_like),
+        'recent_days': ESTIMATE_RECENT_DAYS,
+        'recent_sales': len(recent),
+        'recent_median': round(_median_of(recent_values), 2) if recent_values else None,
+        'window_days': ESTIMATE_WINDOW_DAYS,
+        'window_sales': len(window),
+        'window_median': round(_median_of(window_values), 2) if window_values else None,
+    }
+
+
+def _quality_filter_ebay(data, coin, now=None, suppressed_ids=(), ledger_ids=()):
+    """Keep older matched sales as history; use only recent sales for current stats. Stats use delivered totals (sale_price + shipping)."""
     if not isinstance(data, dict):
         return data
     now = time.time() if now is None else now
@@ -700,10 +1249,19 @@ def _quality_filter_ebay(data, coin, now=None):
     historical_products = []
     # Prefer the current product snapshot when one item ID appears in both
     # current and historical data; a refreshed sale can supersede a stale copy.
+    # Duplicates are resolved after normalisation by _dedupe_sales, which keeps
+    # the ledger copy and carries across any postage only the pasted copy held.
     inputs = list(data.get('products') or []) + list(data.get('historical_products') or [])
-    seen = set()
     for product in inputs:
         if not isinstance(product, dict):
+            continue
+        # Publication holds outrank every projection path: a held row is
+        # excluded from products, medians and history alike. It stays in
+        # the committed file and Melbourne evidence as the durable record.
+        ids = _sale_ids(product)
+        if ids.intersection(_get_publication_holds()) or ids.intersection(suppressed_ids):
+            continue
+        if ids.intersection(ledger_ids) and not _published_ledger_row(product):
             continue
         # The CSV importer accepts only rows James has marked Retained and
         # keeps their explicit catalog ID. Preserve that reviewed mapping even
@@ -711,21 +1269,22 @@ def _quality_filter_ebay(data, coin, now=None):
         # product-name variant; the checks below still enforce date, currency,
         # positive price, duplicate and 90-day rules.
         reviewed_csv_match = (
-            product.get('source_type') in {'user_imported_csv', 'user_pasted_search'}
-            and product.get('record_status') == 'Retained'
-            and product.get('coin_id') == coin.get('id')
+            product.get('coin_id') == coin.get('id')
+            and (
+                (product.get('source_type')
+                 in {'user_imported_csv', 'user_pasted_search'}
+                 and product.get('record_status') == 'Retained')
+                or _published_ledger_row(product)
+            )
         )
         if reviewed_csv_match:
             sold_at = _sold_timestamp(product.get('date_sold'))
             if not product.get('title') or sold_at is None or sold_at > now:
                 continue
+            if _reviewed_format_mismatch(product.get('title'), coin):
+                continue
         elif not _product_matches_coin(product, coin, now=now, max_age_days=None):
             continue
-        dedupe_key = str(product.get('item_id') or product.get('link') or (
-            product.get('title'), product.get('date_sold'), product.get('sale_price')))
-        if dedupe_key in seen:
-            continue
-        seen.add(dedupe_key)
         currency = str(product.get('currency') or '').strip().lower()
         if currency not in {'au', 'aud', 'a$'}:
             continue
@@ -733,16 +1292,46 @@ def _quality_filter_ebay(data, coin, now=None):
             sale_price = float(str(product.get('sale_price')).replace('$', '').replace(',', '').strip())
         except (TypeError, ValueError):
             continue
-        if sale_price <= 0:
+        if not math.isfinite(sale_price) or sale_price <= 0:
             continue
-        normalized = {**product, 'sale_price': sale_price}
+        postage = _postage_amount(product)
+        normalized = {**product, 'sale_price': sale_price, 'shipping_price': postage,
+                      'delivered_price': round(sale_price + postage, 2) if postage is not None else None}
+        if postage is None and product.get('shipping_price') == 0:
+            # Unstated postage is unknown, never zero: the client shows its
+            # dagger marker off a null shipped price.
+            normalized['shipping_price'] = None
+            normalized['delivered_price'] = None
         age = now - (_sold_timestamp(product.get('date_sold')) or now)
         (current_products if age <= 90 * 24 * 3600 else historical_products).append(normalized)
+    current_products, _ = _dedupe_sales(current_products)
+    # A sale that appears in both the current and the historical snapshot is
+    # one sale: the current copy wins and the stale copy is dropped.
+    current_keys = {key for key in (_sale_dedupe_key(row) for row in current_products)
+                    if key is not None}
+    current_ids = set()
+    for row in current_products:
+        current_ids |= _sale_ids(row)
+    historical_products = [
+        row for row in historical_products
+        if _sale_dedupe_key(row) not in current_keys
+        and not (_sale_ids(row) & current_ids)]
+    historical_products, _ = _dedupe_sales(historical_products)
     current_products.sort(key=lambda p: _sold_timestamp(p.get('date_sold')) or 0, reverse=True)
     historical_products.sort(key=lambda p: _sold_timestamp(p.get('date_sold')) or 0, reverse=True)
     valid_current, current_outliers = _filter_price_outliers(current_products, coin)
     valid_historical, historical_outliers = _filter_price_outliers(historical_products, coin)
-    prices = [p['sale_price'] for p in valid_current]
+    # Reviewer recent-only rows stay visible in Recent Sales but never
+    # feed Market Value stats; only value-eligible sales set medians.
+    market_products = [p for p in current_products if p.get('value_eligible', True) is not False]
+    valid_market = valid_current
+    if len(market_products) != len(current_products):
+        valid_market, _ = _filter_price_outliers(market_products, coin)
+    prices = [p['delivered_price'] if p['delivered_price'] is not None else p['sale_price']
+              for p in valid_market]
+    # The estimate is the like-for-like median of recent evidence; min/max and
+    # average keep describing every current sale the card displays.
+    estimate = _estimate_from_sales(valid_market, coin, now=now)
     result = dict(data)
     result['products'] = valid_current
     result['outliers'] = current_outliers
@@ -752,13 +1341,14 @@ def _quality_filter_ebay(data, coin, now=None):
     result['raw_results'] = data.get('total_results', data.get('results'))
     result['results'] = result['total_results'] = len(valid_current)
     result['matched_results'] = len(valid_current)
+    result['estimate'] = estimate
     if prices:
         ordered = sorted(prices)
         mid = len(ordered) // 2
         median = ordered[mid] if len(ordered) % 2 else (ordered[mid - 1] + ordered[mid]) / 2
         result.update({
             'average_price': round(sum(prices) / len(prices), 2),
-            'median_price': round(median, 2),
+            'median_price': round(estimate['value'], 2) if estimate else round(median, 2),
             'min_price': min(prices),
             'max_price': max(prices),
         })
@@ -790,7 +1380,8 @@ def _quality_filter_coinxchange(data, coin, now=None):
         })
     filtered = _quality_filter_ebay({'products': normalized}, coin, now=now)
     products = filtered['products']
-    prices = [p['sale_price'] for p in products]
+    prices = [p['delivered_price'] if p['delivered_price'] is not None else p['sale_price']
+              for p in products]
     ordered = sorted(prices)
     mid = len(ordered) // 2
     median = ordered[mid] if len(ordered) % 2 else (
@@ -801,7 +1392,8 @@ def _quality_filter_coinxchange(data, coin, now=None):
             'title': p.get('title'),
             'url': p.get('url'),
             'sold_date': p.get('date_sold'),
-            'postage': p.get('postage'),
+            'postage': p['shipping_price'],
+            'delivered_price': p['delivered_price'],
             'currency': 'AUD',
         }
     listings = [_row(p) for p in products]
@@ -842,7 +1434,7 @@ def _tag_manual_ebay(manual_entry, coin_id):
     return tagged
 
 
-def _apply_fetched(result, fetched, coin):
+def _apply_fetched(result, fetched, coin, suppressed_ids=(), ledger_ids=()):
     """Merge only usable upstream data, preserving a durable fallback."""
     if not isinstance(fetched, dict):
         return
@@ -854,7 +1446,8 @@ def _apply_fetched(result, fetched, coin):
         # A live refresh replaces current summaries but must not erase earlier
         # RapidAPI completed-sale observations that remain useful as history.
         ebay['historical_products'] = list(previous.get('historical_products') or []) + list(previous.get('products') or [])
-        result['ebay'] = _quality_filter_ebay(ebay, coin)
+        result['ebay'] = _quality_filter_ebay(
+            ebay, coin, suppressed_ids=suppressed_ids, ledger_ids=ledger_ids)
     coinxchange = _quality_filter_coinxchange(fetched.get('coinxchange'), coin)
     if _usable_coinxchange(coinxchange):
         if not coinxchange.get('fetchedAt'):
@@ -862,7 +1455,8 @@ def _apply_fetched(result, fetched, coin):
         result['coinxchange'] = coinxchange
 
 
-def _cached_snapshot(coins, base_cache, manual, manual_ebay_sales=None):
+def _cached_snapshot(coins, base_cache, manual, manual_ebay_sales=None,
+                     suppressed_ids=(), ledger_ids=()):
     snapshot = {}
     manual_ebay_sales = manual_ebay_sales or {}
     for coin in coins:
@@ -900,7 +1494,8 @@ def _cached_snapshot(coins, base_cache, manual, manual_ebay_sales=None):
                     ebay['fetchedAt'] = max(stamps)
         else:
             ebay = cached_ebay
-        ebay = _quality_filter_ebay(ebay, coin)
+        ebay = _quality_filter_ebay(
+            ebay, coin, suppressed_ids=suppressed_ids, ledger_ids=ledger_ids)
         coinxchange = _quality_filter_coinxchange(cached.get('coinxchange'), coin)
         manual_entry = manual.get(cid)
         if not isinstance(manual_entry, dict):
@@ -984,9 +1579,17 @@ def _build_payload(coins=None, fetch_coin=None, deadline=None):
 
     base_cache = _load_base_cache()
     manual = _load_manual()
-    manual_ebay_sales = _load_manual_ebay_sales()
+    publication = _load_sold_publication()
+    manual_ebay_sales = _load_manual_ebay_sales(publication)
+    suppressed_ids = frozenset(publication.get('suppressed_listing_ids', ()))
+    ledger_ids = {lid for entry in manual_ebay_sales.values()
+                  if isinstance(entry, dict)
+                  for row in entry.get('products') or ()
+                  if isinstance(row, dict) and _published_ledger_row(row)
+                  for lid in _sale_ids(row)}
+    snapshot = _cached_snapshot(coins, base_cache, manual, manual_ebay_sales,
+                                suppressed_ids, ledger_ids)
     if fetch_coin is None:
-        snapshot = _cached_snapshot(coins, base_cache, manual, manual_ebay_sales)
         refresh_ids = _rapidapi_refresh_ids(coins)
         complete = True
 
@@ -1018,7 +1621,8 @@ def _build_payload(coins=None, fetch_coin=None, deadline=None):
                         if previous.get('manual_import'):
                             ebay_data['manual_import'] = previous['manual_import']
                         snapshot[coin['id']]['ebay'] = _tag_ebay_urls(
-                            _quality_filter_ebay(ebay_data, coin), coin['id'])
+                            _quality_filter_ebay(ebay_data, coin, suppressed_ids=suppressed_ids,
+                                                 ledger_ids=ledger_ids), coin['id'])
                 except Exception as e:
                     print(f"eBay refresh failed for {coin['id']}: {type(e).__name__}")
             if attempted < len(refresh_ids):
@@ -1037,14 +1641,13 @@ def _build_payload(coins=None, fetch_coin=None, deadline=None):
     # Don't block on stragglers; their sockets time out on their own.
     pool.shutdown(wait=False, cancel_futures=True)
 
-    snapshot = _cached_snapshot(coins, base_cache, manual, manual_ebay_sales)
     for future, coin in futures.items():
         cid = coin['id']
         result = snapshot[cid]
         if future in done:
             try:
                 fetched = future.result()
-                _apply_fetched(result, fetched, coin)
+                _apply_fetched(result, fetched, coin, suppressed_ids, ledger_ids)
             except Exception as e:
                 print(f"fetch failed for {cid}: {type(e).__name__}")
 

@@ -35,6 +35,11 @@ class TestCatalogIntegrity(unittest.TestCase):
             cid = m_id.group(1)
             self.assertIn('marketLow:', line, f'{cid} missing marketLow')
             self.assertIn('marketHigh:', line, f'{cid} missing marketHigh')
+            if 'askingEstimate:' in line:
+                # Impressions 2026 rule: the estimate is the lowest Buy It Now
+                # price (or null when none exists), never a guide-range fallback.
+                self.assertRegex(line, r'askingEstimate:\s*\{\s*lowest:\s*(\d|null)', f'{cid} estimate is not a Buy It Now price')
+                continue
             if 'marketLow: null' in line or 'marketHigh: null' in line:
                 self.assertNotIn('mintPrice: null', line, f'{cid} has no guide range and no issue price')
                 self.assertRegex(line, r'mintPrice:\s*\d', f'{cid} has no guide range and no issue price')
@@ -53,9 +58,11 @@ class TestCatalogIntegrity(unittest.TestCase):
         # Till coins: 1,250,000 produced
         self.assertRegex(raw, r"id:\s*'s1_bluey'[\s\S]*?issueQuantity:\s*1250000")
         self.assertRegex(raw, r"id:\s*'s1_bingo'[\s\S]*?issueQuantity:\s*1250000")
-        # Cards: 7,250 produced (7,252 for 11435)
+        # Cards: 7,250 produced (7,252 for 11435). RAM 2023-24 assigns 11434
+        # to Bluey, Bingo & Friends and 11435 to Bluey & Friends.
         self.assertRegex(raw, r"id:\s*'s1_card_bluey'[\s\S]*?issueQuantity:\s*7250")
-        self.assertRegex(raw, r"id:\s*'s1_card_blueybingofriends'[\s\S]*?issueQuantity:\s*7252")
+        self.assertRegex(raw, r"id:\s*'s1_card_blueyfriends'[\s\S]*?productCode:\s*'11435'[\s\S]*?issueQuantity:\s*7252")
+        self.assertRegex(raw, r"id:\s*'s1_card_blueybingofriends'[\s\S]*?productCode:\s*'11434'[\s\S]*?issueQuantity:\s*7250")
         # Proofs & PNCs from Page 5:
         # 11624: Coloured proof (5,000 produced, 5,000 mintage)
         self.assertRegex(raw, r"id:\s*'s1_proof_coloured'[\s\S]*?productCode:\s*'11624'[\s\S]*?issueQuantity:\s*5000")
@@ -78,15 +85,13 @@ class TestCatalogIntegrity(unittest.TestCase):
         # Each entry is checked within its own catalogue line.
         raw = get_coins_raw()
         by_id = _coins_by_id(raw)
-        # 11956: $2 folder & five-coin set (15,000 produced, unlimited mintage)
-        self.assertRegex(by_id['s3_folder'], r"productCode:\s*'11956'.*issueQuantity:\s*15000")
-        # 12001/03/05/07/09: privy cards (20,000 produced, 20,500 mintage)
-        for cid, code in (('s3_rain_privy', '12001'), ('s3_sleepytime_privy', '12003'),
-                          ('s3_camping_privy', '12005'), ('s3_babyrace_privy', '12007'),
-                          ('s3_granny_privy', '12009')):
-            with self.subTest(cid=cid):
-                self.assertRegex(by_id[cid], r"productCode:\s*'" + code + r"'")
-                self.assertRegex(by_id[cid], r"mintage:\s*20500.*issueQuantity:\s*20000")
+        # 11956: $2 folder & five-coin set. The report's 15,000 covers production to
+        # 30 June 2026 only; production continued, so it is kept as a part-year figure
+        # and not shown as the issue quantity (James, 29 Nov 2026).
+        self.assertRegex(by_id['s3_folder'], r"productCode:\s*'11956'.*issueQuantity:\s*null,\s*partialProduction:\s*15000")
+        # Privy twins of the 2026 $2 cards (12001/03/05/07/09) were removed from
+        # the catalogue as aliases; api/buy-options.py MERGED_INTO serves them
+        # from the base products, so there is no catalogue line left to check.
         # 11997: AlBr proof (9,800 of 10,500); 11996: silver proof (10,800 of 12,000)
         self.assertRegex(by_id['s3_proof_ab'], r"mintage:\s*10500.*productCode:\s*'11997'.*issueQuantity:\s*9800")
         self.assertRegex(by_id['s3_proof_silv'], r"mintage:\s*12000.*productCode:\s*'11996'.*issueQuantity:\s*10800")
@@ -112,10 +117,19 @@ class TestCatalogIntegrity(unittest.TestCase):
             self.assertRegex(by_id[cid], r'mintPrice:\s*29(?![\d.])', f'{cid} missing $29 issue price')
 
     def test_value_kicker_marks_christmas_stamp_without_sold_data(self):
-        self.assertIn("coin.id === 's2_xmas_stamp_pack' && !hasMedian", INDEX)
+        self.assertIn("coin.id === 's1_xmas_stamp_pack_2024' && !hasMedian", INDEX)
         self.assertIn("'No sold price yet' : 'Estimated value'", INDEX)
         self.assertIn("function _guidePrice(coin)", INDEX)
         self.assertIn("return _guidePrice(coin);", INDEX)
+
+    def test_silver_pnc_estimate_uses_live_ask_over_older_sales(self):
+        # The 2024 Impressions silver proof PNC sets its estimate from the
+        # lowest live Buy It Now even though older sales exist.
+        raw = get_coins_raw()
+        line = next(l for l in raw.split('\n') if "id: 's1_impressions_pnc_silver'" in l)
+        self.assertIn("estimateSource: 'asking'", line)
+        self.assertRegex(line, r"askingEstimate:\s*\{\s*lowest:\s*2799\.98")
+        self.assertIn('askingPrimary ? asking.lowest', INDEX)
 
     def test_collector_guide_strip_present(self):
         self.assertIn('collector-guide-strip', INDEX)
@@ -126,9 +140,8 @@ class TestCatalogIntegrity(unittest.TestCase):
     def test_community_and_events_section_present(self):
         self.assertIn('href="#events"', INDEX)
         self.assertIn('id="events"', INDEX)
-        self.assertIn('Melbourne Money Expo', INDEX)
-        self.assertIn('Sydney Money Expo', INDEX)
-        self.assertIn('Brisbane Money Expo', INDEX)
+        self.assertIn('Check the <a href="https://anda.com.au"', INDEX)
+        self.assertNotIn('14–15 November 2026', INDEX)
         self.assertIn('Petersham Coin & Stamp Fair', INDEX)
         self.assertIn('Moonee Ponds Coin Fair', INDEX)
         self.assertIn('r/AustralianCoins', INDEX)

@@ -22,6 +22,8 @@ from api import prices  # noqa: E402
 class TestBuyOptions(unittest.TestCase):
     def setUp(self):
         buy_options._cache.clear()
+        buy_options._blocked.update(
+            {'ids': frozenset(), 'fetchedAt': 0.0, 'retryAt': 0.0, 'error': None})
 
     def test_every_retailer_yields_an_option(self):
         options, complete = buy_options.get_buy_options('s1_bluey', '2024 Bluey Dollarbuck Bluey')
@@ -31,6 +33,54 @@ class TestBuyOptions(unittest.TestCase):
         self.assertTrue(all(o.get('url') for o in options))
         self.assertTrue(complete)
 
+    def test_neon_projection_is_merged_and_reported(self):
+        from api import active_offers
+
+        class Conn:
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+
+        stored_row = ('999999999999', 'Stored Bluey listing', 42.5, 6.5,
+                      'https://www.ebay.com.au/itm/999999999999', 'ebay')
+        with mock.patch.dict(os.environ, {'DATABASE_URL': 'postgresql://example/bluey'}), \
+                mock.patch.object(active_offers, 'connect', return_value=Conn()), \
+                mock.patch.object(active_offers, 'current_offers', return_value=[stored_row]):
+            options, _ = buy_options.get_buy_options('s1_bluey', '2024 Bluey Dollarbuck Bluey')
+        merged = [o for o in options if o.get('offer_source') == 'active_offers']
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]['price'], 42.5)
+        self.assertEqual(merged[0]['url'], stored_row[4])
+        self.assertEqual(buy_options._projection['s1_bluey'],
+                         {'source': 'active_offers', 'stored': 1})
+
+    def test_neon_projection_serves_etsy_offer_as_etsy(self):
+        from api import active_offers
+
+        class Conn:
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+
+        listing_id = '1841151202'
+        stored_row = (
+            listing_id,
+            'Bluey 2024 Limited Edition 2-Coin and minisheet collection - bingo',
+            179.10, 10.50,
+            f'https://www.etsy.com/listing/{listing_id}/bluey-2024-limited-edition-2-coin-and',
+            'etsy',
+        )
+        with mock.patch.dict(os.environ, {'DATABASE_URL': 'postgresql://example/bluey'}), \
+                mock.patch.object(active_offers, 'connect', return_value=Conn()), \
+                mock.patch.object(active_offers, 'current_offers', return_value=[stored_row]):
+            options, _ = buy_options.get_buy_options(
+                's1_impressions_2coin_privy_minisheet_bingo',
+                '2024 Bluey limited edition 2 coin minisheet collection Bingo')
+        merged = [o for o in options if o.get('offer_source') == 'active_offers']
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]['retailer_id'], 'etsy')
+        self.assertEqual(merged[0]['name'], 'Etsy')
+        self.assertEqual(merged[0]['price'], 179.10)
+        self.assertEqual(merged[0]['postage'], 10.50)
+
     def test_priced_options_sort_before_link_only(self):
         options, _ = buy_options.get_buy_options('s1_bluey', '2024 Bluey Dollarbuck Bluey')
         seen_link_only = False
@@ -39,6 +89,53 @@ class TestBuyOptions(unittest.TestCase):
                 seen_link_only = True
             else:
                 self.assertFalse(seen_link_only, 'priced option after a link-only option')
+
+    def test_ebay_manual_item_override_is_honoured(self):
+        manual = {'76604959': {'ebay': {
+            'price': 191.53, 'checkedAt': time.time(),
+            'url': 'https://www.ebay.com.au/itm/820389839352',
+        }}}
+        retailer = next(r for r in legacy.RETAILERS if r['id'] == 'ebay')
+        option = buy_options._fallback(retailer, '2026 Bluey three coin PNC', '76604959', manual)[0]
+        self.assertEqual(option['price'], 191.53)
+        self.assertFalse(option['link_only'])
+        self.assertIn('itm/820389839352', option['url'])
+        self.assertEqual(option['price_type'], 'asking')
+
+    def test_ebay_manual_stale_price_falls_back_to_link_only(self):
+        manual = {'76604959': {'ebay': {
+            'price': 191.53, 'checkedAt': time.time() - 8 * 24 * 3600,
+            'url': 'https://www.ebay.com.au/itm/820389839352',
+        }}}
+        retailer = next(r for r in legacy.RETAILERS if r['id'] == 'ebay')
+        option = buy_options._fallback(retailer, '2026 Bluey three coin PNC', '76604959', manual)[0]
+        self.assertIsNone(option['price'])
+        self.assertTrue(option['link_only'])
+
+    def test_manual_asking_row_carries_subtitle_and_free_postage(self):
+        # A live Buy It Now row keeps its own label and a real delivered total.
+        manual = {'s1_impressions_pnc_silver': {'ebay': {
+            'price': 2799.98, 'postage': 0, 'checkedAt': time.time(),
+            'subtitle': 'Live Buy It Now · checked 2026-11-27',
+            'url': 'https://www.ebay.com.au/itm/167880929655',
+        }}}
+        retailer = next(r for r in legacy.RETAILERS if r['id'] == 'ebay')
+        option = buy_options._fallback(retailer, '2024 Bluey silver proof PNC', 's1_impressions_pnc_silver', manual)[0]
+        self.assertEqual(option['price'], 2799.98)
+        self.assertEqual(option['postage'], 0.0)
+        self.assertEqual(option['subtitle'], 'Live Buy It Now · checked 2026-11-27')
+        self.assertFalse(option['link_only'])
+        self.assertIn('itm/167880929655', option['url'])
+
+    def test_ebay_search_link_entry_is_not_used(self):
+        manual = {'s1_bluey': {'ebay': {
+            'price': None, 'available': True,
+            'url': 'https://www.ebay.com.au/sch/i.html?_nkw=x&LH_BIN=1',
+        }}}
+        retailer = next(r for r in legacy.RETAILERS if r['id'] == 'ebay')
+        option = buy_options._fallback(retailer, '2024 Bluey', 's1_bluey', manual)[0]
+        self.assertTrue(option['link_only'])
+        self.assertIn('sch/i.html', option['url'])
 
     def test_manual_override_takes_priority(self):
         manual = {'s1_bluey': {'coinxchange_buy': {
@@ -162,8 +259,186 @@ class TestBuyOptions(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertEqual(cached, second)
 
+    def test_tracking_response_uses_paginated_ebay_only_path(self):
+        options = [{
+            'retailer_id': 'ebay', 'name': 'eBay', 'price': 12.5,
+            'title': '2024 Bluey Dollarbuck coin',
+            'url': 'https://www.ebay.com.au/itm/123456',
+        }]
+        with mock.patch.object(legacy, '_ebay_live_tracking_options',
+                               return_value=(options, False)) as tracker:
+            options, complete = buy_options.get_buy_options(
+                's1_bluey', '2024 Bluey Dollarbuck coin', tracking=True)
+        self.assertFalse(complete)
+        self.assertEqual(len(options), 1)
+        self.assertEqual(options[0]['retailer_id'], 'ebay')
+        self.assertEqual(options[0]['url'], 'https://www.ebay.com.au/itm/123456')
+        tracker.assert_called_once()
+
+    def test_tracking_discovery_paginates_and_accepts_complete_empty_variants(self):
+        retailer = next(r for r in legacy.RETAILERS if r['id'] == 'ebay')
+        first = [
+            {'price': 5 + i / 100, 'title': '2024 Bluey $1 Dollarbucks Uncirculated Coin',
+             'url': f'https://www.ebay.com.au/itm/{100000 + i}', 'subtitle': 'Uncirculated'}
+            for i in range(200)
+        ]
+        last = [{'price': 9.0, 'title': '2024 Bluey $1 Dollarbucks Uncirculated Coin',
+                 'url': 'https://www.ebay.com.au/itm/100200', 'subtitle': 'Uncirculated'}]
+
+        def page(query, limit=200, offset=0, sort='price'):
+            if query != '2024 $1 Bluey Dollarbucks uncirculated':
+                return [], 0, True
+            return (first, 201, True) if offset == 0 else (last, 201, True)
+
+        with mock.patch.object(legacy, '_ebay_browse_search_page', side_effect=page):
+            options, complete = legacy._ebay_live_tracking_options(
+                retailer, '2024 $1 Bluey Dollarbuck coin uncirculated', 's1_bluey')
+        self.assertTrue(complete)
+        self.assertEqual(len(options), 201)
+        self.assertEqual(options[-1]['url'], 'https://www.ebay.com.au/itm/100200')
+
+    def test_tracking_discovery_fails_closed_on_a_failed_page(self):
+        retailer = next(r for r in legacy.RETAILERS if r['id'] == 'ebay')
+        with mock.patch.object(legacy, '_ebay_browse_search_page', return_value=([], None, False)):
+            options, complete = legacy._ebay_live_tracking_options(
+                retailer, '2024 $1 Bluey Dollarbuck coin uncirculated', 's1_bluey')
+        self.assertEqual(options, [])
+        self.assertFalse(complete)
+
+    def test_tracking_discovery_rejects_wrong_quantity_and_mixed_variants(self):
+        retailer = next(r for r in legacy.RETAILERS if r['id'] == 'ebay')
+        valid = {'price': 12.0, 'title': '2024 Bluey $1 Dollarbucks Uncirculated Coin',
+                 'url': 'https://www.ebay.com.au/itm/100001'}
+        bundle = {'price': 20.0, 'title': '2 x 2024 Bluey $1 Dollarbucks Coins',
+                  'url': 'https://www.ebay.com.au/itm/100002'}
+        mixed = {'price': 30.0, 'title': '2024 and 2026 Bluey Bingo mixed coin lot',
+                 'url': 'https://www.ebay.com.au/itm/100003'}
+        with mock.patch.object(legacy, '_ebay_browse_search_page',
+                               return_value=([valid, bundle, mixed], 3, True)):
+            options, complete = legacy._ebay_live_tracking_options(
+                retailer, '2024 $1 Bluey Dollarbucks coin', 's1_bluey')
+        self.assertTrue(complete)
+        self.assertEqual([o['url'] for o in options], [valid['url']])
+
     def test_unknown_coin_is_rejected(self):
         self.assertNotIn('does_not_exist', legacy.COIN_BY_ID)
+
+
+class TestLedgerBlockedPanel(unittest.TestCase):
+    """The public panel is scraper-driven, so the ledger has to gate it."""
+
+    SOLD = '167655058993'
+    LIVE = '116555000111'
+
+    def setUp(self):
+        buy_options._cache.clear()
+        buy_options._blocked.update(
+            {'ids': frozenset(), 'fetchedAt': 0.0, 'retryAt': 0.0, 'error': None})
+
+    def _options(self):
+        return [
+            {'retailer_id': 'ebay', 'name': 'eBay', 'price': 8.45,
+             'title': '2024 Bluey Dollarbuck single coin',
+             'url': f'https://www.ebay.com.au/itm/{self.SOLD}', 'postage': 0.0},
+            {'retailer_id': 'ebay', 'name': 'eBay', 'price': 12.95,
+             'title': '2024 Bluey Dollarbuck single coin',
+             'url': f'https://www.ebay.com.au/itm/{self.LIVE}', 'postage': 0.0},
+        ]
+
+    def _panel(self, database_url='postgresql://example/bluey'):
+        def fake_scrape(retailer, keywords, coin_id):
+            return [dict(o) for o in self._options()] if retailer.get('id') == 'ebay' else []
+
+        env = {'DATABASE_URL': database_url} if database_url else {}
+        with mock.patch.dict(os.environ, env, clear=False), \
+                mock.patch.object(buy_options, '_scrape', side_effect=fake_scrape), \
+                mock.patch.object(buy_options, '_fallback', return_value=[]):
+            if not database_url:
+                os.environ.pop('DATABASE_URL', None)
+            return buy_options.get_buy_options('s1_bluey', '2024 Bluey Dollarbuck Bluey')[0]
+
+    @staticmethod
+    def _ids(options):
+        return [buy_options._listing_key(o.get('url'))[1] for o in options
+                if buy_options._listing_key(o.get('url'))]
+
+    def test_confirmed_sold_id_is_dropped_and_live_id_retained(self):
+        with mock.patch.object(buy_options, '_fetch_blocked_ids',
+                               return_value=frozenset({self.SOLD})):
+            options = self._panel()
+        self.assertNotIn(self.SOLD, self._ids(options))
+        self.assertIn(self.LIVE, self._ids(options))
+
+    def test_missing_url_leaves_the_panel_unchanged(self):
+        baseline = self._panel(database_url=None)
+        self.assertEqual(buy_options._blocked['error'], 'no_database_url')
+        self.assertEqual(buy_options._blocked['ids'], frozenset())
+        self.assertIn(self.SOLD, self._ids(baseline))
+        self.assertIn(self.LIVE, self._ids(baseline))
+
+    def test_database_error_fails_open_with_the_same_panel(self):
+        baseline = self._panel(database_url=None)
+        buy_options._cache.clear()
+        buy_options._blocked.update(
+            {'ids': frozenset(), 'fetchedAt': 0.0, 'retryAt': 0.0, 'error': None})
+        with mock.patch.object(buy_options, '_fetch_blocked_ids',
+                               side_effect=RuntimeError('ledger down')):
+            options = self._panel()
+        self.assertEqual(self._ids(baseline), self._ids(options))
+        self.assertEqual(buy_options._blocked['error'], 'RuntimeError')
+
+    def test_blocked_set_is_cached_across_calls(self):
+        with mock.patch.object(buy_options, '_fetch_blocked_ids',
+                               return_value=frozenset({self.SOLD})) as fetch, \
+                mock.patch.dict(os.environ, {'DATABASE_URL': 'postgresql://example/bluey'}):
+            first = buy_options._blocked_listing_ids()
+            second = buy_options._blocked_listing_ids()
+        self.assertEqual(first, frozenset({self.SOLD}))
+        self.assertEqual(second, first)
+        fetch.assert_called_once()
+
+    def test_cached_blocked_set_survives_a_later_database_error(self):
+        with mock.patch.object(buy_options, '_fetch_blocked_ids',
+                               return_value=frozenset({self.SOLD})), \
+                mock.patch.dict(os.environ, {'DATABASE_URL': 'postgresql://example/bluey'}):
+            buy_options._blocked_listing_ids()
+            buy_options._blocked['fetchedAt'] -= buy_options.BLOCKED_TTL + 1
+            with mock.patch.object(buy_options, '_fetch_blocked_ids',
+                                   side_effect=RuntimeError('ledger down')):
+                still_blocked = buy_options._blocked_listing_ids()
+        self.assertEqual(still_blocked, frozenset({self.SOLD}))
+
+    def test_ledger_status_reports_the_applied_set(self):
+        self.assertEqual(buy_options.ledger_status(),
+                         {'source': 'listings', 'blocked': 0, 'error': None})
+        with mock.patch.object(buy_options, '_fetch_blocked_ids',
+                               return_value=frozenset({self.SOLD})), \
+                mock.patch.dict(os.environ, {'DATABASE_URL': 'postgresql://example/bluey'}):
+            buy_options._blocked_listing_ids()
+        self.assertEqual(buy_options.ledger_status(),
+                         {'source': 'listings', 'blocked': 1, 'error': None})
+
+    def test_ledger_read_sets_a_transaction_local_timeout(self):        # Neon's pooled endpoint rejects `options=-c statement_timeout=` as a
+        # startup parameter; the timeout has to be a statement after connect.
+        calls = []
+
+        class Cursor:
+            def fetchall(self):
+                return [(TestLedgerBlockedPanel.SOLD,),
+                        (TestLedgerBlockedPanel.LIVE,)]
+
+        class Conn:
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def execute(self, sql, params=None):
+                calls.append(sql)
+                return Cursor()
+
+        with mock.patch('psycopg.connect', return_value=Conn()) as connect:
+            ids = buy_options._fetch_blocked_ids('postgresql://pooled/bluey')
+        self.assertEqual(ids, frozenset({self.SOLD, self.LIVE}))
+        self.assertNotIn('options', connect.call_args.kwargs)
+        self.assertTrue(any('statement_timeout' in sql for sql in calls))
 
 
 class TestQueryVariants(unittest.TestCase):
@@ -175,8 +450,7 @@ class TestQueryVariants(unittest.TestCase):
         import re
         queries = [legacy.COIN_BY_ID[coin_id]['search']] + legacy._query_variants(coin_id)
         for query in queries:
-            tokens = set(re.findall(r'[a-z0-9]+', query.lower()))
-            allow = 'till' in tokens and '2026' in tokens
+            allow = legacy._allow_coloured(query, coin_id)
             if legacy._coinxchange_title_matches(title, legacy._browse_keywords(query), allow):
                 return True
         return False
@@ -274,6 +548,97 @@ class TestQueryVariants(unittest.TestCase):
         self.assertEqual(len(rows), 2)  # primary 'x' plus the one variant for this coin id
         with mock.patch.object(prices, '_scrape_coinxchange', return_value=None):
             self.assertIsNone(prices._scrape_coinxchange_all(coin))
+
+    def test_impressions_pnc_titles_allow_coloured_proof_wording(self):
+        # Sellers write 'Coloured' on Impressions proof PNCs even though the
+        # catalogue query omits it. The proof and pnc groups still apply.
+        title = 'PRESALE 2026 Bluey The Heelers $2 Coloured Proof PNC Limited Edition /200'
+        self.assertTrue(
+            legacy._coinxchange_title_matches(title, 'Heelers Proof PNC',
+                                              allow_coloured=True))
+        self.assertTrue(
+            legacy._coinxchange_title_matches(title, 'Heelers Proof PNC coloured'))
+        self.assertFalse(
+            legacy._coinxchange_title_matches(title, 'Heelers Proof PNC'))
+
+    def test_variants_do_not_admit_silver_variant(self):
+        # 'Heelers Proof PNC' must not match the silver proof PNC.
+        title = 'Bluey: The Heelers Silver Proof Limited Edition PNC 700 ONLY'
+        self.assertFalse(
+            legacy._coinxchange_title_matches(title, 'Heelers Proof PNC',
+                                              allow_coloured=True))
+        self.assertFalse(
+            legacy._coinxchange_title_matches(title, 'Bluey Heelers Proof PNC',
+                                              allow_coloured=True))
+
+    def test_impressions_boxed_set_quantity(self):
+        boxed = 'Bluey 2026 $2 Coin Minisheet Collection Limited-Edition Boxed Set 5 Presale /500'
+        self.assertEqual(legacy._coinxchange_quantity(boxed), 5)
+        query = 'Bluey minisheet collection boxed set of 5'
+        self.assertEqual(legacy._coinxchange_quantity(query), 5)
+        self.assertTrue(
+            legacy._coinxchange_title_matches(boxed, query, allow_coloured=True))
+        self.assertFalse(
+            legacy._coinxchange_title_matches(
+                boxed, 'Heelers Proof PNC', allow_coloured=True))
+
+    def test_new_impressions_products_have_variants(self):
+        for variant in ('Heelers Proof PNC', 'Bluey Heelers Proof PNC'):
+            self.assertIn(variant, legacy.QUERY_VARIANTS['76604950'])
+        for variant in ('Bluey 2-coin PNC', 'Bluey $1 $2 2 coin PNC'):
+            self.assertIn(variant, legacy.QUERY_VARIANTS['76604956'])
+        for variant in ('Bluey boxed set of 5 minisheet collection',
+                        'Bluey minisheet collection boxed set of 5'):
+            self.assertIn(variant, legacy.QUERY_VARIANTS['76604957'])
+        for variant in ('Bluey three coin PNC', 'Bluey 3-coin PNC',
+                        'Bluey 3 coin PNC'):
+            self.assertIn(variant, legacy.QUERY_VARIANTS['76604959'])
+        for variant in ('Bingo 2-coin PNC', 'Bingo $1 $2 2 coin PNC'):
+            self.assertIn(variant, legacy.QUERY_VARIANTS['76605600'])
+
+    def test_pair_titles_are_bundles_and_rejected(self):
+        # 'Pair - ... $2 Coin' is two separate $2 covers, not the $1+$2 2-coin
+        # PNC (76605600) even though quantity('pair') == quantity('2-coin').
+        title = 'Pair - 2026 Bluey & Bingo PNC $2 Coin Hooray For Real Life'
+        self.assertFalse(
+            legacy._coinxchange_title_matches(title, 'Bingo 2-coin PNC',
+                                              allow_coloured=True))
+
+    def test_year_less_variant_rejects_wrong_year_title(self):
+        # Seller variants omit the year ('Bluey 2-coin PNC'); a 2024 title
+        # must not land on a 2026 product. Titles without a year still pass.
+        wrong = 'Bluey 2024 Limited Edition 2-Coin Postal Numismatic Cover (PNC)'
+        right = '2026 Bluey $1 and $2 Limited-Edition 2-Coin Postal Numismatic Cover (PNC)'
+        noyear = 'Bluey Limited Edition 2-Coin Postal Numismatic Cover (PNC)'
+        self.assertFalse(
+            legacy._coinxchange_title_matches(wrong, 'Bluey 2-coin PNC',
+                                              allow_coloured=True,
+                                              expected_years={'2026'}))
+        self.assertTrue(
+            legacy._coinxchange_title_matches(right, 'Bluey 2-coin PNC',
+                                              allow_coloured=True,
+                                              expected_years={'2026'}))
+        self.assertTrue(
+            legacy._coinxchange_title_matches(noyear, 'Bluey 2-coin PNC',
+                                              allow_coloured=True,
+                                              expected_years={'2026'}))
+
+    def test_live_options_excludes_wrong_year_for_2026_product(self):
+        retailer = {r['id']: r for r in legacy.RETAILERS}['ebay']
+        listings = [
+            {'price': 199.99, 'postage': 0.0,
+             'title': 'Bluey 2024 Limited Edition 2-Coin Postal Numismatic Cover (PNC)',
+             'url': 'https://www.ebay.com.au/itm/wrongyear'},
+            {'price': 225.0, 'postage': 0.0,
+             'title': '2026 Bluey $1 and $2 Limited-Edition 2-Coin Postal Numismatic Cover (PNC)',
+             'url': 'https://www.ebay.com.au/itm/rightyear'},
+        ]
+        keywords = legacy.COIN_BY_ID['76604956']['search']
+        with mock.patch.object(legacy, '_ebay_browse_search', return_value=listings):
+            options = legacy._ebay_live_options(retailer, keywords, '76604956')
+        self.assertEqual(len(options), 1)
+        self.assertEqual(options[0]['price'], 225.0)
+        self.assertTrue(options[0]['url'].startswith('https://www.ebay.com.au/itm/rightyear'))
 
 
 class TestCatalogueParity(unittest.TestCase):
@@ -435,20 +800,27 @@ class TestBargainLandedPrice(unittest.TestCase):
         self.assertIsNone(no_median['discount_pct'])
 
     def test_market_median_requires_a_real_sample(self):
+        # Median is recomputed from delivered totals (sale_price + shipping).
+        # Stored median_price is item-only and no longer returned directly.
+        _kw = '2027 $1 Bluey Cricket coloured uncirculated coin'
+        def _mk(products):
+            return {'median_price': 30.0, 'matched_results': len(products), 'products': [
+                {'title': _kw, 'sale_price': pr, 'shipping_price': sh} for pr, sh in products
+            ]}
         sales = {'coins': {
-            'thick': {'median_price': 30.0, 'matched_results': 5},
-            'thin':  {'median_price': 30.0, 'matched_results': 2},
-            'none':  {'median_price': None, 'matched_results': 9},
+            's4_cricket_unc': _mk([(28.0, 2.0), (29.0, 2.0), (30.0, 2.0)]),
+            's1_bluey': _mk([(28.0, 2.0), (29.0, 1.0)]),
         }}
         with tempfile.TemporaryDirectory() as d:
             path = os.path.join(d, 'sales.json')
             with open(path, 'w', encoding='utf-8') as f:
                 json.dump(sales, f)
             with mock.patch.object(legacy, 'MANUAL_EBAY_SALES_FILE', path):
-                self.assertEqual(legacy._market_median('thick'), 30.0)
-                self.assertIsNone(legacy._market_median('thin'))
-                self.assertIsNone(legacy._market_median('none'))
-                self.assertIsNone(legacy._market_median('missing'))
+                with mock.patch.object(legacy, '_cache', {}):
+                    with mock.patch.object(legacy, 'CACHE_FILE', '/tmp/nonexistent-cache.json'):
+                        self.assertEqual(legacy._market_median('s4_cricket_unc'), 31.0)
+                        self.assertIsNone(legacy._market_median('s1_bluey'))
+                        self.assertIsNone(legacy._market_median('missing'))
 
     def test_live_offer_carries_landed_price_and_bargain_flag(self):
         retailer = {r['id']: r for r in legacy.RETAILERS}['ebay']
@@ -471,20 +843,24 @@ class TestBargainLandedPrice(unittest.TestCase):
     def test_market_median_excludes_bundles_and_lots_for_s1_bluey(self):
         # Raw s1_bluey sample in ebay_cache.json has 24 products with mean ~$44.67
         # and median ~$12.95 because it contains 10-coin sets ($64-$130), rolls ($110),
-        # and bags of 20. Excluding those bundles leaves genuine single-coin sales
-        # ($8.90, $9.50, $9.99, $12.00) with a median of $9.75.
+        # and bags of 20. Excluding those bundles leaves genuine single-coin sales.
+        # With the 2026-11-24 verified ledger batch the file holds 25 s1_bluey rows;
+        # the surviving delivered sample is 5 singles ($8.45, $9.50, $9.99,
+        # $8.90+$1.50 postage, $12.00) with median $9.99. Bundles stay excluded
+        # by the $60 window and title matcher; the median moved down on a larger
+        # genuine sample, not up on bundle inflation.
         med = legacy._market_median('s1_bluey')
         self.assertIsNotNone(med)
-        self.assertEqual(med, 9.75)
+        self.assertEqual(med, 9.99)
         self.assertLess(med, 12.95)
 
     def test_bargain_detection_rejects_false_bargain_from_bundle_skew(self):
         # With the unpruned median ($12.95), an ask of $10.00 (landed $10.00)
         # would be falsely flagged as a bargain (10.00 <= 12.95 * 0.85 = 11.0075).
-        # Against the clean median ($9.75), $10.00 is correctly rejected,
+        # Against the clean delivered median ($9.99), $10.00 is correctly rejected,
         # while a genuine bargain at $7.50 is recognized.
         clean_median = legacy._market_median('s1_bluey')
-        self.assertEqual(clean_median, 9.75)
+        self.assertEqual(clean_median, 9.99)
 
         false_bargain = legacy._deal_fields(10.0, 0.0, clean_median)
         self.assertFalse(false_bargain['is_bargain'])

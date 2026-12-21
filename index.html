@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com/gsi/client https://appleid.cdn-apple.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com; connect-src 'self' https://accounts.google.com/gsi/ https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.google.com; frame-src https://accounts.google.com/gsi/; img-src 'self' data: https://accounts.google.com/ https://*.google-analytics.com https://*.googletagmanager.com;">
 <title>Blueycoin — Complete Bluey Coins Value Guide & Collector Tracker (2024–2027)</title>
 <meta name="keywords" content="Bluey coins, Bluey coin values, Bluey dollarbucks, Royal Australian Mint Bluey, Bluey coin price guide, rare Bluey coins, Bluey till coins, 2024 Bluey dollarbuck, Bluey coin frames, Bluey coin checklist">
-<meta name="description" content="Track 76 Bluey collectibles, including coins and stamps, with official Royal Australian Mint issue figures, market evidence, eBay sold prices, and a collection dashboard.">
+<meta name="description" content="Track 84 Bluey collectibles, including coins and stamps, with official Royal Australian Mint issue figures, market evidence, eBay sold prices, and a collection dashboard.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" id="canonical-url" href="https://blueyco.in/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -134,7 +134,8 @@
     // Static canonical/og-url above covers crawlers without JS; this only
     // keeps preview deployments self-referential in the browser.
     try {
-      var origin = window.location.origin + '/';
+      // Product pages live at /coin/<slug>, so keep the path, not just the origin.
+      var origin = window.location.origin + window.location.pathname;
       var isProd = /blueyco\.in$/.test(window.location.hostname);
       if (!isProd) {
         var c = document.getElementById('canonical-url');
@@ -163,7 +164,8 @@
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha512-CQBWl4fJHWbryGE+Pc7UAxWMUMNMWzWxF4SQo9CgkJIN1kx6djDQZjh3Y8SZ1d+6I+1zze6Z7kHXO7q3UyZAWw==" crossorigin="anonymous"></script>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
 
 <style>
   /* Fonts load via <link> above for faster first paint; no @import. */
@@ -1678,6 +1680,76 @@
         stroke-linejoin: round;
       }
     }
+  /* Product pages (/coin/<slug>): one card, previous / next, built for phones first. */
+  .card-title-link { color: inherit; text-decoration: none; }
+  .card-title-link:hover, .card-title-link:focus-visible { text-decoration: underline; }
+  body.product-mode main > :not(#coin-page) { display: none !important; }
+  body.product-mode .skip-link { display: none; }
+  .coin-page { max-width: 560px; margin: 0 auto; padding: 14px 12px 110px; }
+  .coin-page-crumbs { font-size: .85rem; color: var(--slate); margin: 0 2px 10px; }
+  .coin-page-crumbs a { color: var(--navy); font-weight: 600; }
+  .coin-page-nav { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: stretch; margin: 0 0 12px; }
+  .coin-page-nav-bottom { margin: 14px 0 0; }
+  .coin-page-step { display: flex; flex-direction: column; gap: 2px; min-height: 48px; padding: 9px 11px; border-radius: 14px; background: var(--white); border: 1px solid var(--border); color: var(--text); text-decoration: none; box-shadow: var(--shadow); }
+  .coin-page-step.next { text-align: right; align-items: flex-end; }
+  .coin-page-step .dir { font-weight: 800; font-size: .9rem; color: var(--navy); }
+  .coin-page-step .name { font-size: .76rem; line-height: 1.25; color: var(--slate); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .coin-page-step:active { transform: translateY(1px); }
+  .coin-page-pos { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: .78rem; color: var(--slate); min-width: 0; }
+  .coin-page-pos select { max-width: 112px; font-size: .78rem; padding: 6px 4px; border-radius: 10px; border: 1px solid var(--border); background: var(--white); color: var(--text); }
+  .coin-page .coin-card { width: 100%; max-width: none; }
+  .coin-page h1.card-title { font-size: 1.3rem; margin: 0; }
+  .coin-page-static h1 { font-family: 'Fredoka', sans-serif; font-size: 1.3rem; color: #1e3152; margin: 4px 0 10px; }
+  .coin-page-static img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: contain; border-radius: 14px; background: var(--white); }
+  .coin-page-static dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: .9rem; margin: 12px 0; }
+  .coin-page-static dt { font-weight: 700; color: var(--navy); }
+  .coin-page-static dd { margin: 0; }
+  @media (min-width: 720px) { .coin-page { max-width: 640px; padding-top: 24px; } }
+  /* Coin tree: bare coins in release order. Each design is a tile: the coin
+     itself (transparent PNG, no plate or shadow), its finish and mintage, and
+     every variant of the design on a labelled rail underneath. Tapping a coin
+     flips it to the obverse. Packaging products stay in the price grid. */
+  .coin-tree-section { padding-top: 22px; }
+  .coin-tree { display: grid; gap: 18px; }
+  .tree-release { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 16px; box-shadow: var(--shadow); }
+  .tree-release-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; }
+  .tree-release-title { font-family: 'Fredoka', sans-serif; font-size: 1.2rem; margin: 0; color: #1e3152; }
+  .tree-release-count { font-size: .74rem; color: var(--slate); }
+  .tree-release-desc { font-size: .8rem; line-height: 1.45; color: var(--slate); margin: 5px 0 13px; max-width: 74ch; }
+  .coin-family-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr)); gap: 10px; align-items: start; }
+  .coin-family-grid.single { grid-template-columns: minmax(0, 560px); }
+  .coin-family-wrap { background: var(--white); border: 1px solid #f2ebde; border-radius: 15px; padding: 10px 12px 11px; align-self: start; transition: border-color .18s ease, box-shadow .18s ease; }
+  .coin-family-wrap:hover, .coin-family-wrap:focus-within { border-color: #e2d5bd; box-shadow: 0 5px 16px rgba(30, 49, 82, .07); }
+  .coin-family { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; align-items: center; }
+  .coin-stage { width: 104px; height: 104px; display: flex; align-items: center; justify-content: center; }
+  .coin-disc { position: relative; width: 100%; height: 100%; border: 0; padding: 0; background: none; cursor: pointer; perspective: 700px; -webkit-tap-highlight-color: transparent; }
+  .coin-flip { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.35, .1, .25, 1); }
+  .coin-disc.flipped .coin-flip { transform: rotateY(180deg); }
+  .coin-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .coin-face img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .18s ease; }
+  .coin-disc:hover .coin-face img, .coin-disc:focus-visible .coin-face img { transform: scale(1.035); }
+  .coin-face.back { transform: rotateY(180deg); }
+  .coin-meta { min-width: 0; }
+  .coin-family-title { font-family: 'Fredoka', sans-serif; font-size: 1rem; line-height: 1.2; margin: 0 0 2px; color: #1e3152; }
+  .coin-family-title a { color: inherit; text-decoration: none; }
+  .coin-family-title a:hover, .coin-family-title a:focus-visible { text-decoration: underline; }
+  .coin-family-sub { font-size: .75rem; color: var(--slate); margin: 0; }
+  .coin-family-mintage { font-size: .75rem; color: #2b7b74; font-weight: 700; margin: 3px 0 0; }
+  .coin-variants { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+  .variant-chip { width: 72px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+  .variant-disc { width: 54px; height: 54px; flex: none; }
+  .variant-label { font-size: .66rem; font-weight: 700; color: var(--navy); line-height: 1.15; text-decoration: none; min-height: 2.3em; display: flex; align-items: center; justify-content: center; }
+  .variant-label:hover, .variant-label:focus-visible { text-decoration: underline; }
+  .variant-mintage { font-size: .63rem; color: var(--slate); line-height: 1.2; min-height: 2.4em; display: flex; align-items: flex-start; justify-content: center; }
+  .more-links { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+  .more-links a { display: block; padding: 12px 14px; border-radius: 12px; background: var(--white); border: 1px solid var(--border); color: var(--navy); font-weight: 700; text-decoration: none; }
+  .mobile-dock-btn[aria-current="page"] { color: var(--orange); }
+  @media (max-width: 720px) {
+    .view-tabs { display: none; }
+    .hero { padding: 26px 18px 30px; }
+    .nav-toggle { display: none; }
+  }
+  @media (min-width: 720px) { .coin-family { grid-template-columns: 118px minmax(0, 1fr); } .coin-stage { width: 118px; height: 118px; } .coin-variants { gap: 8px 12px; } .coin-family-grid.single .coin-family-wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; } .coin-family-grid.single .coin-variants { margin: 0; padding: 2px 2px 2px 14px; border-top: 0; border-left: 1px dashed var(--border); } }
 </style>
     <!-- Agentic Discovery & Catalogs -->
     <link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog">
@@ -1687,7 +1759,7 @@
 <body>
 
 <!-- New Blueycoin Navigation -->
-<a class="skip-link" href="#dashboard">Skip to collection</a>
+<a class="skip-link" href="#coin-tree">Skip to the coins</a>
 <header class="nav" id="site-header">
   <div class="nav-inner">
     <a href="/" class="logo">Blueycoin</a>
@@ -1701,14 +1773,11 @@
       </button>
     </div>
     <nav class="nav-links" id="site-nav" aria-label="Primary">
-      <a href="#dashboard">Collection</a>
-      <a href="#all-coins">Price Guide</a>
-      <a href="#shop">Frames</a>
-      <a href="#stories">Collector stories</a>
-      <a href="#events">Community & Events</a>
-      <a href="#faq">FAQ</a>
-      <a href="/ballot/">Ballot guide</a>
-      <a href="/distributors/">Distributors</a>
+      <a href="/#coin-tree">Coin tree</a>
+      <a href="/#all-coins">Prices</a>
+      <a href="/#dashboard">My collection</a>
+      <a href="/#shop">Frames</a>
+      <a href="/#more">More</a>
     </nav>
   </div>
 </header>
@@ -1717,27 +1786,25 @@
 <main id="main-content">
 <section class="hero">
   <div style="max-width: 720px; margin: 0 auto;">
-      <h1>Track every Bluey collectible in one place</h1>
-    <p>Tick off what you own, check what coins have actually sold for, and display your set in a handmade frame.</p>
+      <h1>Every Bluey coin, and what it's worth</h1>
+    <p>Follow each release from the plain coin to the silver proof: how many were made, and what each one sells for now.</p>
     <div class="hero-actions">
-      <a href="#dashboard" class="btn-primary">
-        Start your collection
-      </a>
-      <a href="#shop" class="btn-hero-secondary">Shop display frames</a>
+      <a href="#coin-tree" class="btn-primary">Explore the coin tree</a>
+      <a href="#all-coins" class="btn-hero-secondary">Search prices</a>
     </div>
     <div class="hero-meta">
-      <span data-catalogue-count>76</span> tracked products · official mintages and product images
+      <span data-catalogue-count>Bluey</span> tracked products · official mintages and product images
     </div>
   </div>
 </section>
 
 <!-- View tabs: the page is split into a collection view and a price view -->
 <nav class="view-tabs" role="tablist" aria-label="Choose a view">
-  <button class="view-tab on" type="button" role="tab" id="tab-collection" data-view="collection" aria-controls="view-collection" aria-selected="true">My collection</button>
-  <button class="view-tab" type="button" role="tab" id="tab-prices" data-view="prices" aria-controls="view-prices" aria-selected="false" tabindex="-1">Coin prices</button>
+  <button class="view-tab on" type="button" role="tab" id="tab-prices" data-view="prices" aria-controls="view-prices" aria-selected="true">Coins &amp; prices</button>
+  <button class="view-tab" type="button" role="tab" id="tab-collection" data-view="collection" aria-controls="view-collection" aria-selected="false" tabindex="-1">My collection</button>
 </nav>
 
-<div class="view-panel" id="view-collection" role="tabpanel" aria-labelledby="tab-collection">
+<div class="view-panel" id="view-collection" role="tabpanel" aria-labelledby="tab-collection" hidden>
 <!-- Interactive Dashboard (Hero Feature) -->
 <section id="dashboard" class="dashboard-section">
   <div class="dashboard-card">
@@ -1749,7 +1816,7 @@
 
       <div class="dashboard-stats">
         <div class="stat">
-          <div class="stat-value" id="owned-count">0 of 76 types</div>
+          <div class="stat-value" id="owned-count">Your collection</div>
           <div class="stat-label">Items owned</div>
         </div>
         <div class="stat">
@@ -1837,6 +1904,7 @@
       <option value="series1_november">2024 Bluey Impressions</option>
       <option value="series2">2025 Christmas</option>
       <option value="series3">2026 Bluey collection</option>
+      <option value="impressions2026">2026 Bluey Impressions</option>
       <option value="series4">2027 Cricket</option>
     </select>
 
@@ -1893,7 +1961,12 @@
 
 </div>
 
-<div class="view-panel" id="view-prices" role="tabpanel" aria-labelledby="tab-prices" hidden>
+<div class="view-panel" id="view-prices" role="tabpanel" aria-labelledby="tab-prices">
+<section id="coin-tree" class="section coin-tree-section" aria-labelledby="coin-tree-heading">
+  <h2 id="coin-tree-heading" class="section-title">The Bluey coin tree</h2>
+  <p class="page-sub">Every Bluey coin in release order, face first. Tap a coin to flip it to the obverse. Each design shows its finish and mintage, with every coloured, privy, chase, AlBr proof and silver proof variant on the rail underneath it. The 2024 Dollarbucks are split into the June coloured trio and the September release, because their artwork is different. Tap through for value, recent sales and where to buy. Prefer a list? See <a href="/coins">every Bluey coin and collectable in one index</a>.</p>
+  <div id="coin-tree-body" class="coin-tree"></div>
+</section>
 <!-- Answer Engine Optimization (AEO) Collector Summary Capsule -->
 <section class="section" style="padding-top: 0; padding-bottom: 0;" aria-label="Bluey Coin Collector Quick Summary">
   <div class="aeo-summary-capsule">
@@ -1926,7 +1999,7 @@
       </div>
       <div class="aeo-stat-item">
         <span class="aeo-stat-label">Tracked Products</span>
-        <span class="aeo-stat-value"><span data-catalogue-count>76</span> Items</span>
+        <span class="aeo-stat-value"><span data-catalogue-count>Bluey</span> Items</span>
         <span class="aeo-stat-sub">Coins, stamps and covers</span>
       </div>
     </div>
@@ -1936,7 +2009,7 @@
 <section id="all-coins" class="section">
   <div class="all-coins-intro">
     <h2 class="section-title">Bluey coin price guide</h2>
-    <p class="page-sub">Recent sold records inform current prices. Older matched eBay sales remain visible as history, not current value. Compare them with active dealer asking listings in Where to Buy.</p>
+    <p class="page-sub">Estimated values use matching sales from the past 90 days where available, including stated postage. Estimates based on older sales are labelled.</p>
   </div>
 
   <div class="collector-guide-strip" aria-label="Kid-friendly guide to collecting Bluey coins">
@@ -1965,6 +2038,7 @@
     <button class="tab-btn" data-series="series1_november">2024 Bluey Impressions</button>
     <button class="tab-btn" data-series="series2">2025 Christmas</button>
     <button class="tab-btn" data-series="series3">2026 Bluey collection</button>
+    <button class="tab-btn" data-series="impressions2026">2026 Bluey Impressions</button>
     <button class="tab-btn" data-series="series4">2027 Cricket</button>
   </div>
 
@@ -2302,7 +2376,8 @@ function applyFrameFilters() {
     const card = document.createElement('div');
     card.className = 'frame-card' + (isOwned ? ' frame-owned' : '');
     const media = frame.image
-      ? `<img class="frame-photo" src="${frame.image}" alt="${frame.imageAlt}"
+      ? `<img class="frame-photo" src="${_webpSrc(frame.image)}" alt="${frame.imageAlt}"
+                onerror="this.onerror=null;this.src='${frame.image}'"
                 loading="lazy" decoding="async" width="640" height="400">`
       : `<div class="frame-nophoto">
            <div style="font-size:1.6rem; margin-bottom:4px;">🖼️</div>
@@ -2512,21 +2587,44 @@ window.showDesignModal = showDesignModal;
 // =============================================
 
 const MAX_QTY = 99;
+// 2026 Impressions coins are keyed by their AusPost product number. Entries saved under the old ids move across.
+const LEGACY_COIN_IDS = {
+  s3_impressions_pnc_sleepytime: '76604949',
+  s3_impressions_heelers_proof_pnc: '76604950',
+  s3_impressions_heelers_silver_pnc: '76604951',
+  s3_impressions_pnc_bluey_1_2: '76604956',
+  s3_impressions_2coin_minisheet_boxed5: '76604957',
+  s3_impressions_heelers_proof_2coin_minisheet: '76604958',
+  s3_impressions_pnc_3coin: '76604959',
+  s3_impressions_pnc_bingo_1_2: '76605600',
+};
+function currentCoinId(id) {
+  return LEGACY_COIN_IDS[id] || id;
+}
+function remapCoinIds(raw) {
+  const out = {};
+  for (const [id, value] of Object.entries(raw || {})) {
+    const key = currentCoinId(id);
+    out[key] = out[key] || value;
+  }
+  return out;
+}
 function normalizeQtyMap(raw) {
   const clean = {};
   if (raw && typeof raw === 'object') {
-    for (const [id, value] of Object.entries(raw)) {
-      if (!/^[a-z0-9_]{1,64}$/.test(id)) continue;
+    for (const [rawId, value] of Object.entries(raw)) {
+      if (!/^[a-z0-9_]{1,64}$/.test(rawId)) continue;
+      const id = currentCoinId(rawId);
       const qty = value === true ? 1 : (Number.isInteger(value) ? value : 0);
       if (qty < 1) continue;
-      clean[id] = Math.min(MAX_QTY, qty);
+      clean[id] = Math.min(MAX_QTY, Math.max(clean[id] || 0, qty));
     }
   }
   return clean;
 }
 let collection = normalizeQtyMap(JSON.parse(localStorage.getItem('blueycoin_collection') || '{}'));
-let wishlist   = JSON.parse(localStorage.getItem('blueycoin_wishlist') || '{}');
-let swapOffer  = JSON.parse(localStorage.getItem('blueycoin_swap_offer') || '{}');
+let wishlist   = remapCoinIds(JSON.parse(localStorage.getItem('blueycoin_wishlist') || '{}'));
+let swapOffer  = remapCoinIds(JSON.parse(localStorage.getItem('blueycoin_swap_offer') || '{}'));
 let swapProfile = null;
 let authUser = null;
 let authSyncTimer = null;
@@ -2611,9 +2709,9 @@ async function finishAuth(data, options = {}) {
   const remoteData = remote.data || {};
   // Merge local browser data into the account so signing in never loses a collection.
   ['collection', 'wishlist', 'swapOffer'].forEach(key => {
-    collection = key === 'collection' ? { ...(remoteData[key] || {}), ...collection } : collection;
-    if (key === 'wishlist') wishlist = { ...(remoteData[key] || {}), ...wishlist };
-    if (key === 'swapOffer') swapOffer = { ...(remoteData[key] || {}), ...swapOffer };
+    collection = key === 'collection' ? normalizeQtyMap({ ...(remoteData[key] || {}), ...collection }) : collection;
+    if (key === 'wishlist') wishlist = remapCoinIds({ ...(remoteData[key] || {}), ...wishlist });
+    if (key === 'swapOffer') swapOffer = remapCoinIds({ ...(remoteData[key] || {}), ...swapOffer });
   });
   localStorage.setItem('blueycoin_collection', JSON.stringify(collection));
   localStorage.setItem('blueycoin_wishlist', JSON.stringify(wishlist));
@@ -2903,7 +3001,7 @@ function renderSwapMatches(errorMessage = '') {
 }
 
 // Collection list state; kept at module level because price cards re-render the list.
-const DASH_SERIES_ORDER = ['series1_june', 'series1_september', 'series1_november', 'series2', 'series3', 'series4'];
+const DASH_SERIES_ORDER = ['series1_june', 'series1_september', 'series1_november', 'series2', 'series3', 'impressions2026', 'series4'];
 const dashState = { filter: 'all', query: '', open: new Set(), seeded: false };
 
 function _dashGroups() {
@@ -3017,7 +3115,7 @@ function _dashRow(coin) {
     thumb.decoding = 'async';
     thumb.width = 48; thumb.height = 48;
     thumb.alt = '';
-    thumb.src = image.src;
+    _applyImg(thumb, image.src);
   } else {
     thumb = el('div', 'dash-thumb dash-thumb-empty', '🪙');
     thumb.setAttribute('aria-hidden', 'true');
@@ -3336,10 +3434,24 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 
 
+<div class="view-panel" id="view-more" role="region" aria-labelledby="more-heading" hidden>
+<section id="more" class="section more-section">
+  <h2 id="more-heading" class="section-title">More from Blueycoin</h2>
+  <ul class="more-links">
+    <li><a href="#shop">Display frames</a></li>
+    <li><a href="#stories">Collector stories</a></li>
+    <li><a href="#events">Community &amp; events</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="/ballot/">Ballot guide</a></li>
+    <li><a href="/distributors/">Distributors</a></li>
+    <li><a href="/blog/">Blog</a></li>
+  </ul>
+</section>
 <section id="stories" class="section collector-stories" aria-labelledby="stories-heading">
   <h2 id="stories-heading" class="section-title">Collector stories</h2>
   <p class="page-sub">Release notes and collecting details, checked against Royal Australian Mint and Australia Post publications.</p>
   <div class="story-grid">
+    <article class="story-card"><p class="story-kicker">2026 Bluey Impressions - Release 1</p><h3>Impressions 2026: prices and cover quantities</h3><p>Release 1 went on sale online only at 8:30am AEDT on 23 November 2026, with eight confirmed products from $65 to $315 and cover quantities from 150 to 3,500. Quantities shown are covers produced, never coin mintages.</p><a href="/blog/impressions-2026/">Read the Release 1 guide</a></article>
     <article class="story-card"><p class="story-kicker">2026 - $2 collection</p><h3>What comes in the Bluey folder and five-coin set?</h3><p>The tube contains five episode coins: Rain, Sleepytime, Camping, Baby Race and Granny Mobile. The folder has two extra spaces for the coloured Bluey and Bingo till coins, found separately in change at selected Australia Post stores. Each tube has a one-in-ten chance of containing the special-coloured Sleepytime coin.</p><a href="https://www.ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection" target="_blank" rel="noopener noreferrer">Royal Australian Mint release details</a></article>
     <article class="story-card"><p class="story-kicker">Collector guide - special insert</p><h3>How to identify the coloured Sleepytime coin</h3><p>The special-coloured Sleepytime coin is randomly packed in the 2026 five-coin tube; it is not a separate Mint retail issue. An unopened tube keeps the one-in-ten chance unknown. Once opened, inspect the Sleepytime coin and record the coloured version as the insert variant if present. The Mint publishes the odds, not a separate issue quantity for this variant.</p><a href="https://auspost.com.au/shop/product/bluey-folder-and-tube-set-2336501int" target="_blank" rel="noopener noreferrer">Australia Post set contents and odds</a></article>
     <article class="story-card"><p class="story-kicker">2024 Bluey Impressions</p><h3>Impressions 2024: minisheet collections and PNCs</h3><p>Australia Post’s Impressions 2024 catalogue listed ten Bluey Limited-Edition 2-Coin and Minisheet Collections (200 singles of each design, plus 100 slipcase sets holding all ten collections), and four limited-edition Bluey PNCs with cover quantities of 3,000 (coloured-coin), 1,300 (2-coin), 700 (3-coin) and 150 (silver-proof prestige). The coins on these covers are the original 2024 $1 releases, so each card shows its cover production quantity; the issued quantity lives on the original coin products.</p><a href="https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf" target="_blank" rel="noopener noreferrer">Australia Post Impressions 2024 catalogue</a></article>
@@ -3357,121 +3469,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <h2 id="events-heading" class="section-title">Community & Coin Shows</h2>
   <p class="page-sub">Discover upcoming Australian coin and stamp fairs, official Mint mobile press locations, and where collectors meet to swap Bluey Dollarbucks.</p>
 
-  <div class="events-grid">
-    <!-- Melbourne Money Expo -->
-    <article class="event-card">
-      <div class="event-badge-row">
-        <span class="event-pill pill-anda">🏛️ ANDA National Tour</span>
-        <span class="event-city">Melbourne, VIC</span>
-      </div>
-      <h3 class="event-title">Melbourne Money Expo</h3>
-      <div class="event-when">📅 7–8 February 2026</div>
-      <div class="event-venue">📍 Malvern Town Hall / Banquet Hall, High St, Malvern VIC</div>
-      <p class="event-desc">Australia's flagship early-year coin and stamp show. Over 30 leading numismatic dealers offering buying, selling, and appraisals.</p>
-      <div class="event-perks">
-        ✨ <strong>Expo Highlights:</strong> Royal Australian Mint mobile press attendance, Perth Mint specials, and exclusive Melbourne Privy Mark coins.
-      </div>
-      <div class="event-footer">
-        <span class="event-entry">Gold coin donation</span>
-        <a href="https://anda.com.au" target="_blank" rel="noopener noreferrer" class="event-link">Official ANDA details ↗</a>
-      </div>
-    </article>
-
-    <!-- Hobart Money Expo -->
-    <article class="event-card">
-      <div class="event-badge-row">
-        <span class="event-pill pill-anda">🏛️ ANDA National Tour</span>
-        <span class="event-city">Hobart, TAS</span>
-      </div>
-      <h3 class="event-title">Hobart Money Expo</h3>
-      <div class="event-when">📅 11–12 April 2026</div>
-      <div class="event-venue">📍 Wrest Point Hotel Casino, Sandy Bay TAS</div>
-      <p class="event-desc">Tasmania's premier coin, banknote, and stamp event. Interstate dealers attend with rare decimal coins, bullion, and postal covers.</p>
-      <div class="event-perks">
-        ✨ <strong>Expo Highlights:</strong> Free on-site collection appraisals and rare postal numismatic covers.
-      </div>
-      <div class="event-footer">
-        <span class="event-entry">Gold coin donation</span>
-        <a href="https://anda.com.au" target="_blank" rel="noopener noreferrer" class="event-link">Official ANDA details ↗</a>
-      </div>
-    </article>
-
-    <!-- Brisbane Money Expo -->
-    <article class="event-card">
-      <div class="event-badge-row">
-        <span class="event-pill pill-anda">🏛️ ANDA National Tour</span>
-        <span class="event-city">Brisbane, QLD</span>
-      </div>
-      <h3 class="event-title">Brisbane Money Expo</h3>
-      <div class="event-when">📅 11–12 July 2026</div>
-      <div class="event-venue">📍 Queensland Sport & Athletics Centre (QSAC), Nathan QLD (Gate B)</div>
-      <p class="event-desc">Queensland's biggest annual numismatic fair. Fantastic family turnout with active trading of Bluey Dollarbucks and decimal sets.</p>
-      <div class="event-perks">
-        ✨ <strong>Expo Highlights:</strong> Exclusive Brisbane privy-marked releases, dealer swap tables, and bullion stands.
-      </div>
-      <div class="event-footer">
-        <span class="event-entry">Gold coin entry</span>
-        <a href="https://anda.com.au" target="_blank" rel="noopener noreferrer" class="event-link">Official ANDA details ↗</a>
-      </div>
-    </article>
-
-    <!-- Boronia Money Expo -->
-    <article class="event-card">
-      <div class="event-badge-row">
-        <span class="event-pill pill-special">⭐ Special 1-Day Fair</span>
-        <span class="event-city">Boronia, VIC</span>
-      </div>
-      <h3 class="event-title">Boronia Money Expo</h3>
-      <div class="event-when">📅 23 August 2026 (Sunday 10am–4pm)</div>
-      <div class="event-venue">📍 Boronia Mall, Dorset Square, Boronia VIC</div>
-      <p class="event-desc">A bustling single-day suburban coin and stamp fair. Well known for accessible entry-level buying, folder-filling, and friendly club tables.</p>
-      <div class="event-perks">
-        ✨ <strong>Expo Highlights:</strong> Free valuations, club trading tables, and wide selection of Australian decimal coin cards.
-      </div>
-      <div class="event-footer">
-        <span class="event-entry">Gold coin donation</span>
-        <a href="https://anda.com.au" target="_blank" rel="noopener noreferrer" class="event-link">Official ANDA details ↗</a>
-      </div>
-    </article>
-
-    <!-- Perth Money Expo -->
-    <article class="event-card">
-      <div class="event-badge-row">
-        <span class="event-pill pill-anda">🏛️ ANDA National Tour</span>
-        <span class="event-city">Perth, WA</span>
-      </div>
-      <h3 class="event-title">Perth Money Expo</h3>
-      <div class="event-when">📅 5–6 September 2026</div>
-      <div class="event-venue">📍 South Perth Community Hall, South Perth WA</div>
-      <p class="event-desc">Western Australia's headline numismatic gathering featuring local and national dealers, Perth Mint collectors, and stamp specialists.</p>
-      <div class="event-perks">
-        ✨ <strong>Expo Highlights:</strong> Australia Post & Perth Mint official attendance with limited show-special product issues.
-      </div>
-      <div class="event-footer">
-        <span class="event-entry">Gold coin entry</span>
-        <a href="https://anda.com.au" target="_blank" rel="noopener noreferrer" class="event-link">Official ANDA details ↗</a>
-      </div>
-    </article>
-
-    <!-- Sydney Money Expo -->
-    <article class="event-card">
-      <div class="event-badge-row">
-        <span class="event-pill pill-anda">🏛️ ANDA National Tour</span>
-        <span class="event-city">Sydney, NSW</span>
-      </div>
-      <h3 class="event-title">Sydney Money Expo</h3>
-      <div class="event-when">📅 14–15 November 2026</div>
-      <div class="event-venue">📍 Wentworth Park Sporting Complex, Glebe NSW</div>
-      <p class="event-desc">The premier end-of-year national show. Huge attendance from all Australian mints, dealers, postal numismatic cover specialists, and auctioneers.</p>
-      <div class="event-perks">
-        ✨ <strong>Expo Highlights:</strong> Australia Post daily limited-edition PNC releases, live RAM coin-striking press, and official expo show specials.
-      </div>
-      <div class="event-footer">
-        <span class="event-entry">Gold coin donation</span>
-        <a href="https://anda.com.au" target="_blank" rel="noopener noreferrer" class="event-link">Official ANDA details ↗</a>
-      </div>
-    </article>
-  </div>
+  <p>Check the <a href="https://anda.com.au" target="_blank" rel="noopener noreferrer">ANDA website</a> for current show dates and locations.</p>
 
   <!-- Regular Regional Fairs, Online Clubs & Show Tips -->
   <div class="community-columns">
@@ -3590,9 +3588,11 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
   </div>
 </section>
+</div>
 </main>
 
 <footer id="site-footer">
+  <a href="/coins">All coins and collectables</a><br><br>
   eBay AU completed-sale search links · Current eBay asking-price links · Prices in AUD · Not financial advice · Built for collectors<br><br>
   <small>Some links on this site are affiliate links through the eBay Partner Network (EPN). We may earn a commission if you make a purchase through these links, at no extra cost to you.</small><br><br>
   <small>Blueycoin is an independent, fan-run collector guide and price tracker. It is not affiliated with, endorsed by, sponsored by, or associated with Ludo Studio, BBC Studios, the Australian Broadcasting Corporation (ABC), or the Royal Australian Mint.</small><br><br>
@@ -3613,13 +3613,13 @@ window.COINS = [
   { id: 's1_proof_coloured', series: 'series1_september', name: '2024 Bluey $1 Dollarbuck AlBr Coloured Proof', keywords: '2024 bluey dollarbucks coloured proof', denomination: 1, year: 2024, mintage: 5000, productCode: '11624', issueQuantity: 5000, mintPrice: 50, color: true, marketLow: 150, marketHigh: 300, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
   { id: 's1_10_coin_folder_set', series: 'series1_september', name: '2024 Bluey $1 10-Coin Tube & Folder Set · Sealed', keywords: 'folder tube 2024 set sealed unopened', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Unlimited mintage', mintPrice: 29, marketLow: 45, marketHigh: 95, productCode: '11448', issueQuantity: 157500, ramProductName: '$1 Uncirculated Ten-Coin Collection - Bluey Dollarbucks', collectionVariants: [{ label: 'State 1: Sealed tube (mystery)', detail: 'Unopened ten-coin tube with a 1-in-10 chance of containing the special-coloured coin.' }, { label: 'State 2: Opened tube (base set)', detail: 'Opened tube containing the standard ten uncirculated coins without the coloured variant.' }, { label: 'State 3: Complete set with hit', detail: 'Complete set with the rare 1-in-10 coloured coin included.' }], collectionNote: 'State 1 of 3 (Sealed Mystery): Unopened tube and folder. Contains 10 uncirculated coins in a sealed tube, with an unopened 1-in-10 mystery chance of discovering the rare coloured variant.', sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
   { id: 's1_10_coin_folder_opened', series: 'series1_september', name: '2024 Bluey $1 10-Coin Tube & Folder Set · Opened', keywords: 'folder tube 2024 set opened', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Unlimited mintage', mintPrice: 29, marketLow: 30, marketHigh: 55, productCode: '11448', issueQuantity: 157500, ramProductName: '$1 Uncirculated Ten-Coin Collection - Bluey Dollarbucks', collectionNote: 'State 2 of 3 (Opened Base Set): The same RAM product 11448 with the tube opened and 10 standard uncirculated coins loose from the folder (without the 1-in-10 lucky coin). Greatest volume produced; most accessible entry.', sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
-  { id: 's1_coloured_insert_variant', series: 'series1_september', name: '2024 Bluey $1 10-Coin Tube & Folder Set · with Chase Coin', keywords: 'bluey 2024 coloured special variant tube folder set', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Derived scarcity: ~15,750 coins (1-in-10 hit from 157,500 tube sets)', derivedScarcity: 15750, derivedBase: 157500, derivedScarcityLabel: '~15,750 coins (1-in-10 hit from 157,500 tube sets)', productCode: '31961', issueQuantity: 15750, mintPrice: 29, color: true, marketLow: 180, marketHigh: 250, collectionNote: 'State 3 of 3 (Complete with Lucky Coin): Complete folder set including the rare 1-in-10 coloured coin (RAM product code 31961, 15,750 produced, almost twice as rare as the 30,000 carded coloured coins!). Highly sought after.', sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
+  { id: 's1_coloured_insert_variant', series: 'series1_september', name: '2024 Bluey $1 10-Coin Tube & Folder Set · with Coloured Bluey Coin', keywords: 'bluey 2024 coloured special variant tube folder set', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Derived scarcity: ~15,750 coins (1-in-10 hit from 157,500 tube sets)', derivedScarcity: 15750, derivedBase: 157500, derivedScarcityLabel: '~15,750 coins (1-in-10 hit from 157,500 tube sets)', productCode: '31961', issueQuantity: 15750, mintPrice: 29, color: true, marketLow: 180, marketHigh: 250, collectionNote: 'State 3 of 3 (Complete with Lucky Coin): Complete folder set including the rare 1-in-10 coloured coin (RAM product code 31961, 15,750 produced, almost twice as rare as the 30,000 carded coloured coins!). Highly sought after.', sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
   { id: 's0_2020_stamp_pack', series: 'series1_september', name: '2020 Bluey MyStamps Pack', keywords: '2020 Bluey MyStamps stamp pack Australia Post 1515510', denomination: null, year: 2020, mintage: null, mintageLabel: 'Stamp print quantity unpublished', mintPrice: 15.5, productCode: '1515510', color: '#5279a8', marketLow: 200, marketHigh: 350, sourceUrl: 'https://www.bbcstudios.com.au/news/bluey-stamps-pre-schoolers-delight', sourceLabel: 'BBC Studios stamp release details ↗' },
   { id: 's1_auspost_stamp_pack', series: 'series1_september', name: '2024 Bluey MyStamps Pack', keywords: '2024 Bluey MyStamps house shaped stamp pack Australia Post', denomination: null, year: 2024, mintage: null, mintageLabel: 'Stamp print quantity unpublished', mintPrice: 21, color: '#5279a8', marketLow: 25, marketHigh: 45, sourceUrl: 'https://www.bluey.tv/blog/the-bluey-dollarbuck-coin-collection-and-stamp-pack-have-arrived-at-australia-post/', sourceLabel: 'Australia Post stamp issue details ↗' },
   { id: 's1_impressions_pnc_colour', series: 'series1_november', name: '2024 Bluey Limited-Edition $1 AlBr Coloured Coin PNC', keywords: '2024 Bluey limited edition AlBr coloured coin PNC', denomination: 1, year: 2024, mintage: null, mintageLabel: '3,000 covers produced', productCode: '11450', issueQuantity: 3000, ramProductName: '$1 Coloured Uncirculated Coin – Bluey Dollarbucks – PNC', mintPrice: 80, color: true, marketLow: 120, marketHigh: 220, collectionNote: 'Coin is the original RAM 2024 $1 AlBr coloured uncirculated coin; RAM records 5,000 struck for this PNC issue (product 11450). Covers produced 3,000 per Impressions 2024; cover 190 × 110 mm.', sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
   { id: 's1_impressions_pnc_2coin', series: 'series1_november', name: '2024 Bluey Limited-Edition $1 AlBr 2-Coin PNC', keywords: '2024 Bluey limited edition AlBr 2 coin PNC', denomination: 1, year: 2024, mintage: null, mintageLabel: '1,300 covers produced', issueQuantity: 1300, mintPrice: 100, color: true, marketLow: 150, marketHigh: 280, collectionNote: 'Coins: RAM 2024 $1 AlBr coloured uncirculated coin and RAM 2024 $1 AlBr uncirculated coin (original releases); cover 230 × 162 mm.', sourceUrl: 'https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf', sourceLabel: 'Australia Post Impressions 2024 catalogue ↗' },
   { id: 's1_impressions_pnc_3coin', series: 'series1_november', name: '2024 Bluey Limited-Edition $1 AlBr 3-Coin PNC', keywords: '2024 Bluey limited edition AlBr 3 coin PNC envelope privy', denomination: 1, year: 2024, mintage: null, mintageLabel: '700 covers produced', issueQuantity: 700, mintPrice: 120, color: true, marketLow: 200, marketHigh: 400, collectionNote: 'Coins: RAM 2024 $1 AlBr coloured uncirculated coin, RAM 2024 $1 AlBr uncirculated coin and RAM 2024 $1 AlBr envelope privy mark uncirculated coin (original releases); cover 230 × 162 mm.', sourceUrl: 'https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf', sourceLabel: 'Australia Post Impressions 2024 catalogue ↗' },
-  { id: 's1_impressions_pnc_silver', series: 'series1_november', name: '2024 Bluey Limited-Edition $1 Silver Coloured Proof Prestige PNC', keywords: '2024 Bluey limited edition silver coloured proof prestige PNC', denomination: 1, year: 2024, mintage: null, mintageLabel: '150 covers produced', productCode: '11645', issueQuantity: 150, mintPrice: 190, color: true, marketLow: 600, marketHigh: 1200, collectionNote: 'Coin is the original RAM 2024 $1 fine silver coloured proof coin (total mintage 2,650 across the standalone proof and this prestige PNC); cover 190 × 110 mm.', sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
+  { id: 's1_impressions_pnc_silver', series: 'series1_november', name: '2024 Bluey Limited-Edition $1 Silver Coloured Proof Prestige PNC', keywords: '2024 Bluey limited edition silver coloured proof prestige PNC', denomination: 1, year: 2024, mintage: null, mintageLabel: '150 covers produced', productCode: '11645', issueQuantity: 150, mintPrice: 190, color: true, marketLow: 600, marketHigh: 1200, estimateSource: 'asking', askingEstimate: { lowest: 2799.98, seller: 'panelvanhq', delivery: 0, captured: '27 Nov 2026' }, collectionNote: 'Coin is the original RAM 2024 $1 fine silver coloured proof coin (total mintage 2,650 across the standalone proof and this prestige PNC); cover 190 × 110 mm.', sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
   { id: 's1_impressions_2coin_privy_minisheet_bluey', series: 'series1_november', name: '2024 Bluey Limited-Edition $1 2-Coin and Minisheet Collection - Bluey', keywords: '2024 Bluey limited edition 2 coin minisheet collection Bluey', denomination: 1, year: 2024, mintage: null, mintageLabel: '200 collections produced', issueQuantity: 200, mintPrice: 70, color: false, marketLow: null, marketHigh: null, collectionNote: 'Each 2-Coin and Minisheet Collection includes the design’s 2024 $1 uncirculated coin and $1 privy mark uncirculated coin (original September releases, unlimited mintage), a metallic gold MyStamps minisheet and a metallic gold MyStamp affixed to the cover (190 × 110 mm), as listed in Impressions 2024.', sourceUrl: 'https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf', sourceLabel: 'Australia Post Impressions 2024 catalogue ↗' },
   { id: 's1_impressions_2coin_privy_minisheet_heelers', series: 'series1_november', name: '2024 Bluey Limited-Edition $1 2-Coin and Minisheet Collection - The Heelers', keywords: '2024 Bluey limited edition 2 coin minisheet collection Heelers', denomination: 1, year: 2024, mintage: null, mintageLabel: '200 collections produced', issueQuantity: 200, mintPrice: 70, color: false, marketLow: null, marketHigh: null, collectionNote: 'Each 2-Coin and Minisheet Collection includes the design’s 2024 $1 uncirculated coin and $1 privy mark uncirculated coin (original September releases, unlimited mintage), a metallic gold MyStamps minisheet and a metallic gold MyStamp affixed to the cover (190 × 110 mm), as listed in Impressions 2024.', sourceUrl: 'https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf', sourceLabel: 'Australia Post Impressions 2024 catalogue ↗' },
   { id: 's1_impressions_2coin_privy_minisheet_blueybingofriends', series: 'series1_november', name: '2024 Bluey Limited-Edition $1 2-Coin and Minisheet Collection - Bluey, Bingo & Friends', keywords: '2024 Bluey limited edition 2 coin minisheet collection Bluey Bingo Friends', denomination: 1, year: 2024, mintage: null, mintageLabel: '200 collections produced', issueQuantity: 200, mintPrice: 70, color: false, marketLow: null, marketHigh: null, collectionNote: 'Each 2-Coin and Minisheet Collection includes the design’s 2024 $1 uncirculated coin and $1 privy mark uncirculated coin (original September releases, unlimited mintage), a metallic gold MyStamps minisheet and a metallic gold MyStamp affixed to the cover (190 × 110 mm), as listed in Impressions 2024.', sourceUrl: 'https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf', sourceLabel: 'Australia Post Impressions 2024 catalogue ↗' },
@@ -3635,50 +3635,50 @@ window.COINS = [
   { id: 's1_coloured_heelers', series: 'series1_june', name: '2024 Bluey Heeler Family $1 AlBr Coloured Uncirculated', keywords: '2024 heelers coloured uncirculated', denomination: 1, year: 2024, mintage: 30000, mintageLabel: '30,000 mintage ceiling (5,000 carded / 25,000 in sets)', issueQuantity: 5000, mintPrice: 20, color: true, marketLow: 35, marketHigh: 75, productCode: '11370', sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
   { id: 's1_coloured_grannies', series: 'series1_june', name: '2024 Bluey Grannies $1 AlBr Coloured Uncirculated', keywords: '2024 grannies coloured uncirculated', denomination: 1, year: 2024, mintage: 30000, mintageLabel: '30,000 mintage ceiling (5,000 carded / 25,000 in sets)', issueQuantity: 5000, mintPrice: 20, color: true, marketLow: 40, marketHigh: 85, productCode: '11371', sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
   { id: 's1_three_coin_set', series: 'series1_june', name: '2024 Bluey $1 Dollarbuck Three-Coin Set', keywords: '2024 bluey dollarbucks three coin set coloured', denomination: 1, year: 2024, mintage: 30000, mintPrice: 55, color: true, marketLow: 120, marketHigh: 220, productCode: '11368', issueQuantity: 25000, ramProductName: '$1 Coloured Uncirculated Three-Coin Set - Bluey Dollarbucks', sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
-  { id: 's1_card_bluey', series: 'series1_september', name: '2024 Bluey $1 Privy Mark Card', keywords: '2024 bluey privy mark coin in card', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Unlimited mintage', productCode: '11428', issueQuantity: 7250, mintPrice: 10, color: false, marketLow: 15, marketHigh: 30, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
-  { id: 's1_card_heelers', series: 'series1_september', name: '2024 Bluey Heeler Family $1 Privy Mark Card', keywords: '2024 heelers privy mark coin in card', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Unlimited mintage', productCode: '11429', issueQuantity: 7250, mintPrice: 10, color: false, marketLow: 15, marketHigh: 30, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
-  { id: 's1_card_bingo', series: 'series1_september', name: '2024 Bluey Bingo $1 Privy Mark Card', keywords: '2024 bingo privy mark coin in card', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Unlimited mintage', productCode: '11430', issueQuantity: 7250, mintPrice: 10, color: false, marketLow: 15, marketHigh: 30, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
-  { id: 's1_card_muffinsocks', series: 'series1_september', name: '2024 Bluey Muffin & Socks $1 Privy Mark Card', keywords: '2024 muffin socks privy mark coin in card', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Unlimited mintage', productCode: '11431', issueQuantity: 7250, mintPrice: 10, color: false, marketLow: 15, marketHigh: 30, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
-  { id: 's1_card_stripes', series: 'series1_september', name: '2024 Bluey Stripe, Trixie & Nana $1 Privy Mark Card', keywords: '2024 stripe trixie nana privy mark coin in card', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Unlimited mintage', productCode: '11432', issueQuantity: 7250, mintPrice: 10, color: false, marketLow: 15, marketHigh: 30, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
-  { id: 's1_card_radfrisky', series: 'series1_september', name: '2024 Bluey Uncle Rad & Frisky $1 Privy Mark Card', keywords: '2024 rad frisky privy mark coin in card', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Unlimited mintage', productCode: '11433', issueQuantity: 7250, mintPrice: 10, color: false, marketLow: 15, marketHigh: 30, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
-  { id: 's1_card_blueyfriends', series: 'series1_september', name: '2024 Bluey & Friends $1 Privy Mark Card', keywords: '2024 bluey friends privy mark coin in card', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Unlimited mintage', productCode: '11434', issueQuantity: 7250, mintPrice: 10, color: false, marketLow: 15, marketHigh: 30, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
-  { id: 's1_card_blueybingofriends', series: 'series1_september', name: '2024 Bluey, Bingo & Friends $1 Privy Mark Card', keywords: '2024 bluey bingo friends privy mark coin in card', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Unlimited mintage', productCode: '11435', issueQuantity: 7252, mintPrice: 10, color: false, marketLow: 15, marketHigh: 30, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
-  { id: 's1_card_mumdad', series: 'series1_september', name: '2024 Bluey Chilli & Bandit $1 Privy Mark Card', keywords: '2024 mum dad chilli bandit privy mark coin in card', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Unlimited mintage', productCode: '11436', issueQuantity: 7250, mintPrice: 10, color: false, marketLow: 15, marketHigh: 30, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
-  { id: 's1_card_grannies', series: 'series1_september', name: '2024 Bluey Grannies $1 Privy Mark Card', keywords: '2024 grannies privy mark coin in card', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Unlimited mintage', productCode: '11437', issueQuantity: 7250, mintPrice: 10, color: false, marketLow: 15, marketHigh: 30, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
+  { id: 's1_card_bluey', series: 'series1_september', name: '2024 Bluey $1 Privy Mark Card', keywords: '2024 bluey privy mark coin in card', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Unlimited mintage', productCode: '11428', issueQuantity: 7250, productionTotal: 21250, productionTotalNote: '7,250 in the 2023–24 privy card (11428) + 6,500 in the 2024–25 envelope-privy PNC (11428) + 7,500 in the 2023–24 PNC (11635).', mintPrice: 10, color: false, marketLow: 15, marketHigh: 30, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
+  { id: 's1_card_heelers', series: 'series1_september', name: '2024 Bluey Heeler Family $1 Privy Mark Card', keywords: '2024 heelers privy mark coin in card', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Unlimited mintage', productCode: '11429', issueQuantity: 7250, productionTotal: 20250, productionTotalNote: '7,250 in the 2023–24 privy card (11429) + 6,500 in the 2024–25 envelope-privy PNC (11429) + 6,500 in the 2023–24 PNC (11636).', mintPrice: 10, color: false, marketLow: 15, marketHigh: 30, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
+  { id: 's1_card_bingo', series: 'series1_september', name: '2024 Bluey Bingo $1 Privy Mark Card', keywords: '2024 bingo privy mark coin in card', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Unlimited mintage', productCode: '11430', issueQuantity: 7250, productionTotal: 20250, productionTotalNote: '7,250 in the 2023–24 privy card (11430) + 6,500 in the 2024–25 envelope-privy PNC (11430) + 6,500 in the 2023–24 PNC (11637).', mintPrice: 10, color: false, marketLow: 15, marketHigh: 30, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
+  { id: 's1_card_muffinsocks', series: 'series1_september', name: '2024 Bluey Muffin & Socks $1 Privy Mark Card', keywords: '2024 muffin socks privy mark coin in card', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Unlimited mintage', productCode: '11431', issueQuantity: 7250, productionTotal: 20250, productionTotalNote: '7,250 in the 2023–24 privy card (11431) + 6,500 in the 2024–25 envelope-privy PNC (11431) + 6,500 in the 2023–24 PNC (11638).', mintPrice: 10, color: false, marketLow: 15, marketHigh: 30, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
+  { id: 's1_card_stripes', series: 'series1_september', name: '2024 Bluey Stripe, Trixie & Nana $1 Privy Mark Card', keywords: '2024 stripe trixie nana privy mark coin in card', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Unlimited mintage', productCode: '11432', issueQuantity: 7250, productionTotal: 20250, productionTotalNote: '7,250 in the 2023–24 privy card (11432) + 6,500 in the 2024–25 envelope-privy PNC (11432) + 6,500 in the 2023–24 PNC (11640).', mintPrice: 10, color: false, marketLow: 15, marketHigh: 30, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
+  { id: 's1_card_radfrisky', series: 'series1_september', name: '2024 Bluey Uncle Rad & Frisky $1 Privy Mark Card', keywords: '2024 rad frisky privy mark coin in card', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Unlimited mintage', productCode: '11433', issueQuantity: 7250, productionTotal: 20250, productionTotalNote: '7,250 in the 2023–24 privy card (11433) + 6,500 in the 2024–25 envelope-privy PNC (11433) + 6,500 in the 2023–24 PNC (11639).', mintPrice: 10, color: false, marketLow: 15, marketHigh: 30, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
+  { id: 's1_card_blueyfriends', series: 'series1_september', name: '2024 Bluey & Friends $1 Privy Mark Card', keywords: '2024 bluey friends privy mark coin in card', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Unlimited mintage', productCode: '11435', issueQuantity: 7252, productionTotal: 20252, productionTotalNote: '7,252 in the 2023–24 privy card (11435) + 6,500 in the 2024–25 envelope-privy PNC (11435) + 6,500 in the 2023–24 PNC (11642).', mintPrice: 10, color: false, marketLow: 15, marketHigh: 30, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
+  { id: 's1_card_blueybingofriends', series: 'series1_september', name: '2024 Bluey, Bingo & Friends $1 Privy Mark Card', keywords: '2024 bluey bingo friends privy mark coin in card', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Unlimited mintage', productCode: '11434', issueQuantity: 7250, productionTotal: 20250, productionTotalNote: '7,250 in the 2023–24 privy card (11434) + 6,500 in the 2024–25 envelope-privy PNC (11434) + 6,500 in the 2023–24 PNC (11641).', mintPrice: 10, color: false, marketLow: 15, marketHigh: 30, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
+  { id: 's1_card_mumdad', series: 'series1_september', name: '2024 Bluey Chilli & Bandit $1 Privy Mark Card', keywords: '2024 mum dad chilli bandit privy mark coin in card', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Unlimited mintage', productCode: '11436', issueQuantity: 7250, productionTotal: 20250, productionTotalNote: '7,250 in the 2023–24 privy card (11436) + 6,500 in the 2024–25 envelope-privy PNC (11436) + 6,500 in the 2023–24 PNC (11643).', mintPrice: 10, color: false, marketLow: 15, marketHigh: 30, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
+  { id: 's1_card_grannies', series: 'series1_september', name: '2024 Bluey Grannies $1 Privy Mark Card', keywords: '2024 grannies privy mark coin in card', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Unlimited mintage', productCode: '11437', issueQuantity: 7250, productionTotal: 20250, productionTotalNote: '7,250 in the 2023–24 privy card (11437) + 6,500 in the 2024–25 envelope-privy PNC (11437) + 6,500 in the 2023–24 PNC (11644).', mintPrice: 10, color: false, marketLow: 15, marketHigh: 30, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
   // Series 1 September PNCs — Australia Post Stamp Bulletin 391 & RAM 2023–24 Annual Report Appendix D Table 13
-  { id: 's1_pnc_bluey', series: 'series1_september', name: '2024 Bluey $1 PNC', keywords: '2024 bluey pnc postal numismatic cover envelope privymark 11635', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Coin mintage unlimited; 7,500 covers produced', issueQuantity: 7500, productCode: '11635', mintPrice: 25.95, color: false, marketLow: 35, marketHigh: 50, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
-  { id: 's1_pnc_family', series: 'series1_september', name: '2024 Bluey Heeler Family $1 PNC', keywords: '2024 bluey family heeler pnc envelope privymark 11636', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Coin mintage unlimited; 6,500 covers produced', issueQuantity: 6500, productCode: '11636', mintPrice: 25.95, color: false, marketLow: 35, marketHigh: 50, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
-  { id: 's1_pnc_bingo', series: 'series1_september', name: '2024 Bluey Bingo $1 PNC', keywords: '2024 bingo pnc postal numismatic cover envelope privymark 11637', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Coin mintage unlimited; 6,500 covers produced', issueQuantity: 6500, productCode: '11637', mintPrice: 25.95, color: false, marketLow: 35, marketHigh: 65, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
-  { id: 's1_pnc_muffinsocks', series: 'series1_september', name: '2024 Bluey Muffin & Socks $1 PNC', keywords: '2024 muffin socks pnc envelope privymark 11638', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Coin mintage unlimited; 6,500 covers produced', issueQuantity: 6500, productCode: '11638', mintPrice: 25.95, color: false, marketLow: 35, marketHigh: 65, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
-  { id: 's1_pnc_radfrisky', series: 'series1_september', name: '2024 Bluey Uncle Rad & Frisky $1 PNC', keywords: '2024 rad frisky pnc envelope privymark 11639', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Coin mintage unlimited; 6,500 covers produced', issueQuantity: 6500, productCode: '11639', mintPrice: 25.95, color: false, marketLow: 35, marketHigh: 50, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
-  { id: 's1_pnc_stripes', series: 'series1_september', name: '2024 Bluey Stripe, Trixie & Nana $1 PNC', keywords: '2024 bluey nana stripe trixie pnc envelope privymark 11640', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Coin mintage unlimited; 6,500 covers produced', issueQuantity: 6500, productCode: '11640', mintPrice: 25.95, color: false, marketLow: 35, marketHigh: 65, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
-  { id: 's1_pnc_blueybingofriends', series: 'series1_september', name: '2024 Bluey, Bingo & Friends $1 PNC', keywords: '2024 bluey bingo friends pnc envelope privymark 11641', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Coin mintage unlimited; 6,500 covers produced', issueQuantity: 6500, productCode: '11641', mintPrice: 25.95, color: false, marketLow: 35, marketHigh: 50, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
-  { id: 's1_pnc_blueyfriends', series: 'series1_september', name: '2024 Bluey & Friends $1 PNC', keywords: '2024 bluey friends pnc envelope privymark 11642', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Coin mintage unlimited; 6,500 covers produced', issueQuantity: 6500, productCode: '11642', mintPrice: 25.95, color: false, marketLow: 35, marketHigh: 65, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
-  { id: 's1_pnc_mumdad', series: 'series1_september', name: '2024 Bluey Chilli & Bandit $1 PNC', keywords: '2024 bluey chilli bandit mum dad pnc envelope privymark 11643', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Coin mintage unlimited; 6,500 covers produced', issueQuantity: 6500, productCode: '11643', mintPrice: 25.95, color: false, marketLow: 35, marketHigh: 65, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
-  { id: 's1_pnc_grannies', series: 'series1_september', name: '2024 Bluey Grannies $1 PNC', keywords: '2024 grannies pnc postal numismatic cover envelope privymark 11644', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Coin mintage unlimited; 6,500 covers produced', issueQuantity: 6500, productCode: '11644', mintPrice: 25.95, color: false, marketLow: 35, marketHigh: 65, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
+  { id: 's1_pnc_bluey', series: 'series1_september', name: '2024 Bluey $1 PNC', keywords: '2024 bluey pnc postal numismatic cover envelope privymark 11635', denomination: 1, year: 2024, mintage: null, mintageLabel: 'No stated coin mintage limit; 7,500 PNC coins reported', issueQuantity: 7500, productCode: '11635', mintPrice: 25.95, color: false, marketLow: 35, marketHigh: 50, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
+  { id: 's1_pnc_family', series: 'series1_september', name: '2024 Bluey Heeler Family $1 PNC', keywords: '2024 bluey family heeler pnc envelope privymark 11636', denomination: 1, year: 2024, mintage: null, mintageLabel: 'No stated coin mintage limit; 6,500 PNC coins reported', issueQuantity: 6500, productCode: '11636', mintPrice: 25.95, color: false, marketLow: 35, marketHigh: 50, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
+  { id: 's1_pnc_bingo', series: 'series1_september', name: '2024 Bluey Bingo $1 PNC', keywords: '2024 bingo pnc postal numismatic cover envelope privymark 11637', denomination: 1, year: 2024, mintage: null, mintageLabel: 'No stated coin mintage limit; 6,500 PNC coins reported', issueQuantity: 6500, productCode: '11637', mintPrice: 25.95, color: false, marketLow: 35, marketHigh: 65, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
+  { id: 's1_pnc_muffinsocks', series: 'series1_september', name: '2024 Bluey Muffin & Socks $1 PNC', keywords: '2024 muffin socks pnc envelope privymark 11638', denomination: 1, year: 2024, mintage: null, mintageLabel: 'No stated coin mintage limit; 6,500 PNC coins reported', issueQuantity: 6500, productCode: '11638', mintPrice: 25.95, color: false, marketLow: 35, marketHigh: 65, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
+  { id: 's1_pnc_radfrisky', series: 'series1_september', name: '2024 Bluey Uncle Rad & Frisky $1 PNC', keywords: '2024 rad frisky pnc envelope privymark 11639', denomination: 1, year: 2024, mintage: null, mintageLabel: 'No stated coin mintage limit; 6,500 PNC coins reported', issueQuantity: 6500, productCode: '11639', mintPrice: 25.95, color: false, marketLow: 35, marketHigh: 50, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
+  { id: 's1_pnc_stripes', series: 'series1_september', name: '2024 Bluey Stripe, Trixie & Nana $1 PNC', keywords: '2024 bluey nana stripe trixie pnc envelope privymark 11640', denomination: 1, year: 2024, mintage: null, mintageLabel: 'No stated coin mintage limit; 6,500 PNC coins reported', issueQuantity: 6500, productCode: '11640', mintPrice: 25.95, color: false, marketLow: 35, marketHigh: 65, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
+  { id: 's1_pnc_blueybingofriends', series: 'series1_september', name: '2024 Bluey, Bingo & Friends $1 PNC', keywords: '2024 bluey bingo friends pnc envelope privymark 11641', denomination: 1, year: 2024, mintage: null, mintageLabel: 'No stated coin mintage limit; 6,500 PNC coins reported', issueQuantity: 6500, productCode: '11641', mintPrice: 25.95, color: false, marketLow: 35, marketHigh: 50, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
+  { id: 's1_pnc_blueyfriends', series: 'series1_september', name: '2024 Bluey & Friends $1 PNC', keywords: '2024 bluey friends pnc envelope privymark 11642', denomination: 1, year: 2024, mintage: null, mintageLabel: 'No stated coin mintage limit; 6,500 PNC coins reported', issueQuantity: 6500, productCode: '11642', mintPrice: 25.95, color: false, marketLow: 35, marketHigh: 65, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
+  { id: 's1_pnc_mumdad', series: 'series1_september', name: '2024 Bluey Chilli & Bandit $1 PNC', keywords: '2024 bluey chilli bandit mum dad pnc envelope privymark 11643', denomination: 1, year: 2024, mintage: null, mintageLabel: 'No stated coin mintage limit; 6,500 PNC coins reported', issueQuantity: 6500, productCode: '11643', mintPrice: 25.95, color: false, marketLow: 35, marketHigh: 65, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
+  { id: 's1_pnc_grannies', series: 'series1_september', name: '2024 Bluey Grannies $1 PNC', keywords: '2024 grannies pnc postal numismatic cover envelope privymark 11644', denomination: 1, year: 2024, mintage: null, mintageLabel: 'No stated coin mintage limit; 6,500 PNC coins reported', issueQuantity: 6500, productCode: '11644', mintPrice: 25.95, color: false, marketLow: 35, marketHigh: 65, sourceUrl: 'https://www.ramint.gov.au/sites/default/files/2025-04/2023-24-annual-report-appendices-coin-production.pdf', sourceLabel: 'RAM 2023–24 Annual Report Appendix D ↗' },
   { id: 's1_pnc_set_ten', series: 'series1_september', name: '2024 Bluey $1 PNC 10-Cover Set', keywords: '2024 bluey pnc set all 10 postal numismatic covers 1000 sets', denomination: 1, year: 2024, mintage: null, mintageLabel: 'Coin mintage unlimited; 1,000 sets produced', issueQuantity: 1000, mintPrice: 260, color: false, marketLow: 320, marketHigh: 400, collectionNote: 'Exclusive collection of all ten Bluey PNCs, limited to 1,000 sets, as listed in Australia Post Stamp Bulletin 391.', sourceUrl: 'https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2024/stamp-bulletin-391/stamp-bulletin-391.pdf', sourceLabel: 'Australia Post Stamp Bulletin 391 ↗' },
 
   // Series 2 — 2025 Christmas
   { id: 's2_xmas_unc', series: 'series2', name: '2025 Bluey Christmas $1 AlBr Coloured Uncirculated', keywords: 'christmas 2025 coloured', denomination: 1, year: 2025, mintage: 125000, mintPrice: 20, color: true, marketLow: 35, marketHigh: 80, productCode: '11982', issueQuantity: 125000 },
   { id: 's2_xmas_silv', series: 'series2', name: '2025 Bluey Christmas $1 Silver Coloured Proof', keywords: 'christmas 2025 silver proof', denomination: 1, year: 2025, mintage: 10000, mintPrice: 100, color: true, marketLow: 250, marketHigh: 700, productCode: '11981', issueQuantity: 10000 },
-  { id: 's2_xmas_stamp_pack', series: 'series2', name: '2024 Bluey Christmas Stamp Pack', keywords: '2024 Bluey Christmas stamp pack 76602869 1515714 Australia Post', denomination: null, year: 2024, mintage: null, mintageLabel: 'Stamp print quantity unpublished', mintPrice: 15, productCode: '76602869', color: '#5279a8', marketLow: 22, marketHigh: 32, sourceUrl: 'https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2024/stamp-bulletin-393/stamp-bulletin-393.pdf', sourceLabel: 'Australia Post Stamp Bulletin 393 ↗' },
+  { id: 's1_xmas_stamp_pack_2024', series: 'series1', name: '2024 Bluey Christmas Stamp Pack', keywords: '2024 Bluey Christmas stamp pack 76602869 Australia Post', denomination: null, year: 2024, mintage: null, mintageLabel: 'Stamp print quantity unpublished', mintPrice: 15, productCode: '76602869', color: '#5279a8', marketLow: 22, marketHigh: 32, sourceUrl: 'https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2024/stamp-bulletin-393/stamp-bulletin-393.pdf', sourceLabel: 'Australia Post Stamp Bulletin 393 ↗' },
 
   // Series 3 — 2026 Bluey $2
-  { id: 's3_folder', series: 'series3', name: '2026 Bluey $2 5-Coin Tube & Folder Set · Sealed', keywords: 'folder set 2026 rain sleepytime camping baby race granny mobile', denomination: 2, year: 2026, mintage: null, mintageLabel: 'Unlimited mintage', mintPrice: 34, color: true, marketLow: 50, marketHigh: 75, productCode: '11956', issueQuantity: 15000, sourceUrl: 'https://www.ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection', collectionVariants: [{ label: 'State 1: Sealed tube', detail: 'Unopened five-coin tube plus the two coloured $2 till coins (Bluey and Bingo) that come with every set, and a 1-in-10 chance of the coloured Sleepytime coin.' }, { label: 'State 2: Opened tube', detail: 'The same seven coins with the tube opened: five uncirculated coins and the two coloured till coins.' }, { label: 'State 3: Complete set with hit', detail: 'The full set including the rare 1-in-10 coloured Sleepytime coin.' }], collectionNote: 'Every 2026 tube & folder set includes the two coloured $2 till coins (Bluey and Bingo) as well as the five uncirculated coins: seven coins in total. The rare third coloured coin, Sleepytime, is the 1-in-10 chase.' },
-  { id: 's3_folder_opened', series: 'series3', name: '2026 Bluey $2 5-Coin Tube & Folder Set · Opened', keywords: 'folder tube 2026 set opened', denomination: 2, year: 2026, mintage: null, mintageLabel: 'Unlimited mintage', mintPrice: 34, color: true, productCode: '11956', issueQuantity: 15000, marketLow: null, marketHigh: null, collectionNote: 'State 2 of 3 (Opened): The same RAM product 11956 with the tube opened: five uncirculated coins plus the two coloured $2 till coins (Bluey and Bingo) that come with every set, and no Sleepytime chase coin.', sourceUrl: 'https://www.ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection' },
-  { id: 's3_folder_chase', series: 'series3', name: '2026 Bluey $2 5-Coin Tube & Folder Set · with Chase Coin', keywords: 'bluey 2026 coloured special variant tube folder set sleepytime', denomination: 2, year: 2026, mintage: null, mintageLabel: 'Derived scarcity: ~1,500 coins (1-in-10 hit from 15,000 tube sets)', derivedScarcity: 1500, derivedBase: 15000, derivedScarcityLabel: '~1,500 coins (1-in-10 hit from 15,000 tube sets)', productCode: '11956', issueQuantity: 1500, mintPrice: 34, color: true, marketLow: null, marketHigh: null, collectionNote: 'State 3 of 3 (Chase): The full 2026 set (five uncirculated coins plus the two coloured till coins that come with every tube) including the rare 1-in-10 special-coloured Sleepytime $2 coin (RAM product 11956).', sourceUrl: 'https://www.ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection' },
-  { id: 's3_rain_privy', series: 'series3', name: '2026 Bluey Rain $2 Privy Mark Card', keywords: 'privy mark rain 2026', denomination: 2, year: 2026, mintage: 20500, mintPrice: 20, marketLow: 80, marketHigh: 200, productCode: '12001', issueQuantity: 20000 },
-  { id: 's3_sleepytime_privy', series: 'series3', name: '2026 Bluey Sleepytime $2 Privy Mark Card', keywords: 'privy mark sleepytime 2026', denomination: 2, year: 2026, mintage: 20500, mintPrice: 20, marketLow: 80, marketHigh: 200, productCode: '12003', issueQuantity: 20000 },
-  { id: 's3_camping_privy', series: 'series3', name: '2026 Bluey Camping $2 Privy Mark Card', keywords: 'privy mark camping 2026', denomination: 2, year: 2026, mintage: 20500, mintPrice: 20, marketLow: 80, marketHigh: 200, productCode: '12005', issueQuantity: 20000 },
-  { id: 's3_babyrace_privy', series: 'series3', name: '2026 Bluey Baby Race $2 Privy Mark Card', keywords: 'privy mark baby race 2026', denomination: 2, year: 2026, mintage: 20500, mintPrice: 20, marketLow: 80, marketHigh: 200, productCode: '12007', issueQuantity: 20000 },
-  { id: 's3_granny_privy', series: 'series3', name: '2026 Bluey Granny Mobile $2 Privy Mark Card', keywords: 'privy mark granny mobile 2026', denomination: 2, year: 2026, mintage: 20500, mintPrice: 20, marketLow: 80, marketHigh: 200, productCode: '12009', issueQuantity: 20000 },
+  { id: 's3_folder', series: 'series3', name: '2026 Bluey $2 5-Coin Tube & Folder Set · Sealed', keywords: 'folder set 2026 rain sleepytime camping baby race granny mobile', denomination: 2, year: 2026, mintage: null, mintageLabel: 'Full production not yet published: RAM’s 2025–26 report counts 15,000 sets made by 30 June 2026, and production continued after that date', mintPrice: 34, color: true, marketLow: 50, marketHigh: 75, productCode: '11956', issueQuantity: null, partialProduction: 15000, sourceUrl: 'https://www.ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection', collectionVariants: [{ label: 'State 1: Sealed tube', detail: 'Unopened five-coin tube with a 1-in-10 chance of the coloured Sleepytime coin. The two coloured till coins are distributed separately and are often supplied with the folder.' }, { label: 'State 2: Opened tube', detail: 'The five-coin tube opened, without the coloured Sleepytime chase coin. The two coloured till coins are distributed separately and are often supplied with the folder.' }, { label: 'State 3: Complete set with hit', detail: 'The five-coin set with the 1-in-10 coloured Sleepytime coin. The two coloured till coins are distributed separately and are often supplied with the folder.' }], collectionNote: 'The folder and tube contain five episode coins, with a 1-in-10 chance of a coloured Sleepytime coin. The folder also has spaces for Bluey and Bingo coloured till coins, distributed separately and often supplied with the folder.' },
+  { id: 's3_folder_opened', series: 'series3', name: '2026 Bluey $2 5-Coin Tube & Folder Set · Opened', keywords: 'folder tube 2026 set opened', denomination: 2, year: 2026, mintage: null, mintageLabel: 'Full production not yet published: RAM’s 2025–26 report counts 15,000 sets made by 30 June 2026, and production continued after that date', mintPrice: 34, color: true, productCode: '11956', issueQuantity: null, partialProduction: 15000, marketLow: null, marketHigh: null, collectionNote: 'State 2 of 3 (Opened): RAM product 11956 with the five-coin tube opened and no coloured Sleepytime chase coin. The Bluey and Bingo till coins are distributed separately and are often supplied with the folder.', sourceUrl: 'https://www.ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection' },
+  { id: 's3_folder_chase', series: 'series3', name: '2026 Bluey $2 5-Coin Tube & Folder Set · with Chase Coin', keywords: 'bluey 2026 coloured special variant tube folder set sleepytime', denomination: 2, year: 2026, mintage: null, mintageLabel: 'About 1 in 10 tubes contain the coloured coin; the total number is unknown. The Mint reported 15,000 five-coin sets in 2025-26; applying the advertised rate suggests roughly 1,500, but the actual number is unverified.', derivedScarcity: null, productCode: '11956', issueQuantity: null, mintPrice: 34, color: true, marketLow: null, marketHigh: null, collectionNote: 'State 3 of 3 (Chase): The five-coin 2026 set including the 1-in-10 special-coloured Sleepytime $2 coin (RAM product 11956). Bluey and Bingo till coins are distributed separately and are often supplied with the folder. How many exist depends on the full tube production, which RAM has not yet published.', sourceUrl: 'https://www.ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection' },
   { id: 's3_proof_ab', series: 'series3', name: '2026 Bluey Heeler Family $2 AlBr Coloured Proof', keywords: 'proof aluminium bronze 2026', denomination: 2, year: 2026, mintage: 10500, mintPrice: 60, color: true, marketLow: 120, marketHigh: 300, productCode: '11997', issueQuantity: 9800 },
   { id: 's3_proof_silv', series: 'series3', name: '2026 Bluey Heeler Family $2 Silver Coloured Proof', keywords: 'proof silver 2026', denomination: 2, year: 2026, mintage: 12000, mintPrice: 115, color: true, marketLow: 250, marketHigh: 700, productCode: '11996', issueQuantity: 10800 },
   { id: 's3_maxicard_pack', series: 'series3', name: '2026 Bluey Pre-Paid Concertina Maxicard Pack', keywords: '2026 Bluey five maxicard designs prepaid postage', denomination: null, year: 2026, mintage: null, mintageLabel: 'Mintage unpublished', mintPrice: 15.5, productCode: '2336510', color: '#5279a8', marketLow: 22, marketHigh: 32, collectionNote: 'Five Bluey maxicard designs with worldwide postage and foiled postmarks, as listed in Australia Post Stamp Bulletin 401.', sourceUrl: 'https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2026/stamp-bulletin-401/stamp-bulletin-401.pdf', sourceLabel: 'Australia Post Stamp Bulletin 401 ↗' },
   { id: 's3_stamp_pack', series: 'series3', name: '2026 Bluey MyStamps Pack', keywords: '2026 Bluey MyStamps star shaped stamp pack 2336509 Australia Post', denomination: null, year: 2026, mintage: null, mintageLabel: 'Stamp print quantity unpublished', mintPrice: 22, productCode: '2336509', color: '#5279a8', marketLow: 35, marketHigh: 50, sourceUrl: 'https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2026/stamp-bulletin-401/stamp-bulletin-401.pdf', sourceLabel: 'Australia Post Stamp Bulletin 401 ↗' },
-  { id: 's3_sleepytime_insert', series: 'series3', name: '2026 Bluey Sleepytime $2 Special Coloured Coin · Tube Insert', keywords: 'sleepytime 2026 insert', denomination: 2, year: 2026, mintage: null, mintageLabel: 'Derived scarcity: ~1,500 coins (1-in-10 hit from 15,000 tube sets)', derivedScarcity: 1500, derivedBase: 15000, derivedScarcityLabel: '~1,500 coins (1-in-10 hit from 15,000 tube sets)', mintPrice: null, color: true, marketLow: 120, marketHigh: 400, collectionNote: 'A special-coloured Sleepytime coin is randomly packed in approximately 1 in 10 tubes (10% hit rate): about 1,500 coins from 15,000 tube sets (RAM product 11956).', sourceUrl: 'https://www.ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection' },
+  { id: 's3_sleepytime_insert', series: 'series3', name: '2026 Bluey Sleepytime $2 Special Coloured Coin · Tube Insert', keywords: 'sleepytime 2026 insert', denomination: 2, year: 2026, mintage: null, mintageLabel: 'About 1 in 10 tubes contain the coloured coin; the total number is unknown. The Mint reported 15,000 five-coin sets in 2025-26; applying the advertised rate suggests roughly 1,500, but the actual number is unverified.', derivedScarcity: null, mintPrice: null, color: true, marketLow: 120, marketHigh: 400, collectionNote: 'A coloured Sleepytime coin is randomly packed in about one in ten tubes. The Mint reported 15,000 five-coin sets in 2025-26; a 1-in-10 calculation suggests roughly 1,500, but the actual number is not reported. The exact match to the coloured coin in the Sleepytime PNC remains under review.', sourceUrl: 'https://www.ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection' },
   { id: 's3_till_bluey', series: 'series3', name: '2026 Bluey $2 Coloured Till Coin', keywords: 'till coin 2026 coloured', denomination: 2, year: 2026, mintage: null, mintageLabel: 'Circulating till coin (Face value $2)', mintPrice: null, color: true, marketLow: 30, marketHigh: 70, collectionNote: 'One of two additional coloured $2 designs that fit the 2026 folder. Bluey and Bingo till coins are obtained separately in change at participating Australia Post stores.' },
   { id: 's3_till_bingo', series: 'series3', name: '2026 Bluey Bingo $2 Coloured Till Coin', keywords: 'till coin 2026 bingo', denomination: 2, year: 2026, mintage: null, mintageLabel: 'Circulating till coin (Face value $2)', mintPrice: null, color: true, marketLow: 30, marketHigh: 70, collectionNote: 'One of two additional coloured $2 designs that fit the 2026 folder. Bluey and Bingo till coins are obtained separately in change at participating Australia Post stores.' },
+  { id: 's3_rain_privy', series: 'series3', name: '2026 Bluey Rain $2 Privy Mark', keywords: '2026 $2 Bluey Rain privy mark coin in card', denomination: 2, year: 2026, mintage: 20500, mintPrice: 20, color: false, marketLow: 15, marketHigh: 45, productCode: '12001', issueQuantity: 20500, sourceUrl: 'https://ramint.runfair.com/en-US/au/2026-2-dollar-privy-mark-uncirculated-coin-in-card-bluey-rain', sourceLabel: 'Royal Australian Mint product page' },
+  { id: 's3_sleepytime_privy', series: 'series3', name: '2026 Bluey Sleepytime $2 Privy Mark', keywords: '2026 $2 Bluey Sleepytime privy mark coin in card', denomination: 2, year: 2026, mintage: 20500, mintPrice: 20, color: false, marketLow: 15, marketHigh: 45, productCode: '12003', issueQuantity: 20500, sourceUrl: 'https://ramint.runfair.com/en-US/au/2026-2-dollar-privy-mark-uncirculated-coin-in-card-bluey-sleepytime', sourceLabel: 'Royal Australian Mint product page' },
+  { id: 's3_camping_privy', series: 'series3', name: '2026 Bluey Camping $2 Privy Mark', keywords: '2026 $2 Bluey Camping privy mark coin in card', denomination: 2, year: 2026, mintage: 20500, mintPrice: 20, color: false, marketLow: 15, marketHigh: 45, productCode: '12005', issueQuantity: 20500, sourceUrl: 'https://ramint.runfair.com/en-US/au/2026-2-dollar-privy-mark-uncirculated-coin-in-card-bluey-camping', sourceLabel: 'Royal Australian Mint product page' },
+  { id: 's3_babyrace_privy', series: 'series3', name: '2026 Bluey Baby Race $2 Privy Mark', keywords: '2026 $2 Bluey Baby Race privy mark coin in card', denomination: 2, year: 2026, mintage: 20500, mintPrice: 20, color: false, marketLow: 15, marketHigh: 45, productCode: '12007', issueQuantity: 20500, sourceUrl: 'https://ramint.runfair.com/en-US/au/2026-2-dollar-privy-mark-uncirculated-coin-in-card-bluey-baby-race', sourceLabel: 'Royal Australian Mint product page' },
+  { id: 's3_granny_privy', series: 'series3', name: '2026 Bluey Granny Mobile $2 Privy Mark', keywords: '2026 $2 Bluey Granny Mobile privy mark coin in card', denomination: 2, year: 2026, mintage: 20500, mintPrice: 20, color: false, marketLow: 15, marketHigh: 45, productCode: '12009', issueQuantity: 20500, sourceUrl: 'https://ramint.runfair.com/en-US/au/2026-2-dollar-privy-mark-uncirculated-coin-in-card-bluey-granny-mobile', sourceLabel: 'Royal Australian Mint product page' },
   { id: 's3_pnc_bluey', series: 'series3', name: '2026 Bluey For Real Life $2 PNC', keywords: 'pnc 2026 bluey for real life', denomination: 2, year: 2026, mintage: 10000, mintageLabel: '10,000 covers produced', mintPrice: 27, color: true, marketLow: 40, marketHigh: 80, issueQuantity: 10000, sourceUrl: 'https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2026/stamp-bulletin-401/stamp-bulletin-401.pdf', sourceLabel: 'AusPost Stamp Bulletin 401 ↗' },
   { id: 's3_pnc_bingo', series: 'series3', name: '2026 Bluey Bingo Hooray $2 PNC', keywords: 'pnc 2026 bingo hooray', denomination: 2, year: 2026, mintage: 10000, mintageLabel: '10,000 covers produced', mintPrice: 27, color: true, marketLow: 40, marketHigh: 80, issueQuantity: 10000, sourceUrl: 'https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2026/stamp-bulletin-401/stamp-bulletin-401.pdf', sourceLabel: 'AusPost Stamp Bulletin 401 ↗' },
   { id: 's3_pin_babyrace', series: 'series3', name: '2026 Bluey Stamp and Pin Cover - Baby Race', keywords: 'pin cover 2026 baby race', denomination: null, year: 2026, mintage: 3000, mintageLabel: '3,000 covers produced', issueQuantity: 3000, productCode: '2336511', mintPrice: 20, color: false, marketLow: 25, marketHigh: 50, sourceUrl: 'https://auspost.com.au/shop/product/bluey-stamp-and-pin-cover-baby-race-2336511int', sourceLabel: 'Australia Post Stamp Bulletin 401 ↗' },
@@ -3686,6 +3686,14 @@ window.COINS = [
   { id: 's3_pin_granny', series: 'series3', name: '2026 Bluey Stamp and Pin Cover - Granny Mobile', keywords: 'pin cover 2026 granny mobile', denomination: null, year: 2026, mintage: 3000, mintageLabel: '3,000 covers produced', issueQuantity: 3000, productCode: '2336513', mintPrice: 20, color: false, marketLow: 25, marketHigh: 50, sourceUrl: 'https://auspost.com.au/shop/product/bluey-stamp-and-pin-cover-granny-mobile-2336513int', sourceLabel: 'Australia Post Stamp Bulletin 401 ↗' },
   { id: 's3_pin_rain', series: 'series3', name: '2026 Bluey Stamp and Pin Cover - Rain', keywords: 'pin cover 2026 rain', denomination: null, year: 2026, mintage: 3000, mintageLabel: '3,000 covers produced', issueQuantity: 3000, productCode: '2336514', mintPrice: 20, color: false, marketLow: 25, marketHigh: 50, sourceUrl: 'https://auspost.com.au/shop/product/bluey-stamp-and-pin-cover-rain-2336514int', sourceLabel: 'Australia Post Stamp Bulletin 401 ↗' },
   { id: 's3_pin_sleepytime', series: 'series3', name: '2026 Bluey Stamp and Pin Cover - Sleepytime', keywords: 'pin cover 2026 sleepy time', denomination: null, year: 2026, mintage: 3000, mintageLabel: '3,000 covers produced', issueQuantity: 3000, productCode: '2336515', mintPrice: 20, color: false, marketLow: 28, marketHigh: 38, sourceUrl: 'https://auspost.com.au/shop/product/bluey-stamp-and-pin-cover-sleepy-time-2336515int', sourceLabel: 'Australia Post Stamp Bulletin 401 ↗' },
+  { id: '76604957', series: 'impressions2026', name: '2026 Bluey Two-Coin & Minisheet Collection, Limited-Edition Boxed Set of 5', keywords: 'impressions 2026 release 1 boxed set minisheet two coin sleepytime camping rain granny mobile baby race', denomination: null, year: 2026, mintage: 500, mintageLabel: '500 produced', issueQuantity: 500, productCode: null, mintPrice: 300, rrpAP: 300, askingEstimate: { lowest: 450.00, seller: 'mic754616', delivery: 13.44, captured: '23 Nov 2026' }, color: false, marketLow: null, marketHigh: null, limitPerHousehold: 1, releaseAt: '2026-11-23T08:30:00+11:00', releaseChannel: 'Release 1, online only', apProductCode: '76604957', apCodeStatus: 'unverified', themes: ['Sleepytime', 'Camping', 'Rain', 'Granny Mobile', 'Baby Race'], coins: [{ desc: '2026 $2 uncirculated coin, struck by the Royal Australian Mint', ramReleaseCode: 'pending' }, { desc: '2026 $2 privy mark uncirculated coin, struck by the Royal Australian Mint', ramReleaseCode: 'pending' }], sourceLabel: 'Australia Post Limited Editions & Collectables 2026, p.5' },
+  { id: '76604959', series: 'impressions2026', name: '2026 Bluey Limited-Edition Three-Coin PNC', keywords: 'impressions 2026 release 1 pnc three coin bluey bingo sleepytime', denomination: null, year: 2026, mintage: 1000, mintageLabel: '1,000 produced', issueQuantity: 1000, productCode: null, mintPrice: 100, rrpAP: 100, askingEstimate: { lowest: null }, color: true, marketLow: null, marketHigh: null, limitPerHousehold: 1, releaseAt: '2026-11-23T08:30:00+11:00', releaseChannel: 'Release 1, online only', apProductCode: null, apCodeStatus: 'blank-flagged', coins: [{ desc: '2026 $2 Bluey coloured uncirculated coin, struck by the Royal Australian Mint', ramReleaseCode: 'pending' }, { desc: '2026 $2 Bingo coloured uncirculated coin, struck by the Royal Australian Mint', ramReleaseCode: 'pending' }, { desc: '2026 $2 Sleepytime coloured uncirculated coin, struck by the Royal Australian Mint', ramReleaseCode: 'pending' }], sourceLabel: 'Australia Post Limited Editions & Collectables 2026, p.5' },
+  { id: '76604956', series: 'impressions2026', name: '2026 Bluey $1 and $2 Limited-Edition Two-Coin PNC', keywords: 'impressions 2026 release 1 pnc two coin bluey privy 2024 $1', denomination: null, year: 2026, mintage: 150, mintageLabel: '150 produced', issueQuantity: 150, productCode: null, mintPrice: 90, rrpAP: 90, askingEstimate: { lowest: null }, color: true, marketLow: null, marketHigh: null, limitPerHousehold: 1, releaseAt: '2026-11-23T08:30:00+11:00', releaseChannel: 'Release 1, online only', apProductCode: null, apCodeStatus: 'blank-flagged', coins: [{ desc: '2024 $1 Bluey privy mark uncirculated coin, struck by the Royal Australian Mint', ramReleaseCode: 'pending' }, { desc: '2026 $2 Bluey coloured uncirculated coin, struck by the Royal Australian Mint', ramReleaseCode: 'pending' }], sourceLabel: 'Australia Post Limited Editions & Collectables 2026, p.5' },
+  { id: '76605600', series: 'impressions2026', name: '2026 Bingo $1 and $2 Limited-Edition Two-Coin PNC', keywords: 'impressions 2026 release 1 pnc two coin bingo 2024 $1', denomination: null, year: 2026, mintage: 150, mintageLabel: '150 produced', issueQuantity: 150, productCode: null, mintPrice: 90, rrpAP: 90, askingEstimate: { lowest: null }, color: true, marketLow: null, marketHigh: null, limitPerHousehold: 1, releaseAt: '2026-11-23T08:30:00+11:00', releaseChannel: 'Release 1, online only', apProductCode: null, apCodeStatus: 'blank-flagged', coins: [{ desc: '2024 $1 Bingo uncirculated coin, struck by the Royal Australian Mint', ramReleaseCode: 'pending' }, { desc: '2026 $2 Bingo coloured uncirculated coin, struck by the Royal Australian Mint', ramReleaseCode: 'pending' }], sourceLabel: 'Australia Post Limited Editions & Collectables 2026, p.5' },
+  { id: '76604958', series: 'impressions2026', name: '2026 Heelers Proof 2-Coin Limited-Edition Minisheet Collection', keywords: 'impressions 2026 heelers proof 2 coin minisheet collection limited edition', denomination: null, year: 2026, mintage: 500, mintageLabel: '500 produced', issueQuantity: 500, productCode: null, mintPrice: 315, rrpAP: 315, color: true, marketLow: null, marketHigh: null, limitPerHousehold: 1, releaseAt: '2026-11-23T08:30:00+11:00', releaseChannel: 'Release 1, online only', apProductCode: null, apCodeStatus: 'blank-flagged', askingEstimate: { lowest: 456.50, seller: 'jinfengwan', delivery: 15.00, captured: '23 Nov 2026', nextLowest: { price: 475.00, seller: 'edcmarket', delivery: 0 } }, collectionNote: 'Production run 500 per the Australia Post Impressions 2026 catalogue (limit 1 per household). Contains a coloured proof coin and a coloured silver proof coin, as listed in the Australia Post Impressions 2026 catalogue. Where to Buy: eBay search link, item URL pending.', sourceLabel: 'Australia Post Impressions 2026 (RRP as relayed); eBay AU captured listings 23 Nov 2026' },
+  { id: '76604951', series: 'impressions2026', name: '2026 Heelers Silver Proof Limited-Edition PNC', keywords: 'impressions 2026 heelers silver proof limited edition pnc', denomination: null, year: 2026, mintage: 700, mintageLabel: '700 produced', issueQuantity: 700, productCode: null, mintPrice: 190, rrpAP: 190, color: true, marketLow: null, marketHigh: null, limitPerHousehold: 1, releaseAt: '2026-11-23T08:30:00+11:00', releaseChannel: 'Release 1, online only', apProductCode: null, apCodeStatus: 'blank-flagged', askingEstimate: { lowest: 299.00, seller: 'mic754616', delivery: 8.26, captured: '23 Nov 2026', preorder: true }, coins: [{ desc: '2026 Heelers $2 silver coloured proof coin' }], collectionNote: 'Production run 700 per the Australia Post Impressions 2026 catalogue (limit 1 per household). Preorder listing. Where to Buy: eBay search link, item URL pending (lowest live listing read from search results 23 Nov 2026).', sourceLabel: 'Australia Post Impressions 2026 (RRP as relayed); eBay AU captured listings 23 Nov 2026' },
+  { id: '76604950', series: 'impressions2026', name: '2026 Heelers Proof Limited-Edition PNC', keywords: 'impressions 2026 heelers proof limited edition pnc bronze proof coin aluminium bronze', denomination: null, year: 2026, mintage: 200, mintageLabel: '200 produced', issueQuantity: 200, productCode: null, mintPrice: 120, rrpAP: 120, color: true, marketLow: null, marketHigh: null, limitPerHousehold: 1, releaseAt: '2026-11-23T08:30:00+11:00', releaseChannel: 'Release 1, online only', apProductCode: null, apCodeStatus: 'blank-flagged', askingEstimate: { lowest: 299.95, seller: 'spectrum_design22', delivery: 0, captured: '23 Nov 2026' }, coins: [{ desc: '2026 Heelers $2 aluminium bronze coloured proof coin' }], collectionNote: 'Production run 200 per the Australia Post Impressions 2026 catalogue (limit 1 per household). RRP (AP) $120. Lowest Buy It Now captured 23 Nov 2026: $299.95 (spectrum_design22, free delivery). Where to Buy: eBay search link, item URL pending.', sourceLabel: 'Australia Post Impressions 2026 (RRP as relayed); eBay AU captured listing 23 Nov 2026' },
+  { id: '76604949', series: 'impressions2026', name: '2026 Bluey Sleepytime Limited-Edition PNC', keywords: 'impressions 2026 sleepytime limited edition pnc candidate', denomination: null, year: 2026, mintage: 3500, mintageLabel: '3,500 produced', issueQuantity: 3500, productCode: null, mintPrice: 65, rrpAP: 65, color: true, marketLow: null, marketHigh: null, limitPerHousehold: 1, releaseAt: '2026-11-23T08:30:00+11:00', releaseChannel: 'Release 1, online only', apProductCode: null, apCodeStatus: 'blank-flagged', candidate: true, askingEstimate: { lowest: 117.30, seller: 'jinfengwan', delivery: 15.00, captured: '23 Nov 2026' }, coins: [{ desc: '2026 Sleepytime $2 coloured coin, Bluey design (AlBr, uncirculated, 20.50 mm, 6.60 g)', ramReleaseCode: 'pending' }], collectionNote: 'Production run 3,500 per the Australia Post Impressions 2026 catalogue (limit 1 per household). Pack numbered 0001/3500. Pack postmarked 23 Nov 2026, Brisbane QLD 4000. Card shows no price; RRP (AP) $65.00 is a sold-out reference only. Mint release code pending: none on the pack or coin. Where to Buy: eBay item link (live, 23 Nov 2026).', sourceLabel: 'Australia Post Impressions 2026 (RRP as relayed); eBay AU captured listings 23 Nov 2026' },
 
   // Series 4 — 2027 Cricket episode ($1; official RAM specifications).
   { id: 's4_cricket_unc', series: 'series4', name: '2027 Bluey Cricket $1 AlBr Coloured Uncirculated', keywords: 'cricket rusty bluey 2027 carded 200000 mintage', denomination: 1, year: 2027, mintage: 200000, productCode: '12077', officialName: '2027 $1 Coloured Uncirculated Coin - Bluey Cricket', mintPrice: 25, color: true, marketLow: 30, marketHigh: 60, sourceUrl: 'https://ramint.runfair.com/en-US/au/2027-1-dollar-coloured-uncirculated-coin-bluey-cricket' },
@@ -3724,7 +3732,13 @@ const charts     = {};
 // Selected pills combine with AND: a coin must carry every chosen attribute.
 const ATTRIBUTES = ['UNC','PROOF','COLOURED','PNC','STAMP','SET','PRIVY','PIN','TILL COIN','AUSPOST','RAM'];
 
+// Verified product-level tags come from the coin catalogue. While it loads,
+// do not infer tags for Impressions products from their numeric IDs.
+let catalogueProductTags = new Map();
 function coinAttributes(coin) {
+  if (coin.series === 'impressions2026' || catalogueProductTags.has(coin.id)) {
+    return [...(catalogueProductTags.get(coin.id) || [])];
+  }
   const attrs = [];
   const id = coin.id || '';
   const hay = (id + ' ' + (coin.name || '')).toLowerCase();
@@ -3785,6 +3799,17 @@ function buildAttrFilters() {
 // ────────────────────────────────────────────────
 // LOAD PRICES FROM BACKEND
 // ────────────────────────────────────────────────
+function updateAttrFilterCounts() {
+  const wrap = document.getElementById('attr-filters');
+  if (!wrap) return;
+  wrap.querySelectorAll('[data-attr]').forEach(btn => {
+    const n = COINS.filter(c => coinAttributes(c).includes(btn.dataset.attr)).length;
+    const count = btn.querySelector('.attr-count');
+    if (count) count.textContent = `(${n})`;
+    btn.title = n === 1 ? `Show the 1 ${btn.dataset.attr} product` : `Show the ${n} ${btn.dataset.attr} products`;
+  });
+}
+
 async function loadPrices() {
   try {
     const res = await fetch('/api/prices');
@@ -3793,6 +3818,8 @@ async function loadPrices() {
     coinData = data;
     renderGrid();
     if (typeof renderDashboard === 'function') renderDashboard();   // dashboard values depend on prices
+    if (coinPageId) renderCoinPage();                                // product page card uses the same prices
+    // The coin tree contains catalogue and mintage information, not prices.
   } catch (e) {
     console.warn('Could not load prices:', e.message);
   }
@@ -3803,7 +3830,8 @@ async function loadPrices() {
 // ────────────────────────────────────────────────
 function formatAUD(val) {
   if (val == null || isNaN(val)) return 'N/A';
-  return '$' + Number(val).toFixed(2);
+  // Australian dollar formatting, so four-figure estimates read $2,799.98.
+  return '$' + Number(val).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 function calcPremium(referencePrice, mintPrice) {
@@ -3945,6 +3973,7 @@ const RAM_RELEASES = {
   series1_november: 'https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/impressions/impressions-catalogue-2024.pdf',
   series2: 'https://www.ramint.gov.au/about-us/whats-new/get-christmas-spirit-bluey',
   series3: 'https://www.ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection',
+  impressions2026: 'https://www.ramint.gov.au/about-us/whats-new/cheese-crackers-bluey-returns-new-coin-collection',
   series4: 'https://www.ramint.gov.au/about-us/whats-new/bluey-cricket-collectible-coins-celebrating-aussie-tradition',
 };
 
@@ -3954,6 +3983,7 @@ const SERIES_LABELS = {
   series1_november: '2024 Bluey Impressions',
   series2: '2025 Christmas',
   series3: '2026 Bluey collection',
+  impressions2026: '2026 Bluey Impressions',
   series4: '2027 Cricket',
 };
 
@@ -3965,8 +3995,8 @@ const COIN_PRODUCT_IMAGES = {
   s1_proof_silver: { src: 'coin-images/2024-proof-silver.png', alt: 'Official Royal Australian Mint 2024 Bluey Dollarbucks $1 fine silver coloured proof coin in its presentation display case', source: 'https://ramint.runfair.com/en-GB/au/2024-1-dollar-fine-silver-coloured-proof-coin-bluey-dollarbucks' },
   s1_proof_coloured: { src: 'coin-images/2024-proof-coloured.png', alt: 'Official Royal Australian Mint 2024 Bluey Dollarbucks $1 coloured proof coin in its presentation display case', source: 'https://ramint.runfair.com/en-US/au/2024-1-dollar-coloured-proof-coin-bluey-dollarbucks' },
   s1_10_coin_folder_set: { src: 'coin-images/2024-folder-set.jpg', alt: 'Official Australia Post 2024 Bluey ten-coin folder and tube set', source: 'https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2024/stamp-bulletin-391/stamp-bulletin-391.pdf' },
-  s1_10_coin_folder_opened: { src: 'coin-images/2024-folder-set-opened.jpg', alt: '2024 ten-coin folder with a standard Bluey uncirculated $1 coin where the tube was', source: 'Derived composite of official Royal Australian Mint coin photography' },
-  s1_coloured_insert_variant: { src: 'coin-images/2024-coloured-insert-variant.jpg', alt: '2024 ten-coin folder with the special coloured $1 Dollarbuck coin where the tube was', source: 'Derived composite of official Royal Australian Mint coloured-coin photography' },
+  s1_10_coin_folder_opened: { src: 'coin-images/2024-folder-set.jpg', alt: 'Official Australia Post 2024 Bluey ten-coin folder and tube set (shown sealed; the opened set has the same folder)', source: 'https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2024/stamp-bulletin-391/stamp-bulletin-391.pdf' },
+  s1_coloured_insert_variant: { src: 'coin-images/2024-coloured-bluey-chase-official.png', alt: 'Official Royal Australian Mint image of the coloured Bluey $1 Dollarbuck, as shown on the Mint listing for the 2024 ten-coin folder and tube set', source: 'https://ramint.runfair.com/en-US/au/2024-1-dollar-uncirculated-ten-coin-collection-folder-and-tube-bluey-dollarbucks' },
   s1_coloured_bluey: { src: 'coin-images/2024-unc-bluey-card.jpg', alt: 'Royal Australian Mint 2024 Bluey $1 coloured uncirculated coin in its Dollarbucks presentation card, front and back, mintage 30,000', source: 'https://ramint.runfair.com/en-US/au/bluey-dollarbucks-1-dollar-uncirculated-coin-2024' },
   s1_coloured_heelers: { src: 'coin-images/2024-unc-heelers-card.jpg', alt: 'Royal Australian Mint 2024 The Heelers $1 coloured uncirculated coin in its Dollarbucks presentation card, front and back, mintage 30,000', source: 'https://ramint.runfair.com/en-US/au/heelers-bluey-dollarbucks-1-dollar-uncirculated-coin-2024' },
   s1_coloured_grannies: { src: 'coin-images/2024-unc-grannies-card.jpg', alt: 'Royal Australian Mint 2024 The Grannies $1 coloured uncirculated coin in its Dollarbucks presentation card, front and back, mintage 30,000', source: 'https://ramint.runfair.com/en-US/au/grannies-bluey-dollarbucks-1-dollar-uncirculated-coin-2024' },
@@ -3994,10 +4024,10 @@ const COIN_PRODUCT_IMAGES = {
   s1_pnc_mumdad: { src: 'coin-images/2024-pnc-mum-dad.jpg', alt: 'Official Australia Post 2024 Mum and Dad (Chilli and Bandit) $1 postal numismatic cover', source: 'Australia Post collectables artwork, same design as the 2024 Mum and Dad PNC' },
   s2_xmas_unc: { src: 'coin-images/2025-unc.png', alt: '2025 Bluey Christmas $1 uncirculated coin in its presentation card', source: 'https://www.ramint.gov.au/about-us/whats-new/get-christmas-spirit-bluey' },
   s2_xmas_silv: { src: 'coin-images/2025-proof.png', alt: '2025 Bluey Christmas $1 silver proof coin in its bauble packaging', source: 'https://www.ramint.gov.au/about-us/whats-new/get-christmas-spirit-bluey' },
-  s2_xmas_stamp_pack: { src: 'coin-images/2024-xmas-stamp-pack.jpg', alt: 'Official Australia Post 2024 Bluey Christmas stamp pack folder and 20-stamp sheetlet', source: 'https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2024/stamp-bulletin-393/stamp-bulletin-393.pdf' },
+  s1_xmas_stamp_pack_2024: { src: 'coin-images/2024-xmas-stamp-pack.jpg', alt: 'Official Australia Post 2024 Bluey Christmas stamp pack folder and 20-stamp sheetlet', source: 'https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2024/stamp-bulletin-393/stamp-bulletin-393.pdf' },
   s3_folder: { src: 'coin-images/2026-folder-and-tube.png', alt: 'Bluey 2026 $2 Uncirculated Coin Collection folder standing beside its coin tube; includes five coins, seven coins to collect', source: 'https://ramint.runfair.com/en-US/au' },
-  s3_folder_opened: { src: 'coin-images/2026-folder-set-opened.png', alt: '2026 five-coin folder with a standard Camping uncirculated $2 coin where the tube was', source: 'Derived composite of official Royal Australian Mint blog and folder imagery' },
-  s3_folder_chase: { src: 'coin-images/2026-folder-set-chase.png', alt: '2026 five-coin folder with the special-coloured Sleepytime $2 coin where the tube was', source: 'Derived composite of official Royal Australian Mint blog, folder and coin imagery' },
+  s3_folder_opened: { src: 'coin-images/2026-folder-opened-official.png', alt: 'Official Royal Australian Mint 2026 Bluey $2 Uncirculated Coin Collection folder opened, showing Camping, Baby Race, Granny Mobile, Rain and Sleepytime coin slots', source: 'https://ramint.runfair.com/en-US/au/2026-2-dollar-uncirculated-collection-folder-and-five-coin-set-bluey' },
+  s3_folder_chase: { src: 'coin-images/2026-folder-and-tube.png', alt: 'Bluey 2026 $2 Uncirculated Coin Collection folder and coin tube (the coloured Sleepytime chase coin is not pictured)', source: 'https://ramint.runfair.com/en-US/au' },
   s3_maxicard_pack: { src: 'coin-images/2026-maxicard-pack.jpg', alt: 'The five Bluey Series 3 maxicards of 6 May 2026 (Rain, Baby Race, Camping, Sleepytime and Granny Mobile), each with a star-shaped $1.70 stamp and Brisbane postmark', source: 'Owner photos supplied by James Love, 2026-10-07; composite of five cards' },
   s3_stamp_pack: { src: 'coin-images/2026-stamp-pack.jpg', alt: 'Official Australia Post 2026 Bluey star-shaped MyStamps pack folder and 12-stamp sheetlet', source: 'https://collectables.auspost.com.au/content/dam/collectables/stamp-bulletin/2026/stamp-bulletin-401/stamp-bulletin-401.pdf' },
   s3_sleepytime_insert: { src: 'coin-images/2026-sleepytime-coin-official.png', alt: '2026 special-coloured Sleepytime $2 coin, cropped from the official Royal Australian Mint image', source: 'https://www.ramint.gov.au/sites/default/files/styles/full_width/public/2026-05/blog-2026-05-03-bluey-2-folder.jpg?itok=cPKmvMjN' },
@@ -4031,10 +4061,92 @@ const COIN_PRODUCT_IMAGES = {
   s3_pin_camping: { src: 'coin-images/2026-pin-camping.jpg', alt: 'Official Australia Post 2026 Camping stamp and pin cover', source: 'https://auspost.com.au/shop/product/bluey-stamp-and-pin-cover-camping-2336512int' },
   s3_pin_granny: { src: 'coin-images/2026-pin-granny-mobile.jpg', alt: 'Official Australia Post 2026 Granny Mobile stamp and pin cover', source: 'https://auspost.com.au/shop/product/bluey-stamp-and-pin-cover-granny-mobile-2336513int' },
   s3_pin_rain: { src: 'coin-images/2026-pin-rain.jpg', alt: 'Official Australia Post 2026 Rain stamp and pin cover', source: 'https://auspost.com.au/shop/product/bluey-stamp-and-pin-cover-rain-2336514int' },
+  76604949: { src: 'coin-images/2026-sleepytime-pnc-pack-front.png', alt: '2026 Bluey Sleepytime Limited-Edition PNC: pack front, numbered 0001/3500, postmarked 23 Nov 2026 Brisbane QLD 4000', source: "James's official images of the Australia Post pack, supplied 23 Nov 2026" },
+  76604959: { src: 'coin-images/2026-three-coin-sleepytime-pnc-pack-front.png', alt: '2026 Bluey Limited-Edition Three-Coin PNC (Sleepytime): pack front, numbered 0001/1000, with the Bluey, Bingo and Sleepytime $2 coins, postmarked 23 Nov 2026 Brisbane QLD 4000', source: "James's official images of the Australia Post pack, supplied 23 Nov 2026" },
+  76604951: { src: 'coin-images/2026-heelers-silver-700-pack-front.png', alt: '2026 Heelers Silver Proof Limited-Edition PNC: pack front with The Heelers artwork, numbered 001/700 per pack (not RAM-verified), postmarked 23 Nov 2026 Brisbane QLD 4000', source: 'Pack images supplied to the catalogue 23 Nov 2026 (provenance per the supplier; not independently re-verified)' },
+  76604958: { src: 'coin-images/2026-heelers-minisheet-front.png', alt: '2026 Heelers Proof 2-Coin Limited-Edition Minisheet Collection: front with The Heelers artwork, two 2 Dollar Bucks coins and stamps, numbered 001/500 per pack (not RAM-verified)', source: 'Pack images supplied to the catalogue 23 Nov 2026 (provenance per the supplier; not independently re-verified)' },
+  76604950: { src: 'coin-images/2026-heelers-proof-pnc-pack-front.png', alt: '2026 Heelers Proof Limited-Edition PNC: pack front, numbered 001/200', source: "James's official images of the Australia Post pack, supplied 23 Nov 2026" },
+  76605600: { src: 'coin-images/2026-bingo-pnc-pack-front.png', alt: '2026 Bingo $1 and $2 Limited-Edition Two-Coin PNC: pack front, numbered 001/150', source: "James's official images of the Australia Post pack, supplied 23 Nov 2026" },
+  76604956: { src: 'coin-images/2026-bluey-two-coin-pnc-pack-front.png', alt: '2026 Bluey $1 and $2 Limited-Edition Two-Coin PNC: pack front, numbered 001/150', source: "James's official images of the Australia Post pack, supplied 23 Nov 2026" },
+  76604957: { src: 'coin-images/2026-minisheet-boxed-set-5-front.png', alt: '2026 Bluey Two-Coin & Minisheet Collection Limited-Edition Boxed Set of 5: box front, numbered 001/500', source: "James's official images of the Australia Post pack, supplied 23 Nov 2026" },
   s3_pin_sleepytime: { src: 'coin-images/2026-pin-sleepytime.jpg', alt: 'Official Australia Post 2026 Sleepy Time stamp and pin cover', source: 'https://auspost.com.au/shop/product/bluey-stamp-and-pin-cover-sleepy-time-2336515int' },
   s4_cricket_unc: { src: 'coin-images/2027-cricket-unc.png', alt: '2027 Bluey Cricket $1 coloured uncirculated coin in its circular presentation card', source: 'https://www.ramint.gov.au/about-us/whats-new/bluey-cricket-collectible-coins-celebrating-aussie-tradition' },
   s4_cricket_proof: { src: 'coin-images/2027-cricket-proof.png', alt: '2027 Bluey Cricket $1 coloured silver proof coin in its cricket-ball tin', source: 'https://www.ramint.gov.au/about-us/whats-new/bluey-cricket-collectible-coins-celebrating-aussie-tradition' },
 };
+
+// Bare coin faces for the coin tree: the Mint's own render of each coin, and
+// the shared obverse for that year, denomination and finish. Product photos
+// stay in COIN_PRODUCT_IMAGES for the product pages.
+const COIN_FACE_OBVERSE = {
+  s1_bluey: 'obverse-2024-1d',
+  s1_bingo: 'obverse-2024-1d',
+  s1_coloured_bluey: 'obverse-2024-1d',
+  s1_coloured_heelers: 'obverse-2024-1d',
+  s1_coloured_grannies: 'obverse-2024-1d',
+  s1_coloured_insert_variant: 'obverse-2024-1d',
+  s1_card_bluey: 'obverse-2024-1d',
+  s1_card_heelers: 'obverse-2024-1d',
+  s1_card_bingo: 'obverse-2024-1d',
+  s1_card_muffinsocks: 'obverse-2024-1d',
+  s1_card_radfrisky: 'obverse-2024-1d',
+  s1_card_stripes: 'obverse-2024-1d',
+  s1_card_blueybingofriends: 'obverse-2024-1d',
+  s1_card_blueyfriends: 'obverse-2024-1d',
+  s1_card_mumdad: 'obverse-2024-1d',
+  s1_card_grannies: 'obverse-2024-1d',
+  s1_proof_coloured: 'obverse-2024-1d-proof',
+  s1_proof_silver: 'obverse-2024-1d-proof',
+  s2_xmas_unc: 'obverse-2025-1d',
+  s2_xmas_silv: 'obverse-2025-1d-proof',
+  s3_till_bluey: 'obverse-2026-2d',
+  s3_till_bingo: 'obverse-2026-2d',
+  s3_rain_privy: 'obverse-2026-2d',
+  s3_sleepytime_privy: 'obverse-2026-2d',
+  s3_camping_privy: 'obverse-2026-2d',
+  s3_babyrace_privy: 'obverse-2026-2d',
+  s3_granny_privy: 'obverse-2026-2d',
+  s3_sleepytime_insert: 'obverse-2026-2d',
+  s3_proof_ab: 'obverse-2026-2d-proof-ab',
+  s3_proof_silv: 'obverse-2026-2d-proof-ag',
+  s4_cricket_unc: 'obverse-2027-1d',
+  s4_cricket_proof: 'obverse-2027-1d-proof',
+};
+
+const COIN_TREE_GROUPS = [
+  { key: '2024june', title: '2024 Dollarbucks · June', note: 'June 2024', desc: 'The first three Dollarbucks, in full colour: Bluey, The Heelers and The Grannies. These three carry their own artwork, different from the September coins below.' },
+  { key: '2024sep', title: '2024 Dollarbucks · September', note: 'September to November 2024', desc: 'The circulating $1 Dollarbucks, the ten privy-mark designs, both proofs and the 1-in-10 chase coin. The Bluey, Heelers and Grannies coins here use the September artwork, not the June coloured designs.' },
+  { key: '2025', title: '2025 Christmas', note: 'November 2025', desc: 'One Christmas design, in coloured uncirculated and silver proof.' },
+  { key: '2026', title: '2026 Bluey collection', note: 'May 2026', desc: 'The For Real Life till coins, the privy-mark designs and the Heeler Family proofs.' },
+  { key: 'cricket', title: '2027 Cricket', note: 'Released September 2026', desc: 'The Bluey Cricket dollar in coloured uncirculated and coloured silver proof.' },
+];
+
+// One family per coin design, in release order. coins[0] is the base coin
+// shown on the tile; the rest are its variants, shown on the rail underneath.
+const COIN_TREE_FAMILIES = [
+  { key: 'bluey-1d-june', group: '2024june', title: 'Bluey $1', note: 'Coloured uncirculated · June artwork', coins: ['2024-june-coloured-bluey'] },
+  { key: 'heelers-1d-june', group: '2024june', title: 'The Heelers $1', note: 'Coloured uncirculated · June artwork', coins: ['s1_coloured_heelers'] },
+  { key: 'grannies-1d-june', group: '2024june', title: 'The Grannies $1', note: 'Coloured uncirculated · June artwork', coins: ['s1_coloured_grannies'] },
+  { key: 'bluey-1d-sep', group: '2024sep', title: 'Bluey $1', note: 'Circulating till coin', coins: ['s1_bluey', 's1_card_bluey', 's1_coloured_insert_variant', 's1_proof_coloured', 's1_proof_silver'] },
+  { key: 'bingo-1d', group: '2024sep', title: 'Bingo $1', note: 'Circulating till coin', coins: ['s1_bingo', 's1_card_bingo'] },
+  { key: 'heelers-1d', group: '2024sep', title: 'The Heelers $1', note: 'Privy mark card', coins: ['s1_card_heelers'] },
+  { key: 'grannies-1d', group: '2024sep', title: 'The Grannies $1', note: 'Privy mark card', coins: ['s1_card_grannies'] },
+  { key: 'muffinsocks-1d', group: '2024sep', title: 'Muffin & Socks $1', note: 'Privy mark card', coins: ['s1_card_muffinsocks'] },
+  { key: 'stripes-1d', group: '2024sep', title: 'Stripe, Trixie & Nana $1', note: 'Privy mark card', coins: ['s1_card_stripes'] },
+  { key: 'radfrisky-1d', group: '2024sep', title: 'Rad & Frisky $1', note: 'Privy mark card', coins: ['s1_card_radfrisky'] },
+  { key: 'blueyfriends-1d', group: '2024sep', title: 'Bluey & Friends $1', note: 'Privy mark card', coins: ['s1_card_blueyfriends'] },
+  { key: 'blueybingofriends-1d', group: '2024sep', title: 'Bluey, Bingo & Friends $1', note: 'Privy mark card', coins: ['s1_card_blueybingofriends'] },
+  { key: 'mumdad-1d', group: '2024sep', title: 'Chilli & Bandit $1', note: 'Privy mark card', coins: ['s1_card_mumdad'] },
+  { key: 'xmas-1d', group: '2025', title: 'Bluey Christmas $1', note: 'Coloured uncirculated', coins: ['s2_xmas_unc', 's2_xmas_silv'] },
+  { key: 'bluey-2d', group: '2026', title: 'Bluey $2', note: 'For Real Life · coloured till coin', coins: ['s3_till_bluey'] },
+  { key: 'bingo-2d', group: '2026', title: 'Bingo $2', note: 'Hooray · coloured till coin', coins: ['s3_till_bingo'] },
+  { key: 'rain-2d', group: '2026', title: 'Rain $2', note: 'Privy mark', coins: ['s3_rain_privy'] },
+  { key: 'sleepytime-2d', group: '2026', title: 'Sleepytime $2', note: 'Privy mark', coins: ['s3_sleepytime_privy', 's3_sleepytime_insert'] },
+  { key: 'camping-2d', group: '2026', title: 'Camping $2', note: 'Privy mark', coins: ['s3_camping_privy'] },
+  { key: 'babyrace-2d', group: '2026', title: 'Baby Race $2', note: 'Privy mark', coins: ['s3_babyrace_privy'] },
+  { key: 'granny-2d', group: '2026', title: 'Granny Mobile $2', note: 'Privy mark', coins: ['s3_granny_privy'] },
+  { key: 'heelerfamily-2d', group: '2026', title: 'The Heeler Family $2', note: 'AlBr proof', coins: ['s3_proof_ab', 's3_proof_silv'] },
+  { key: 'cricket-1d', group: 'cricket', title: 'Bluey Cricket $1', note: 'Coloured uncirculated', coins: ['s4_cricket_unc', 's4_cricket_proof'] },
+];
 
 function getCoinCategory(coin) {
   if (coin.id === 's1_coloured_insert_variant' || coin.id === 's3_sleepytime_insert' || coin.id === 's3_folder_chase') {
@@ -4051,7 +4163,8 @@ function getCoinCategory(coin) {
       hint: 'Official collector album & tube set with 3 distinct collecting states.'
     };
   }
-  if (coin.id.includes('proof_silver') || coin.id.includes('_silv') || coin.id === 's1_impressions_pnc_silver') {
+  // The Heelers Silver PNC id was renamed to its AusPost number, so it is matched by name too.
+  if (coin.id.includes('proof_silver') || coin.id.includes('_silv') || coin.id === 's1_impressions_pnc_silver' || /heelers silver/i.test(coin.name || '')) {
     return {
       type: 'silver',
       badge: '💎 Precious Silver Proof',
@@ -4072,7 +4185,7 @@ function getCoinCategory(coin) {
       hint: 'Australia Post commemorative cover featuring an official episode enamel pin.'
     };
   }
-  if (coin.id === 's1_auspost_stamp_pack' || coin.id === 's3_maxicard_pack' || coin.id === 's0_2020_stamp_pack' || coin.id === 's2_xmas_stamp_pack' || coin.id === 's3_stamp_pack') {
+  if (coin.id === 's1_auspost_stamp_pack' || coin.id === 's3_maxicard_pack' || coin.id === 's0_2020_stamp_pack' || coin.id === 's1_xmas_stamp_pack_2024' || coin.id === 's3_stamp_pack') {
     return {
       type: 'stamps',
       badge: '📮 Australia Post Stamps',
@@ -4115,15 +4228,24 @@ function getCoinCategory(coin) {
 function buildCard(coin) {
   const coinEntry = coinData[coin.id] || {};
   const ebay      = coinEntry.ebay      || null;
-  const currentSales = _currentSoldRecords(coinEntry, coin);
-  const hasEbay = currentSales.length > 0;
-  const median = _referenceFromEntry(coinEntry, coin);
+  const currentMedian = _referenceFromEntry(coinEntry, coin);
+  const historicalMedian = currentMedian == null ? _historicalSoldMedian(coinEntry, coin) : null;
+  const median = currentMedian ?? historicalMedian;
   const hasMedian = Number.isFinite(median) && median > 0;
+  const estimateInfo = _soldEstimate(coinEntry);
   const guide = _guidePrice(coin);
   const refPrice = hasMedian ? median : guide;
-  const premium = hasMedian ? calcPremium(median, coin.mintPrice) : null;
+  // Impressions 2026 entries carry askingEstimate (lowest Buy It Now, not sold); RRP is a sold-out reference only.
+  // estimateSource: 'asking' makes a live asking price the card estimate even when older sales exist.
+  const asking = 'askingEstimate' in coin ? (coin.askingEstimate || { lowest: null }) : null;
+  const askingPrimary = !!(asking && coin.estimateSource === 'asking' && asking.lowest != null);
+  const liveAsk = _liveAsking(coinEntry);
+  const liveAskPrimary = !!(liveAsk && !askingPrimary && _soldEvidenceThin(coinEntry, coin));
+  const estimateBasis = askingPrimary ? asking.lowest : liveAskPrimary ? liveAsk.value : (hasMedian ? median : null);
+  const premium = estimateBasis != null ? calcPremium(estimateBasis, coin.mintPrice) : null;
+  const askingPremium = ((!hasMedian || askingPrimary) && asking && asking.lowest != null && coin.mintPrice) ? calcPremium(asking.lowest, coin.mintPrice) : null;
   const guidePremium = (!hasMedian && guide && coin.mintPrice) ? calcPremium(guide, coin.mintPrice) : null;
-  const displayPremium = coin.id === 's2_xmas_stamp_pack' && !hasMedian ? null : (premium != null ? premium : guidePremium);
+  const displayPremium = coin.id === 's1_xmas_stamp_pack_2024' && !hasMedian ? null : (premium != null ? premium : (askingPremium != null ? askingPremium : guidePremium));
   const premiumValue = displayPremium == null ? null : Number(displayPremium);
 
   const card = el('div', 'coin-card');
@@ -4136,7 +4258,11 @@ function buildCard(coin) {
   const tw = el('div');
   tw.style.flex = '1';
   // The title is the official product name, so it matches the product.
-  const titleEl = el('div', 'card-title', coin.name);
+  // The title links to the product's own page (/coin/<slug>).
+  const titleEl = el('div', 'card-title');
+  const titleLink = el('a', 'card-title-link', coin.name);
+  titleLink.href = coinPageUrl(coin);
+  titleEl.append(titleLink);
   titleEl.title = coin.name;
   tw.style.minWidth = '0';
   const cat = getCoinCategory(coin);
@@ -4185,15 +4311,16 @@ function buildCard(coin) {
   const rarity = mintageRarity(coin);
   const metrics = el('div', 'coin-metrics');
   const priceCard = el('section', 'metric-card metric-price');
-  priceCard.setAttribute('aria-label', coin.id === 's2_xmas_stamp_pack' && !hasMedian
-    ? 'No sold price yet' : ((hasMedian || guide != null) && coin.mintPrice != null
+  priceCard.setAttribute('aria-label', coin.id === 's1_xmas_stamp_pack_2024' && !hasMedian
+    ? 'No sold price yet' : ((hasMedian || guide != null || asking) && coin.mintPrice != null
     ? 'Estimated value and gain from issue price' : 'Estimated value'));
-  const noSoldStampPrice = coin.id === 's2_xmas_stamp_pack' && !hasMedian;
+  const noSoldStampPrice = coin.id === 's1_xmas_stamp_pack_2024' && !hasMedian;
   const priceHeading = noSoldStampPrice ? 'No sold price yet' : 'Estimated value';
-  const priceValue = noSoldStampPrice ? null : (hasMedian ? median : (guide != null ? guide : coin.mintPrice));
-  priceCard.append(el('div', 'metric-kicker', priceHeading));
+  const kickerText = priceHeading;
+  const priceValue = noSoldStampPrice ? null : askingPrimary ? asking.lowest : liveAskPrimary ? liveAsk.value : (!hasMedian && asking) ? asking.lowest : (hasMedian ? median : (guide != null ? guide : coin.mintPrice));
+  priceCard.append(el('div', 'metric-kicker', kickerText));
   priceCard.append(el('div', 'metric-amount', priceValue == null ? '—' : formatAUD(priceValue)));
-  if ((hasMedian || guide != null) && coin.mintPrice != null) {
+  if ((hasMedian || guide != null || liveAskPrimary) && coin.mintPrice != null) {
     const issueRow = el('div', 'metric-issue-row');
     issueRow.append(el('span', 'metric-issue-label', `Issue ${formatAUD(coin.mintPrice)}`));
     if (premiumValue != null) {
@@ -4203,24 +4330,23 @@ function buildCard(coin) {
     }
     priceCard.append(issueRow);
   }
-  if (hasMedian) {
-    const saleCount = currentSales.length;
-    const fetchedTimes = [ebay, coinEntry.coinxchange].map(d => Number(d && d.fetchedAt) * 1000).filter(Number.isFinite);
-    const checked = new Date(Math.max.apply(null, fetchedTimes)).toLocaleDateString('en-AU', { day:'numeric', month:'short', year:'numeric' });
-    const manualSalesCount = currentSales.filter(product =>
-      product.source_type === 'user_pasted_search' || product.source_type === 'user_imported_csv'
-    ).length;
-    if (!manualSalesCount) {
-      priceCard.append(el('div', 'metric-footnote',
-        `${saleCount} matched sold ${saleCount === 1 ? 'result' : 'results'} · checked ${checked}`));
-    }
-  } else if (guide == null && coin.mintPrice != null) {
+  // Sold-result and Buy It Now footers (with match counts and check dates) are not shown on cards.
+  if (estimateInfo && estimateInfo.sales) {
+    const scopeNote = estimateInfo.scope === 'all-sales' ? ' (all configurations)'
+      : estimateInfo.scope === 'same-packaging' ? ' (same packaging)' : '';
+    priceCard.append(el('div', 'metric-footnote',
+      `Based on ${estimateInfo.sales} ${estimateInfo.sales === 1 ? 'sale' : 'sales'} in the last ${estimateInfo.days} days${scopeNote}`));
+  }
+  if (historicalMedian != null) {
+    priceCard.append(el('div', 'metric-footnote', 'Based on older sold listings'));
+  }
+  if (!hasMedian && !asking && guide == null && coin.mintPrice != null) {
     priceCard.append(el('div', 'metric-footnote', 'Issue price baseline estimate'));
   }
 
   const supplyCard = el('section', 'metric-card metric-supply');
   supplyCard.setAttribute('aria-label', 'Issued quantity and relative rarity');
-  const producedUnit = (/[\d,]+\s+([A-Za-z]+)\s+produced/i.exec(coin.mintageLabel || '') || [])[1] || 'units';
+  const producedUnit = (/PNC coins reported/i.test(coin.mintageLabel || '') ? 'PNC coins' : ((/[\d,]+\s+([A-Za-z]+)\s+produced/i.exec(coin.mintageLabel || '') || [])[1] || 'units'));
   // Only a RAM-published coin mintage counts as a mintage figure: a numeric
   // mintage on a product with no denomination (pins, stamp packs) is not one.
   // Without a RAM mintage the production figure stands in; with neither, the
@@ -4241,6 +4367,14 @@ function buildCard(coin) {
     supplyCard.append(el('div', 'metric-amount', mintageValue));
     if (mergeProduced) supplyCard.append(el('div', 'supply-caption', producedUnit));
   }
+  // Coin production sums every product that contains the coin, so it is shown
+  // separately from this product's own issue quantity.
+  if (coin.productionTotal != null && Number.isFinite(Number(coin.productionTotal))) {
+    supplyCard.append(el('div', 'metric-kicker metric-kicker-production', 'Coin production'));
+    supplyCard.append(el('div', 'metric-amount', Number(coin.productionTotal).toLocaleString('en-AU')));
+    supplyCard.append(el('div', 'supply-caption', 'coins across products'));
+    if (coin.productionTotalNote) more.append(el('p', 'coin-variant-note', coin.productionTotalNote));
+  }
   // The Produced card shows the production figure and its unit, so the Mintage
   // caption and detail only add text when no production figure exists.
   let supplyCaption = (hasRamMintage && coin.denomination != null) ? 'published coins' : '';
@@ -4254,6 +4388,9 @@ function buildCard(coin) {
       const repeatsProduced = coin.issueQuantity != null && /[\d,]+\s+[A-Za-z]+\s+produced/i.test(label);
       if (repeatsProduced) supplyCaption = '';
       else if (remainder) supplyCaption = remainder.replace(/\s*produced$/i, '').trim() || supplyCaption;
+    } else if (mergeProduced && /PNC coins reported/i.test(label)) {
+      supplyCaption = '';
+      supplyDetail = label.split(';')[0].trim();
     } else if (/unlimited/i.test(label)) {
       if (coin.issueQuantity == null) supplyDetail = label.split(';').slice(1).join(';').trim();
     } else if (/circulating/i.test(label)) {
@@ -4355,12 +4492,18 @@ function buildCard(coin) {
 
     const sources = Array.from(new Set(soldRecords.map(p => p.source)));
     salesList.append(el('div', 'sales-list-title', `Matched sold listings · ${sources.join(' + ')} · ${soldRecords.length} records`));
-    soldRecords.slice(0, 12).forEach(p => {
+    salesList.append(el('div', 'bp-note', 'Newest first. Prices include stated postage. † Item price only, postage unknown.'));
+    // Newest first on every product card: the freshest sales are the evidence
+    // for the estimate above, so the list has to lead with them.
+    _soldListOrder(soldRecords, 20).forEach(p => {
       const row      = el('div', 'sale-row');
       const raw      = safeText(p.title);
       const short    = raw.length > 42 ? raw.substring(0, 42) + '…' : raw;
+      const price = el('span', 'sale-price', formatAUD(p.valuePrice) + (p.postage === null ? '†' : ''));
+      price.title = p.postage === null ? 'Item price only. Postage unknown.'
+        : `${formatAUD(p.price)} item + ${formatAUD(p.postage)} postage`;
       row.append(
-        el('span', 'sale-price', formatAUD(p.price)),
+        price,
         el('span', 'sale-title', short),
         el('span', 'sale-source', p.source === 'CoinXchange' ? 'CX' : 'eBay'),
         el('span', 'sale-date',  safeText(p.date))
@@ -4408,7 +4551,7 @@ function buildCard(coin) {
     image.loading = 'lazy';
     image.decoding = 'async';
     image.alt = product.alt;
-    image.src = product.src;
+    _applyImg(image, product.src);
     figure.append(image);
     card.append(hdr, figure, body);
   } else {
@@ -4540,7 +4683,7 @@ async function handleBuyNow(coinId, keywords) {
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    renderBuyOptions(panel, data.options || []);
+    renderBuyOptions(panel, data.options || [], data);
   } catch (err) {
     while (panel.childNodes.length > 1) panel.removeChild(panel.lastChild);
     panel.append(el('div', 'bp-note', 'Could not load buying options. Try again later.'));
@@ -4555,14 +4698,40 @@ async function handleBuyNow(coinId, keywords) {
 // ────────────────────────────────────────────────
 // RENDER BUY OPTIONS
 // ────────────────────────────────────────────────
-function renderBuyOptions(panel, options) {
+// Cheapest delivered total first; unknown postage after known; links last.
+// Shared with the ordering test so the panel cannot quietly change direction.
+function _buyOrderKey(opt) {
+  if (opt.link_only || opt.price == null || !Number.isFinite(Number(opt.price))) return [2, Infinity];
+  const post = Number(opt.postage);
+  if (opt.postage == null || !Number.isFinite(post) || post < 0) return [1, Number(opt.price)];
+  return [0, Number(opt.price) + post];
+}
+
+function _sortBuyOptions(options) {
+  return (options || []).slice().sort((x, y) => {
+    const a = _buyOrderKey(x), b = _buyOrderKey(y);
+    return a[0] - b[0] || a[1] - b[1];
+  });
+}
+
+function renderBuyOptions(panel, options, meta) {
   // Remove everything after the title
   while (panel.childNodes.length > 1) panel.removeChild(panel.lastChild);
+
+  // eBay postage is calculated for delivery to one declared reference postcode
+  // (see the buy-options response); it is not a national rate, so every eBay
+  // row that now has a postage figure says which postcode it is for.
+  const reference = (meta && (meta.postage_reference || {})) || {};
+  const refPostcode = String(reference.postcode || (meta && meta.postage_reference_postcode) || '');
+  const labelPostcode = refPostcode ? `postcode ${safeText(refPostcode)}` : 'the reference postcode';
 
   if (!options || options.length === 0) {
     panel.append(el('div', 'bp-note', 'No buying options found.'));
     return;
   }
+
+  // Cheapest delivered total first; unknown postage after known; links last.
+  options = _sortBuyOptions(options);
 
   options.forEach(opt => {
     const row  = el('div', 'retailer-row');
@@ -4577,9 +4746,16 @@ function renderBuyOptions(panel, options) {
     const subtitles = [];
     if (opt.subtitle) subtitles.push(safeText(opt.subtitle));
     if (opt.title) subtitles.push(`Listing: ${safeText(opt.title)}`);
-    if (opt.checkedAt) {
+    // A manual asking row carries its own label, so the generic check-date line would repeat it.
+    if (opt.checkedAt && !opt.subtitle) {
       const checked = new Date(Number(opt.checkedAt) * 1000).toLocaleDateString('en-AU', { day:'numeric', month:'short', year:'numeric' });
       subtitles.push(`Asking price checked ${checked}`);
+    }
+    // Name the postcode the postage applies to instead of implying a national rate.
+    if (hasPrice && shippingKnown && opt.retailer_id === 'ebay') {
+      subtitles.push(Number(postage) === 0
+        ? `Free postage to ${labelPostcode}`
+        : `Includes ${formatAUD(Number(postage))} postage to ${labelPostcode}`);
     }
     if (subtitles.length) {
       const sub = el('div', 'ret-sub', subtitles.join(' · '));
@@ -4592,11 +4768,11 @@ function renderBuyOptions(panel, options) {
       if (shippingKnown) {
         priceEl = el('span', 'ret-price', formatAUD(total));
         priceEl.title = Number(postage) === 0
-          ? 'Item price with free postage'
-          : `${formatAUD(Number(opt.price))} item plus ${formatAUD(Number(postage))} postage`;
+          ? `Item price with free postage to ${labelPostcode}`
+          : `${formatAUD(Number(opt.price))} item plus ${formatAUD(Number(postage))} postage to ${labelPostcode}`;
       } else {
         priceEl = el('span', 'ret-price', `${formatAUD(Number(opt.price))}†`);
-        priceEl.title = 'Item price only; the seller did not state postage';
+        priceEl.title = 'Item price only; postage was not stated';
       }
     } else {
       priceEl = el('span', 'ret-price link-only', opt.retailer_id === 'ebay' ? 'Live listings' : 'Listings');
@@ -4633,7 +4809,9 @@ function renderBuyOptions(panel, options) {
     }
   });
 
-  panel.append(el('div', 'bp-note', 'Prices are delivered totals: the item plus the seller\'s stated postage. † means postage was not stated, so the item price is shown. Up to 10 listings, lowest total first.'));
+  panel.append(el('div', 'bp-note',
+    'Prices are delivered totals: the item plus the seller\'s stated postage. † means postage was not stated, so the item price is shown. Up to 10 listings, lowest total first.'
+    + (refPostcode ? ` eBay postage is calculated for delivery to ${labelPostcode}, not a national rate.` : '')));
 }
 
 // ────────────────────────────────────────────────
@@ -4730,8 +4908,15 @@ function _hasFreshEbaySales(ebay) {
 // sale_price/date_sold/link; CoinXchange rows use price/sold_date/url.
 function _normSold(p, source) {
   const date = p.date_sold || p.sold_date || '';
+  const price = parseFloat(p.sale_price != null ? p.sale_price : p.price);
+  const statedPostage = p.shipping_price ?? p.postage;
+  const postage = statedPostage == null || String(statedPostage).trim() === '' ? null : Number(statedPostage);
+  const postageKnown = Number.isFinite(postage) && postage >= 0;
   return {
-    price: parseFloat(p.sale_price != null ? p.sale_price : p.price),
+    price,
+    postage: postageKnown ? postage : null,
+    valuePrice: postageKnown ? Math.round((price + postage) * 100) / 100 : price,
+    valueEligible: p.value_eligible !== false,
     soldAt: Date.parse(date),
     title: p.title,
     source_type: p.source_type,
@@ -4772,7 +4957,7 @@ function _isSetCatalogItem(coin) {
   if (!coin) return false;
   const cid = coin.id || '';
   if (['s1_10_coin_folder_set', 's1_10_coin_folder_opened', 's1_coloured_insert_variant',
-       's0_2020_stamp_pack', 's1_auspost_stamp_pack', 's1_three_coin_set', 's1_pnc_set_ten', 's2_xmas_stamp_pack', 's3_maxicard_pack', 's3_stamp_pack', 's3_folder', 's3_folder_opened', 's3_folder_chase'].includes(cid)) {
+       's0_2020_stamp_pack', 's1_auspost_stamp_pack', 's1_three_coin_set', 's1_pnc_set_ten', 's1_xmas_stamp_pack_2024', 's3_maxicard_pack', 's3_stamp_pack', 's3_folder', 's3_folder_opened', 's3_folder_chase'].includes(cid)) {
     return true;
   }
   const kw = ((coin.keywords || '') + ' ' + (coin.name || '')).toLowerCase();
@@ -4853,10 +5038,12 @@ function _allSoldRecords(entry) {
   const ebay = (entry && entry.ebay) || {};
   const cx = (entry && entry.coinxchange) || {};
   const out = [];
-  [ebay.products, ebay.historical_products].forEach(list => (list || []).forEach(p => out.push(_normSold(p, 'eBay AU'))));
-  [cx.products, cx.historical_products].forEach(list => (list || []).forEach(p => out.push(_normSold(p, 'CoinXchange'))));
-  const valid = out.filter(_validSold).sort((a, b) => b.soldAt - a.soldAt);
-  return _filterClientSoldOutliers(valid, coin);
+  [ebay.products, ebay.historical_products, ebay.outliers, ebay.historical_outliers].forEach(list => (list || []).forEach(p => out.push(_normSold(p, 'eBay AU'))));
+  [cx.products, cx.historical_products, cx.outliers, cx.historical_outliers].forEach(list => (list || []).forEach(p => out.push(_normSold(p, 'CoinXchange'))));
+  // Every verified published sale, regardless of outlier status (Recent
+  // Sales display). Market Value keeps outlier filtering via
+  // _currentSoldRecords.
+  return out.filter(_validSold).sort((a, b) => b.soldAt - a.soldAt);
 }
 
 // Sales from the last 90 days, from sources whose snapshot is itself fresh.
@@ -4870,8 +5057,51 @@ function _currentSoldRecords(entry) {
   const out = [];
   if (_sourceIsFresh(ebay)) (ebay.products || []).forEach(p => out.push(_normSold(p, 'eBay AU')));
   if (_sourceIsFresh(cx)) (cx.products || []).forEach(p => out.push(_normSold(p, 'CoinXchange')));
-  const current = out.filter(inWindow).sort((a, b) => b.soldAt - a.soldAt);
+  const current = out.filter(r => r.valueEligible !== false && inWindow(r)).sort((a, b) => b.soldAt - a.soldAt);
   return _filterClientSoldOutliers(current, coin);
+}
+
+// A single sale, or nothing older than two months, is not a current market.
+function _soldEvidenceThin(entry, coin) {
+  const current = _currentSoldRecords(entry, coin);
+  if (current.length < 3) return true;
+  const newest = Math.max(...current.map(r => r.soldAt));
+  return Date.now() - newest > 60 * 24 * 60 * 60 * 1000;
+}
+
+// The server's estimate block: median of deduped, like-for-like, postage-aware
+// sales with the recency window and sale count behind it.
+function _soldEstimate(entry) {
+  const est = entry && entry.ebay && entry.ebay.estimate;
+  if (!est) return null;
+  const value = Number(est.value);
+  if (!Number.isFinite(value) || value <= 0) return null;
+  return {
+    value,
+    days: Number(est.basis_days) || 90,
+    sales: Number(est.basis_sales) || 0,
+    scope: est.basis_scope || 'like-for-like',
+  };
+}
+
+// Newest first across every product; equal dates fall back to the higher price
+// so the strongest evidence leads.
+function _soldListOrder(records, limit) {
+  return records.slice()
+    .sort((x, y) => (y.soldAt - x.soldAt) || (y.valuePrice - x.valuePrice))
+    .slice(0, limit || 20);
+}
+
+// Live fixed-price Buy It Now figures, refreshed nightly from the offer ledger.
+function _liveAsking(entry) {
+  const asking = entry && entry.asking;
+  if (!asking || !(Number(asking.value) > 0)) return null;
+  return {
+    value: Number(asking.value),
+    lowest: Number(asking.lowest) > 0 ? Number(asking.lowest) : Number(asking.value),
+    median: Number(asking.median) > 0 ? Number(asking.median) : Number(asking.value),
+    count: Number(asking.count) || 0,
+  };
 }
 
 // Estimated value: the server median over the 90-day window when it exists,
@@ -4879,15 +5109,32 @@ function _currentSoldRecords(entry) {
 function _referenceFromEntry(entry) {
   const coin = arguments[1] || (entry && (entry.coin || (typeof COINS !== 'undefined' && COINS.find(c => (coinData[c.id] === entry)))));
   const ebay = (entry && entry.ebay) || {};
+  // The server estimate already applies the configuration split and the
+  // recency window, so it is the single source of truth for the card value.
+  const estimate = _soldEstimate(entry);
+  if (estimate) return estimate.value;
   const feedMedian = parseFloat(ebay.median_price);
-  const [minBound, maxBound] = _clientPriceBounds(coin);
-  const usableFeed = Number.isFinite(feedMedian) && feedMedian >= minBound && feedMedian <= maxBound;
+  const usableFeed = Number.isFinite(feedMedian) && feedMedian > 0;
   const current = _currentSoldRecords(entry, coin);
   // Blend CoinXchange evidence only when it actually has current sales;
   // otherwise the server median over the same window is authoritative.
   if (usableFeed && !current.some(r => r.source === 'CoinXchange')) return feedMedian;
   if (!current.length) return usableFeed ? feedMedian : null;
-  return _medianOfPrices(current.map(r => r.price));
+  return _medianOfPrices(current.map(r => r.valuePrice ?? r.price));
+}
+
+function _historicalSoldMedian(entry, coin) {
+  const now = Date.now();
+  const day = 24 * 60 * 60 * 1000;
+  // Use the same source for an older estimate and require at least three sales.
+  for (const [source, label] of [['ebay', 'eBay AU'], ['coinxchange', 'CoinXchange']]) {
+    const records = (entry[source]?.historical_products || [])
+      .map(p => _normSold(p, label))
+      .filter(r => r.valueEligible && _validSold(r) && now - r.soldAt > 90 * day && now - r.soldAt <= 365 * day);
+    const eligible = _filterClientSoldOutliers(records, coin);
+    if (eligible.length >= 3) return _medianOfPrices(eligible.map(r => r.valuePrice));
+  }
+  return null;
 }
 
 function _guidePrice(coin) {
@@ -4902,9 +5149,18 @@ function _guidePrice(coin) {
 }
 
 // Price cards, collection sorting, and portfolio values all use the matched-sale median with guide fallback.
+// A product flagged estimateSource: 'asking' uses its live Buy It Now estimate instead, so every
+// surface shows the same figure as the card.
 function _referencePrice(coin) {
-  const live = _referenceFromEntry(coinData[coin.id] || {}, coin);
-  if (Number.isFinite(live) && live > 0) return live;
+  const entry = coinData[coin.id] || {};
+  const asking = 'askingEstimate' in coin ? (coin.askingEstimate || {}) : null;
+  if (coin.estimateSource === 'asking' && asking && Number(asking.lowest) > 0) return Number(asking.lowest);
+  // Thin sold evidence (one sale, or nothing recent) is replaced by the live
+  // Buy It Now market rather than presenting one old sale as the value.
+  const live = _liveAsking(entry);
+  if (live && _soldEvidenceThin(entry, coin)) return live.value;
+  const liveSold = _referenceFromEntry(entry, coin) ?? _historicalSoldMedian(entry, coin);
+  if (Number.isFinite(liveSold) && liveSold > 0) return liveSold;
   return _guidePrice(coin);
 }
 
@@ -5011,7 +5267,7 @@ function buildTrendChart(coin, records) {
   );
   if (showIssue) legend.append(el('span', 'trend-key trend-key-issue', 'Issue price'));
   wrap.append(legend);
-  wrap.append(el('p', 'trend-note', 'Sold prices matched to this exact product. Older sales appear here but only the last 90 days feed the estimated value.'));
+  wrap.append(el('p', 'trend-note', 'The chart shows item prices from matching sales.'));
   return wrap;
 }
 
@@ -5051,6 +5307,8 @@ function renderGrid() {
   const grid     = document.getElementById('coins-grid');
   const countEl  = document.getElementById('filter-count');
   const q        = searchQuery.trim().toLowerCase();
+  // A product page shows one card; painting the hidden grid too would duplicate its element ids.
+  if (coinPageId) { while (grid.firstChild) grid.removeChild(grid.firstChild); return; }
 
   // 1. series filter
   let list = activeSeries === 'all' ? COINS.slice() : COINS.filter(c => c.series === activeSeries);
@@ -5167,9 +5425,564 @@ if (_sortSelect) {
 }
 
 // ────────────────────────────────────────────────
+// PRODUCT PAGES: one page per product at /coin/<slug>
+// api/coin.py serves index.html at that path with the product's own title,
+// description, canonical and a static summary; this code swaps the summary
+// for the live product card and handles previous / next.
+// scripts/build_coin_pages.js evaluates coinSlug, coinPageOrder and
+// coinPageDescription from this file, so the server and browser agree.
+// ────────────────────────────────────────────────
+const COIN_PAGE_SERIES_ORDER = ['series1_june', 'series1_september', 'series1_november', 'series1', 'series2', 'series3', 'impressions2026', 'series4'];
+var coinPageId = null;
+
+function coinSlug(coin) {
+  return String((coin && (coin.name || coin.id)) || '')
+    .normalize('NFKD').replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/\$(\d+)/g, '$1 dollar ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function coinPageUrl(coin) {
+  return '/coin/' + coinSlug(coin);
+}
+
+// Within each release the coins come first, then the packaging they are sold in:
+// UNC and till coins, privy, coloured and chase, AlBr proof, silver proof; then sets and
+// folders, PNCs and minisheets, and stamp-only products last.
+function coinPageRank(coin) {
+  const id = String(coin.id || '');
+  const hay = (id + ' ' + (coin.name || '')).toLowerCase();
+  const isCoin = coin.denomination != null;
+  if (!isCoin && /stamp|pin cover|maxicard/.test(hay) && !/pnc|coin/.test(hay)) return 9;
+  if (/pnc|minisheet|boxed set/.test(hay)) return 7;
+  if (getCoinCategory(coin).type === 'lucky') return /folder|\bset\b/.test(hay) ? 3.5 : 3;
+  if (/folder|tube|three-coin set|\bset\b/.test(hay)) return 6;
+  if (/proof/.test(hay)) return /silver/.test(hay) ? 5 : 4;
+  if (/\btill\b/.test(hay)) return 1;
+  if (/privy/.test(hay)) return 2;
+  if (isCoin && coin.color) return 3;
+  if (isCoin) return 1;
+  return 8;
+}
+
+function coinPageOrder(catalog = COINS) {
+  const seriesAt = s => { const i = COIN_PAGE_SERIES_ORDER.indexOf(s); return i < 0 ? COIN_PAGE_SERIES_ORDER.length : i; };
+  return catalog.map((coin, i) => ({ coin, i }))
+    .sort((a, b) => seriesAt(a.coin.series) - seriesAt(b.coin.series)
+      || coinPageRank(a.coin) - coinPageRank(b.coin)
+      || a.i - b.i)
+    .map(x => x.coin);
+}
+
+function coinMintageText(coin) {
+  if (coin.mintage != null && Number.isFinite(Number(coin.mintage))) return `${Number(coin.mintage).toLocaleString('en-AU')} mintage`;
+  return coin.mintageLabel || coin.derivedScarcityLabel || '';
+}
+
+// Search results show about 60 characters of a title and 155 of a description,
+// so take the fullest wording that fits.
+function _firstThatFits(options, limit) {
+  return options.find(text => text.length <= limit) || options[options.length - 1];
+}
+
+function coinPageTitle(coin) {
+  return _firstThatFits([
+    `${coin.name} Value & Sold Prices | Blueycoin`,
+    `${coin.name} Value | Blueycoin`,
+    `${coin.name} | Blueycoin`,
+    coin.name,
+  ], 65);
+}
+
+function coinPageDescription(coin) {
+  const series = SERIES_LABELS[coin.series] || '';
+  const named = `${coin.name}${series ? ` (${series})` : ''}.`;
+  const mint = coin.productionTotal != null && Number.isFinite(Number(coin.productionTotal))
+    ? `${Number(coin.productionTotal).toLocaleString('en-AU')} coins produced across products`
+    : coinMintageText(coin);
+  const mintText = mint ? ` ${mint.charAt(0).toUpperCase() + mint.slice(1)}.` : '';
+  const tail = ' Sold prices, live asking prices and where to buy, updated daily.';
+  const shortTail = ' Sold prices and where to buy.';
+  const text = _firstThatFits([
+    named + mintText + tail,
+    `${coin.name}.` + mintText + tail,
+    `${coin.name}.` + mintText + shortTail,
+    `${coin.name}.` + tail,
+    `${coin.name}.` + shortTail,
+  ], 160);
+  return text.length <= 160 ? text : text.slice(0, 157).replace(/\s+\S*$/, '') + '...';
+}
+
+function coinFromPath(pathname) {
+  const m = /^\/coin\/([^/?#]+)\/?$/.exec(pathname || '');
+  if (!m) return null;
+  let key;
+  try { key = decodeURIComponent(m[1]).toLowerCase(); } catch (e) { return null; }
+  return COINS.find(c => coinSlug(c) === key || String(c.id).toLowerCase() === key) || null;
+}
+
+function _setHeadAttr(selector, attr, value) {
+  const node = document.querySelector(selector);
+  if (node) node.setAttribute(attr, value);
+}
+
+// Catalogue images ship as camera-sized PNGs. scripts/build_webp.py writes a
+// WebP sibling at display size; prefer it and fall back to the original if the
+// WebP ever goes missing.
+function _webpSrc(src) {
+  if (!src || /^https?:/i.test(src)) return src;
+  return src.replace(/\.(png|jpe?g)$/i, '.webp');
+}
+
+function _applyImg(img, src) {
+  img.src = _webpSrc(src);
+  img.onerror = function () { img.onerror = null; img.src = src; };
+}
+
+function updateCoinPageMeta(coin) {
+  const isProd = /blueyco\.in$/.test(location.hostname);
+  const url = (isProd ? 'https://blueyco.in' : location.origin) + coinPageUrl(coin);
+  const title = coinPageTitle(coin);
+  const description = coinPageDescription(coin);
+  const image = COIN_PRODUCT_IMAGES[coin.id];
+  document.title = title;
+  _setHeadAttr('meta[name="description"]', 'content', description);
+  _setHeadAttr('#canonical-url', 'href', url);
+  _setHeadAttr('#og-url', 'content', url);
+  _setHeadAttr('meta[property="og:title"]', 'content', title);
+  _setHeadAttr('meta[property="og:description"]', 'content', description);
+  _setHeadAttr('meta[name="twitter:title"]', 'content', title);
+  _setHeadAttr('meta[name="twitter:description"]', 'content', description);
+  if (image && image.src) {
+    const src = new URL(image.src, 'https://blueyco.in/').href;
+    _setHeadAttr('meta[property="og:image"]', 'content', src);
+    _setHeadAttr('meta[name="twitter:image"]', 'content', src);
+  }
+}
+
+function _coinPageLink(coin, dir) {
+  const a = el('a', 'coin-page-step ' + dir);
+  a.href = coinPageUrl(coin);
+  a.rel = dir;
+  a.dataset.coinId = coin.id;
+  a.append(el('span', 'dir', dir === 'prev' ? '← Previous' : 'Next →'), el('span', 'name', coin.name));
+  a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    goToCoinPage(coin);
+  });
+  return a;
+}
+
+function _coinPageNav(order, at, prev, next) {
+  const nav = el('nav', 'coin-page-nav');
+  nav.setAttribute('aria-label', 'Previous and next product');
+  const mid = el('div', 'coin-page-pos');
+  const pick = document.createElement('select');
+  pick.setAttribute('aria-label', 'Jump to a product');
+  let group = null;
+  let groupSeries = null;
+  order.forEach((coin, i) => {
+    if (coin.series !== groupSeries) {
+      groupSeries = coin.series;
+      group = document.createElement('optgroup');
+      group.label = SERIES_LABELS[coin.series] || String(coin.year || 'Bluey');
+      pick.append(group);
+    }
+    const opt = document.createElement('option');
+    opt.value = coin.id;
+    opt.textContent = `${i + 1}. ${coin.name}`;
+    if (i === at) opt.selected = true;
+    group.append(opt);
+  });
+  pick.addEventListener('change', () => {
+    const coin = order.find(c => c.id === pick.value);
+    if (coin) goToCoinPage(coin);
+  });
+  mid.append(el('span', 'count', `${at + 1} of ${order.length}`), pick);
+  nav.append(_coinPageLink(prev, 'prev'), mid, _coinPageLink(next, 'next'));
+  return nav;
+}
+
+function renderCoinPage() {
+  if (!coinPageId) return;
+  const order = coinPageOrder();
+  const at = order.findIndex(c => c.id === coinPageId);
+  if (at < 0) return;
+  const coin = order[at];
+  const prev = order[(at - 1 + order.length) % order.length];
+  const next = order[(at + 1) % order.length];
+  let host = document.getElementById('coin-page');
+  if (!host) {
+    host = el('section', 'coin-page');
+    host.id = 'coin-page';
+    document.getElementById('main-content').prepend(host);
+  }
+  host.dataset.coinId = coin.id;
+  while (host.firstChild) host.removeChild(host.firstChild);
+
+  const crumbs = el('nav', 'coin-page-crumbs');
+  crumbs.setAttribute('aria-label', 'Breadcrumb');
+  const home = el('a', '', 'All Bluey products');
+  home.href = '/#all-coins';
+  crumbs.append(home, el('span', 'sep', ' › '), el('span', '', SERIES_LABELS[coin.series] || String(coin.year || 'Bluey')));
+
+  const card = buildCard(coin);
+  // On its own page the product name is the page heading, and the details start open.
+  const title = card.querySelector('.card-title');
+  if (title) {
+    const h1 = document.createElement('h1');
+    h1.className = title.className;
+    h1.textContent = coin.name;
+    title.replaceWith(h1);
+  }
+  const more = card.querySelector('details.card-more');
+  if (more) more.open = true;
+
+  host.append(crumbs, _coinPageNav(order, at, prev, next), card);
+  const bottom = el('nav', 'coin-page-nav coin-page-nav-bottom');
+  bottom.setAttribute('aria-label', 'Previous and next product');
+  bottom.append(_coinPageLink(prev, 'prev'), el('div', 'coin-page-pos'), _coinPageLink(next, 'next'));
+  host.append(bottom);
+
+  const d = _coinEbay(coin);
+  if (d && d.products && d.products.length > 0) {
+    requestAnimationFrame(() => buildChart(`chart-${coin.id}`, d.products));
+  }
+}
+
+function goToCoinPage(coin, push = true) {
+  if (!coin) return;
+  coinPageId = coin.id;
+  if (push) history.pushState({ coinId: coin.id }, '', coinPageUrl(coin));
+  updateCoinPageMeta(coin);
+  renderCoinPage();
+  window.scrollTo(0, 0);
+  if (push && typeof gtag === 'function') {
+    gtag('event', 'page_view', { page_location: location.origin + location.pathname, page_title: document.title });
+  }
+}
+
+function initCoinPage() {
+  const coin = coinFromPath(location.pathname);
+  if (!coin) return;
+  document.body.classList.add('product-mode');
+  const url = coinPageUrl(coin);
+  if (location.pathname !== url) history.replaceState({ coinId: coin.id }, '', url + location.search + location.hash);
+  goToCoinPage(coin, false);
+
+  window.addEventListener('popstate', () => {
+    const target = coinFromPath(location.pathname);
+    if (target) goToCoinPage(target, false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (e.target && e.target.isContentEditable)) return;
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const order = coinPageOrder();
+    const at = order.findIndex(c => c.id === coinPageId);
+    if (at < 0) return;
+    const step = e.key === 'ArrowLeft' ? -1 : 1;
+    goToCoinPage(order[(at + step + order.length) % order.length]);
+  });
+  // Swipe left or right on the card to move between products.
+  let sx = null, sy = null;
+  document.addEventListener('touchstart', (e) => {
+    if (!e.target.closest || !e.target.closest('#coin-page .coin-card')) { sx = null; return; }
+    if (e.target.closest('canvas, input, select, button, a, .trend-chart, svg')) { sx = null; return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (sx == null) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    sx = null;
+    if (Math.abs(dx) < 70 || Math.abs(dy) > 50) return;
+    const order = coinPageOrder();
+    const at = order.findIndex(c => c.id === coinPageId);
+    if (at < 0) return;
+    goToCoinPage(order[(at + (dx < 0 ? 1 : -1) + order.length) % order.length]);
+  }, { passive: true });
+}
+
+// ────────────────────────────────────────────────
+// COIN TREE: bare coins in release order. Each design is a family: the base
+// coin sits on top, its variants peek out behind, and tapping a coin flips it
+// to the obverse. Packaging products stay in the price grid, not in the tree.
+// ────────────────────────────────────────────────
+function coinTreeVariantLabel(coin) {
+  if (coin.treeFolderCoin) return 'Folder coin';
+  const hay = (coin.id + ' ' + (coin.name || '')).toLowerCase();
+  if (/chase|insert_variant|sleepytime_insert/.test(hay)) return 'Chase · 1 in 10';
+  if (/proof_silver|_silv|\bsilver\b/.test(hay)) return 'Silver proof';
+  if (/proof/.test(hay)) return 'AlBr proof';
+  if (/privy|^s1_card_/.test(hay)) return 'Privy mark';
+  if (/\btill\b/.test(hay)) return 'Till';
+  if (coin.color) return 'Coloured';
+  return 'Uncirculated';
+}
+
+function coinTreeMintageText(coin) {
+  if (coin.id === '2024-june-coloured-bluey') return 'Mintage under review';
+  if (coin.treeFolderCoin) return 'Sold in folder';
+  // The coin's production total sums every product that contains it. Show it
+  // ahead of the single-product issue quantity so the tree does not imply that
+  // the card run was the coin's only production.
+  if (coin.productionTotal != null && Number.isFinite(Number(coin.productionTotal))) {
+    return Number(coin.productionTotal).toLocaleString('en-AU') + ' total produced';
+  }
+  const label = String(coin.mintageLabel || '');
+  if (/circulating/i.test(label)) {
+    return 'Unlimited mintage';
+  }
+  const minted = Number(coin.mintage);
+  if (coin.mintage != null && Number.isFinite(minted) && minted > 0) {
+    return minted.toLocaleString('en-AU') + ' minted';
+  }
+  if (coin.id === 's1_coloured_insert_variant') return '~15,750 made';
+  if (/1 in 10/i.test(label) || /sleepytime_insert/.test(coin.id)) return '1 in 10 tubes';
+  const issued = Number(coin.issueQuantity);
+  if (coin.issueQuantity != null && Number.isFinite(issued) && issued > 0) {
+    return issued.toLocaleString('en-AU') + ' issued';
+  }
+  if (/unlimited/i.test(label)) return 'Unlimited';
+  return 'Mintage not published';
+}
+
+// Original issuer images; crop coordinates are image width, height, centre x/y and diameter.
+// The 2024 minisheet images show the envelope-privy coin above the unmarked coin.
+const FOLDER_COIN_CROPS = {
+  '2024-september-folder-heelers': ['2024-impressions-minisheet-heelers.jpg', 1000, 580, 230, 450, 140],
+  '2024-september-folder-grannies': ['2024-impressions-minisheet-grannies.jpg', 1000, 580, 230, 450, 140],
+  '2024-september-folder-muffinsocks': ['2024-impressions-minisheet-muffin-socks.jpg', 1000, 580, 230, 450, 140],
+  '2024-september-folder-stripes': ['2024-impressions-minisheet-stripes.jpg', 1000, 580, 230, 450, 140],
+  '2024-september-folder-radfrisky': ['2024-impressions-minisheet-rad-frisky.jpg', 1000, 582, 230, 450, 140],
+  '2024-september-folder-blueyfriends': ['2024-impressions-minisheet-bluey-friends.jpg', 1000, 580, 230, 450, 140],
+  '2024-september-folder-blueybingofriends': ['2024-impressions-minisheet-bluey-bingo-friends.jpg', 1000, 580, 230, 450, 140],
+  '2024-september-folder-mumdad': ['2024-impressions-minisheet-mum-dad.jpg', 1000, 580, 230, 450, 140],
+  '2026-folder-camping': ['2026-folder-official.jpg', 856, 600, 744, 140, 116],
+  '2026-folder-rain': ['2026-folder-official.jpg', 856, 600, 737, 270, 116],
+  '2026-folder-granny': ['2026-folder-official.jpg', 856, 600, 700, 400, 116],
+  '2026-folder-babyrace': ['2026-folder-official.jpg', 856, 600, 593, 480, 116],
+  '2026-folder-sleepytime': ['2026-folder-official.jpg', 856, 600, 474, 527, 116]
+};
+
+function coinFaceSrc(coin) {
+  if (coin.id === '2024-june-coloured-bluey') return 'coin-images/coin-faces/s1_coloured_bluey.png';
+  if (coin.treeFolderCoin) return coin.treeFolderCoin === '2026' ? '/coin-images/2026-folder-and-tube.png' : '/coin-images/2024-folder-set.jpg';
+  return 'coin-images/coin-faces/' + coin.id + '.png';
+}
+
+function coinObverseSrc(coin) {
+  if (coin.id === '2024-june-coloured-bluey') return 'coin-images/coin-faces/obverse-2024-1d.png';
+  const key = COIN_FACE_OBVERSE[coin.id];
+  return key ? 'coin-images/coin-faces/' + key + '.png' : null;
+}
+
+function _coinImage(src, alt) {
+  const pic = document.createElement('img');
+  pic.alt = alt;
+  pic.loading = 'lazy';
+  pic.decoding = 'async';
+  _applyImg(pic, src);
+  return pic;
+}
+
+function _coinDisc(coin, extraClass) {
+  if (coin.treeFolderCoin) {
+    const link = el('a', 'coin-disc' + (extraClass ? ' ' + extraClass : ''));
+    link.href = coinPageUrl(coin.treeProduct);
+    link.setAttribute('aria-label', 'View folder containing ' + coin.name);
+    const crop = FOLDER_COIN_CROPS[coin.id];
+    if (crop) {
+      const [file, width, height, x, y, size] = crop;
+      const face = _coinImage('/coin-images/' + file, 'Unmarked folder coin: ' + coin.name);
+      link.style.cssText = 'display:block;overflow:hidden;border-radius:50%';
+      face.style.cssText = `position:absolute;max-width:none;width:${width / size * 100}%;height:${height / size * 100}%;left:${-(x - size / 2) / size * 100}%;top:${-(y - size / 2) / size * 100}%`;
+      link.append(face);
+    } else {
+      link.append(_coinImage(coinFaceSrc(coin), 'Folder containing ' + coin.name));
+      link.firstChild.style.cssText = 'width:100%;height:100%;object-fit:contain';
+    }
+    return link;
+  }
+  const btn = el('button', 'coin-disc' + (extraClass ? ' ' + extraClass : ''));
+  btn.type = 'button';
+  const obverse = coinObverseSrc(coin);
+  const flip = el('span', 'coin-flip');
+  const front = el('span', 'coin-face front');
+  front.append(_coinImage(coinFaceSrc(coin), 'Reverse of ' + coin.name));
+  flip.append(front);
+  if (obverse) {
+    const back = el('span', 'coin-face back');
+    back.append(_coinImage(obverse, 'Obverse of ' + coin.name));
+    flip.append(back);
+  }
+  btn.append(flip);
+  btn.setAttribute('aria-pressed', 'false');
+  btn.setAttribute('aria-label', 'Flip ' + coin.name + ' to the obverse');
+  btn.addEventListener('click', () => {
+    if (!obverse) return;
+    const flipped = btn.classList.toggle('flipped');
+    btn.setAttribute('aria-pressed', String(flipped));
+    btn.setAttribute('aria-label', flipped
+      ? 'Show the reverse of ' + coin.name
+      : 'Flip ' + coin.name + ' to the obverse');
+  });
+  return btn;
+}
+
+function _coinFamily(family, byId) {
+  const coins = family.coins.map(id => byId.get(id)).filter(Boolean);
+  if (!coins.length) return null;
+  const base = coins[0];
+  const variants = coins.slice(1);
+  const wrap = el('article', 'coin-family-wrap');
+  const row = el('div', 'coin-family');
+  const stage = el('div', 'coin-stage');
+  stage.append(_coinDisc(base));
+  row.append(stage);
+
+  const meta = el('div', 'coin-meta');
+  const title = el('h4', 'coin-family-title');
+  const titleLink = el('a', null, family.title);
+  // The June artwork is linked to the three-coin set, not the September product.
+  const titleProduct = family.key === 'bluey-1d-june' ? byId.get('s1_three_coin_set') : base;
+  if (titleProduct) titleLink.href = coinPageUrl(titleProduct);
+  title.append(titleLink);
+  meta.append(title);
+  meta.append(el('p', 'coin-family-sub', family.note));
+  meta.append(el('p', 'coin-family-mintage', coinTreeMintageText(base)));
+  row.append(meta);
+  wrap.append(row);
+
+  if (variants.length) {
+    const rail = el('div', 'coin-variants');
+    rail.setAttribute('aria-label', 'Variants of ' + family.title);
+    variants.forEach(coin => {
+      const chip = el('div', 'variant-chip');
+      chip.append(_coinDisc(coin, 'variant-disc'));
+      const label = el('a', 'variant-label', coinTreeVariantLabel(coin));
+      label.href = coinPageUrl(coin.treeProduct || coin);
+      chip.append(label);
+      chip.append(el('span', 'variant-mintage', coinTreeMintageText(coin)));
+      rail.append(chip);
+    });
+    wrap.append(rail);
+  }
+  // Products are grouped under their design, while each link identifies the
+  // matching variant. Some catalogue matches are still being reviewed.
+  const familyIds = new Set(family.relatedVariantIds || family.coins);
+  const productById = new Map(COINS.map(product => [product.id, product]));
+  const variantById = new Map(coinTreeCatalogue.variants.map(variant => [variant.id, variant]));
+  const matches = coinTreeCatalogue.products.flatMap(product => {
+    const liveProduct = productById.get(product.id);
+    if (!liveProduct) return [];
+    const links = (product.coin_relationships || []).filter(link => familyIds.has(link.variant_id));
+    return links.length ? [{ product: liveProduct, catalogueProduct: product, links }] : [];
+  });
+  if (matches.length) {
+    const details = el('details', 'coin-family-products');
+    details.append(el('summary', null, 'Related products (' + matches.length + ')'));
+    details.append(el('p', null, 'Coin and product matches are being reviewed.'));
+    const list = el('ul');
+    matches.forEach(match => {
+      const item = el('li');
+      const link = el('a', null, match.product.name);
+      link.href = coinPageUrl(match.product);
+      item.append(link);
+      const labels = match.links.map(rel => {
+        const variant = variantById.get(rel.variant_id);
+        return (variant ? variant.display_name : rel.variant_id) + (/provisional|review|partial/i.test((rel.certainty || '') + ' ' + (match.catalogueProduct.relationship_status || '')) ? ' (match under review)' : '') + (rel.relationship === 'commonly_sold_with' ? ' (commonly sold together)' : rel.relationship === 'possibly_contains' ? (rel.variant_id === 's3_sleepytime_insert' && match.product.id === 's3_folder' ? ' (about 1 in 10 sealed tubes)' : ' (inclusion unconfirmed)') : '');
+      });
+      item.append(document.createTextNode(' - ' + labels.join(', ')));
+      list.append(item);
+    });
+    details.append(list);
+    wrap.append(details);
+  }
+  return wrap;
+}
+
+let coinTreeCatalogue = null;
+let coinTreeCatalogueFailed = false;
+function canShowUnlinkedVariant(coin) {
+  return !/^provisional/i.test(coin.identity_status || '');
+}
+
+function renderCoinTree() {
+  const host = document.getElementById('coin-tree-body');
+  if (!host || coinPageId) return;
+  while (host.firstChild) host.removeChild(host.firstChild);
+  if (!coinTreeCatalogue) {
+    host.append(el('p', null, coinTreeCatalogueFailed ? 'Coin details are temporarily unavailable. Please refresh the page.' : 'Loading coin details…'));
+    return;
+  }
+  const byId = new Map(COINS.map(coin => [coin.id, coin]));
+  const juneBluey = coinTreeCatalogue.variants.find(coin => coin.id === '2024-june-coloured-bluey');
+  if (juneBluey) byId.set(juneBluey.id, {id: juneBluey.id, name: juneBluey.display_name});
+  const validIds = new Set(coinTreeCatalogue.variants.map(coin => coin.id));
+  COIN_TREE_GROUPS.forEach(group => {
+    const families = COIN_TREE_FAMILIES.filter(family => family.group === group.key).map(family => {
+      const ids = family.coins.filter(id => validIds.has(id));
+      coinTreeCatalogue.variants.filter(coin => coin.release === group.key && coin.design === family.title && !byId.has(coin.id) && canShowUnlinkedVariant(coin)).forEach(coin => {
+        const product = coin.source_product_ids.map(id => byId.get(id)).find(Boolean);
+        if (!product) return;
+        byId.set(coin.id, {id: coin.id, name: coin.display_name, treeFolderCoin: group.key === '2026' ? '2026' : '2024', treeProduct: product});
+        ids.push(coin.id);
+      });
+      // Related products can reference unresolved same-design variants without counting them as coins.
+      const relatedVariantIds = coinTreeCatalogue.variants
+        .filter(coin => coin.release === group.key && coin.design === family.title)
+        .map(coin => coin.id);
+      return {...family, coins: ids, relatedVariantIds};
+    });
+    if (!families.length) return;
+    const release = el('article', 'tree-release');
+    const head = el('div', 'tree-release-head');
+    const familyCount = families.length;
+    const coinCount = families.reduce((total, family) =>
+      total + family.coins.filter(id => byId.has(id)).length, 0);
+    head.append(
+      el('h3', 'tree-release-title', group.title),
+      el('span', 'tree-release-count',
+        familyCount + (familyCount === 1 ? ' design' : ' designs') + ' · ' +
+        coinCount + (coinCount === 1 ? ' coin' : ' coins') + ' · catalogue under review · ' + group.note)
+    );
+    release.append(head);
+    if (group.desc) release.append(el('p', 'tree-release-desc', group.desc));
+    const grid = el('div', 'coin-family-grid');
+    if (families.length === 1) grid.classList.add('single');
+    families.forEach(family => {
+      const node = _coinFamily(family, byId);
+      if (node) grid.append(node);
+    });
+    release.append(grid);
+    host.append(release);
+  });
+}
+
+// ────────────────────────────────────────────────
 // INIT
 // ────────────────────────────────────────────────
 buildAttrFilters();                        // attribute pills before first paint
+initCoinPage();                            // /coin/<slug>: single product page
+renderCoinTree();
+fetch('/bluey-coins.draft.json').then(response => {
+  if (!response.ok) throw new Error('Coin catalogue unavailable');
+  return response.json();
+}).then(data => {
+  if (!Array.isArray(data.variants) || !Array.isArray(data.products)) throw new Error('Invalid coin catalogue');
+  coinTreeCatalogue = data;
+  catalogueProductTags = new Map(data.products.filter(p => Array.isArray(p.product_tags)).map(p => [p.id, p.product_tags]));
+  renderCoinTree();
+  updateAttrFilterCounts();
+  if (coinPageId) renderCoinPage(); else renderGrid();
+}).catch(() => { coinTreeCatalogueFailed = true; renderCoinTree(); });
 renderGrid();                              // show skeleton immediately
 loadPrices();                              // populate from backend cache
 setInterval(loadPrices, 5 * 60 * 1000);   // re-poll every 5 min
@@ -5185,27 +5998,23 @@ document.addEventListener('click', (e) => {
 
 </script>
 <!-- Mobile-First Sticky Action Dock -->
-<nav class="mobile-action-dock" aria-label="Mobile quick actions">
-  <a href="#dashboard" class="mobile-dock-btn" aria-label="My collection">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-2a2 2 0 0 1-1.8-1"></path><path d="M12 6v2m0 8v2"></path></svg>
-    <span>Collection</span>
+<nav class="mobile-action-dock" aria-label="Main navigation">
+  <a href="/#coin-tree" class="mobile-dock-btn" data-dock="coin-tree">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"></circle><circle cx="5" cy="19" r="2.5"></circle><circle cx="19" cy="19" r="2.5"></circle><path d="M12 7.5v4M12 11.5l-6 5M12 11.5l6 5"></path></svg>
+    <span>Coins</span>
   </a>
-  <a href="#all-coins" class="mobile-dock-btn" aria-label="Bluey coin prices">
-    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+  <a href="/#all-coins" class="mobile-dock-btn" data-dock="all-coins">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
     <span>Prices</span>
   </a>
-  <a href="#shop" class="mobile-dock-btn" aria-label="Display frames store">
-    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="M21 15l-5-5L5 21"></path></svg>
-    <span>Frames</span>
+  <a href="/#dashboard" class="mobile-dock-btn" data-dock="dashboard">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+    <span>Collection</span>
   </a>
-  <a href="#faq" class="mobile-dock-btn" aria-label="Frequently asked questions">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>
-    <span>FAQ</span>
+  <a href="/#more" class="mobile-dock-btn" data-dock="more">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>
+    <span>More</span>
   </a>
-  <button type="button" class="mobile-dock-btn" onclick="showCart()" aria-label="View cart">
-    <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-    <span>Cart</span>
-  </button>
 </nav>
 <script>
 // Two views: the collection and the coin prices. Each has its own tab; links to a section in
@@ -5214,9 +6023,10 @@ document.addEventListener('click', (e) => {
   const tabs = Array.from(document.querySelectorAll('.view-tab'));
   const panels = {
     collection: document.getElementById('view-collection'),
-    prices: document.getElementById('view-prices')
+    prices: document.getElementById('view-prices'),
+    more: document.getElementById('view-more')
   };
-  const defaultHash = { collection: '#dashboard', prices: '#all-coins' };
+  const defaultHash = { collection: '#dashboard', prices: '#all-coins', more: '#more' };
 
   function showView(name) {
     tabs.forEach(tab => {
@@ -5226,6 +6036,20 @@ document.addEventListener('click', (e) => {
       tab.tabIndex = on ? 0 : -1;
     });
     Object.keys(panels).forEach(key => { panels[key].hidden = key !== name; });
+    markDock();
+  }
+
+  // The bottom button for the part of the site in view is highlighted.
+  function markDock() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const view = Object.keys(panels).find(key => !panels[key].hidden);
+    let current = id && document.querySelector(`.mobile-dock-btn[data-dock="${CSS.escape(id)}"]`) ? id : null;
+    if (!current) current = view === 'collection' ? 'dashboard' : view === 'more' ? 'more' : 'coin-tree';
+    if (document.body.classList.contains('product-mode')) current = 'coin-tree';
+    document.querySelectorAll('.mobile-dock-btn').forEach(btn => {
+      if (btn.dataset.dock === current) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
+    });
   }
 
   function viewForId(id) {
@@ -5233,6 +6057,7 @@ document.addEventListener('click', (e) => {
     if (!target) return null;
     if (panels.prices.contains(target)) return 'prices';
     if (panels.collection.contains(target)) return 'collection';
+    if (panels.more && panels.more.contains(target)) return 'more';
     return null;
   }
 
@@ -5252,7 +6077,7 @@ document.addEventListener('click', (e) => {
   }));
 
   window.addEventListener('hashchange', routeFromHash);
-  showView(viewForId(decodeURIComponent(location.hash.slice(1))) || 'collection');
+  showView(viewForId(decodeURIComponent(location.hash.slice(1))) || 'prices');
   routeFromHash();
 })();
 </script>
